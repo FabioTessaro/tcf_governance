@@ -92,13 +92,15 @@ generate: (_fe "generate")
     # Babel ends the file with a blank line, which the end-of-file-fixer hook removes.
     sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$a/$pot"
     [[ "$a/$pot" -ef "{{ root }}/$pot" ]] || cp "$a/$pot" "{{ root }}/$pot"
+    # API types of each feature's schemas.py, by the core sdk's exporter (guide 31, FE-STR-008).
+    types=$(PYTHONPATH="{{ root }}:{{ apps }}/{{ core }}" "{{ bench }}/env/bin/python" -m {{ core }}.sdk.schemas_export {{ app }} "{{ root }}/frontend")
     # The integration API's OpenAPI documents, by the core sdk's exporter, one per version
     # (guide 31, BE-API-014); none without integration endpoints.
     PYTHONPATH="{{ root }}:{{ apps }}/{{ core }}" "{{ bench }}/env/bin/python" -m {{ core }}.sdk.openapi export {{ app }} "{{ root }}/docs/openapi" >/dev/null
     # The app's API contract, by the core sdk's exporter, compared with the last release by
     # api-diff (BE-API-032); formatted by the core app's Prettier.
     PYTHONPATH="{{ root }}:{{ apps }}/{{ core }}" "{{ bench }}/env/bin/python" -m {{ core }}.sdk.contracts export {{ app }} "{{ root }}/contracts.json"
-    "{{ core_frontend }}/node_modules/.bin/prettier" --log-level warn --write "{{ root }}/contracts.json"
+    "{{ core_frontend }}/node_modules/.bin/prettier" --log-level warn --write $types "{{ root }}/contracts.json"
 
 # `just generate`, then fail if a committed file changed or a new one appeared (CT-GEN-002)
 check-generated: generate

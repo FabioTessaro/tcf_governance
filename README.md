@@ -29,7 +29,6 @@ just ci                    # what CI runs on every pull request
 just test-backend          # Frappe tests on the minimal test site
 ```
 
-
 Shared tool configuration (`ruff.toml`, `mypy.ini`, `.pre-commit-config.yaml`,
 …) comes from the platform repository at the commit pinned in the `justfile`:
 change it there, then `just sync-config` (DEL-TOOL-003).
