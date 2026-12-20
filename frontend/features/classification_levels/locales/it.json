@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "classification_levels": {
+      "fields": {
+        "code": "Codice",
+        "label": "Nome",
+        "rank": "Rango",
+        "audit_reads": "Audit delle letture",
+        "requires_authorisation": "Richiede autorizzazione",
+        "restricted_search": "Ricerca riservata",
+        "allowed_storage_classes": "Classi di archiviazione ammesse",
+        "default_retention_class": "Classe di conservazione predefinita",
+        "user": "Utente",
+        "level": "Livello",
+        "reason": "Motivo",
+        "valid_from": "Dal",
+        "valid_to": "Al",
+        "active": "Stato"
+      },
+      "code_helper": "Non modificabile dopo il salvataggio. I record vi fanno riferimento.",
+      "code_taken": "Questo codice è già in uso.",
+      "rank_helper": "Più alto significa più sensibile.",
+      "audit_reads_help": "Ogni lettura di un record di questo livello viene registrata.",
+      "requires_authorisation_help": "Solo gli utenti autorizzati per questo livello ne vedono i record.",
+      "restricted_search_help": "I record di questo livello restano fuori dai risultati di ricerca per tutti gli altri.",
+      "storage_helper": "Dove possono essere conservati i file di questo livello. Nessuna significa qualsiasi.",
+      "reason_helper": "Perché questa persona ha bisogno dell’accesso. Gli auditor lo leggono.",
+      "valid_from_helper": "Oggi, se vuoto.",
+      "valid_to_helper": "Nessuna scadenza, se vuoto.",
+      "flags": {
+        "authorisation": "Richiesta",
+        "audited": "Con audit",
+        "no": "No"
+      },
+      "levels": {
+        "title": "Livelli di classificazione",
+        "intro": "Quanto può essere sensibile un record e cosa richiede ogni livello.",
+        "new": "Nuovo livello",
+        "empty": "Ancora nessun livello"
+      },
+      "authorisations": {
+        "title": "Autorizzazioni",
+        "intro": "Chi può vedere i record di un livello che richiede un’autorizzazione, e fino a quando.",
+        "new": "Concedi autorizzazione",
+        "grant": "Concedi",
+        "granted": "Autorizzazione concessa",
+        "empty": "Nessuna autorizzazione",
+        "revoke": "Revoca",
+        "revoke_title": "Revocare questa autorizzazione?",
+        "revoke_message": "{user} perderà l’accesso ai record {level} da oggi.",
+        "revoked": "Autorizzazione revocata",
+        "revoke_failed": "Impossibile revocare l’autorizzazione. Riprova."
+      }
+    }
+  }
+}

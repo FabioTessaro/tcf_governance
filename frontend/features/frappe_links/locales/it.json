@@ -1,0 +1,39 @@
+{
+  "tcf_governance": {
+    "frappe_links": {
+      "title": "Impostazioni del framework",
+      "intro": "Queste impostazioni appartengono al framework e si aprono in Desk.",
+      "new_tab": "Si apre in una nuova scheda",
+      "links": {
+        "system_settings": {
+          "label": "Impostazioni di sistema",
+          "description": "Sessioni, password, formati delle date e altre impostazioni predefinite del sito."
+        },
+        "users": {
+          "label": "Utenti",
+          "description": "Tutti gli account del sito, in Desk."
+        },
+        "roles": {
+          "label": "Ruoli",
+          "description": "I ruoli e l’accesso a Desk che ciascuno concede."
+        },
+        "role_permissions": {
+          "label": "Permessi dei ruoli",
+          "description": "Cosa può fare ogni ruolo su ogni tipo di documento."
+        },
+        "email_accounts": {
+          "label": "Account email",
+          "description": "Posta in uscita e in entrata."
+        },
+        "scheduled_jobs": {
+          "label": "Processi pianificati",
+          "description": "I processi in background e la loro ultima esecuzione."
+        },
+        "error_logs": {
+          "label": "Log degli errori",
+          "description": "Errori del server, per la diagnosi."
+        }
+      }
+    }
+  }
+}

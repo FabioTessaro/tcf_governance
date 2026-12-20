@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "classification_levels": {
+      "fields": {
+        "code": "コード",
+        "label": "名前",
+        "rank": "ランク",
+        "audit_reads": "閲覧を監査",
+        "requires_authorisation": "承認が必要",
+        "restricted_search": "検索を制限",
+        "allowed_storage_classes": "許可するストレージクラス",
+        "default_retention_class": "既定の保存期間クラス",
+        "user": "ユーザー",
+        "level": "レベル",
+        "reason": "理由",
+        "valid_from": "開始日",
+        "valid_to": "終了日",
+        "active": "状態"
+      },
+      "code_helper": "保存後は変更できません。レコードがこのコードを参照します。",
+      "code_taken": "このコードはすでに使われています。",
+      "rank_helper": "大きいほど機密性が高くなります。",
+      "audit_reads_help": "このレベルのレコードの閲覧はすべて記録されます。",
+      "requires_authorisation_help": "このレベルの承認を持つユーザーだけがレコードを閲覧できます。",
+      "restricted_search_help": "このレベルのレコードは、それ以外のユーザーの検索結果に表示されません。",
+      "storage_helper": "このレベルのファイルを保存できる場所。未選択の場合はすべて可。",
+      "reason_helper": "この人がアクセスを必要とする理由。監査担当者が確認します。",
+      "valid_from_helper": "空欄の場合は今日から。",
+      "valid_to_helper": "空欄の場合は終了日なし。",
+      "flags": {
+        "authorisation": "必要",
+        "audited": "監査対象",
+        "no": "いいえ"
+      },
+      "levels": {
+        "title": "分類レベル",
+        "intro": "レコードの機密度と、各レベルが求めること。",
+        "new": "新しいレベル",
+        "empty": "レベルはまだありません"
+      },
+      "authorisations": {
+        "title": "承認",
+        "intro": "承認が必要なレベルのレコードを誰がいつまで閲覧できるか。",
+        "new": "承認を付与",
+        "grant": "付与",
+        "granted": "承認を付与しました",
+        "empty": "承認はありません",
+        "revoke": "取り消す",
+        "revoke_title": "この承認を取り消しますか？",
+        "revoke_message": "{user} は今日から {level} のレコードにアクセスできなくなります。",
+        "revoked": "承認を取り消しました",
+        "revoke_failed": "承認を取り消せませんでした。もう一度お試しください。"
+      }
+    }
+  }
+}

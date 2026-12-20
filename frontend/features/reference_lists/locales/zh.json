@@ -1,0 +1,28 @@
+{
+  "tcf_governance": {
+    "reference_lists": {
+      "fields": {
+        "code": "代码",
+        "label": "名称",
+        "is_active": "启用",
+        "is_active_help": "参与方可以担任此角色",
+        "validation_pattern": "验证模式"
+      },
+      "code_helper": "小写字母、数字和下划线。之后无法更改。",
+      "pattern_helper": "此类型的每个标识符都必须匹配的正则表达式，例如 ^IT[0-9]{11}$。留空则接受任何值。",
+      "code_taken": "此代码已被使用。",
+      "party_types": {
+        "title": "参与方类型",
+        "intro": "参与方可以担任的角色，例如客户或供应商。请停用类型而不是删除：参与方会保留原有角色。",
+        "new": "新建参与方类型",
+        "empty": "还没有参与方类型。"
+      },
+      "identifier_types": {
+        "title": "标识符类型",
+        "intro": "参与方可以拥有的标识符种类，例如增值税号，每种可设置其值必须匹配的可选模式。",
+        "new": "新建标识符类型",
+        "empty": "还没有标识符类型。"
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "tcf_governance": {
+    "audit_trail": {
+      "title": "Registro di audit",
+      "intro": "Ogni modifica, accesso ed evento di sicurezza, in ordine. Ogni evento è concatenato al precedente, così un evento modificato o mancante viene rilevato.",
+      "label": "Eventi di audit",
+      "export": "Esporta CSV",
+      "exporting": "Esportazione…",
+      "export_failed": "L'esportazione non è riuscita. Riprova.",
+      "empty": "Nessun evento corrisponde.",
+      "columns": {
+        "timestamp": "Ora",
+        "event": "Evento",
+        "category": "Categoria",
+        "user": "Utente",
+        "ref_doctype": "Tipo di record",
+        "ref_name": "Record",
+        "channel": "Canale"
+      },
+      "categories": {
+        "data": "Dati",
+        "action": "Azione",
+        "read": "Lettura",
+        "security": "Sicurezza",
+        "configuration": "Configurazione"
+      },
+      "channels": {
+        "portal": "Portale",
+        "desk": "Desk",
+        "integration": "Integrazione",
+        "job": "Processo in background",
+        "system": "Sistema"
+      },
+      "chain": {
+        "intact": "Catena integra",
+        "broken": "Catena interrotta all'evento {seq}",
+        "unchecked": "Catena non ancora verificata",
+        "checked_at": "Ultima verifica {time}"
+      },
+      "detail": {
+        "title": "Evento di audit",
+        "time": "Ora",
+        "event": "Evento",
+        "category": "Categoria",
+        "user": "Utente",
+        "impersonated_by": "Impersonato da",
+        "channel": "Canale",
+        "record": "Record",
+        "reason": "Motivo",
+        "ip": "Indirizzo IP",
+        "trace": "ID di traccia",
+        "chain": "Posizione nella catena",
+        "position": "{stream} · n. {seq}",
+        "changes": "Modifiche",
+        "data": "Altri dati"
+      }
+    }
+  }
+}

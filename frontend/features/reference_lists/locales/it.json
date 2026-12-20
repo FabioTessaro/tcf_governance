@@ -1,0 +1,28 @@
+{
+  "tcf_governance": {
+    "reference_lists": {
+      "fields": {
+        "code": "Codice",
+        "label": "Nome",
+        "is_active": "Attivo",
+        "is_active_help": "Le parti possono assumere questo ruolo",
+        "validation_pattern": "Schema di validazione"
+      },
+      "code_helper": "Lettere minuscole, cifre e trattini bassi. Non potrà essere modificato in seguito.",
+      "pattern_helper": "Un'espressione regolare a cui deve corrispondere ogni identificativo di questo tipo, ad es. ^IT[0-9]{11}$. Lascia vuoto per accettare qualsiasi valore.",
+      "code_taken": "Questo codice è già in uso.",
+      "party_types": {
+        "title": "Tipi di parte",
+        "intro": "I ruoli che una parte può assumere, come cliente o fornitore. Disattiva un tipo invece di eliminarlo: le parti mantengono i ruoli che avevano.",
+        "new": "Nuovo tipo di parte",
+        "empty": "Nessun tipo di parte."
+      },
+      "identifier_types": {
+        "title": "Tipi di identificativo",
+        "intro": "I tipi di identificativo che una parte può avere, come la partita IVA, ognuno con uno schema facoltativo a cui i valori devono corrispondere.",
+        "new": "Nuovo tipo di identificativo",
+        "empty": "Nessun tipo di identificativo."
+      }
+    }
+  }
+}

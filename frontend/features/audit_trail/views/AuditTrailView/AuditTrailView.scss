@@ -1,0 +1,24 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with the chain's state and Export, then the table.
+
+.audit-trail-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.audit-trail-chain {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.audit-trail-checked {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.audit-trail-message {
+  margin-bottom: var(--space-4);
+}

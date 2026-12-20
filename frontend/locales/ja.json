@@ -1,0 +1,28 @@
+{
+  "tcf_governance": {
+    "app": {
+      "title": "ガバナンス"
+    },
+    "nav": {
+      "audit": "監査",
+      "audit_trail": "監査ログ",
+      "classification": "分類",
+      "levels": "レベル",
+      "authorisations": "承認",
+      "reference_lists": "参照リスト",
+      "party_types": "当事者タイプ",
+      "identifier_types": "識別子タイプ",
+      "platform": "プラットフォーム",
+      "frappe": "フレームワーク設定"
+    },
+    "common": {
+      "save": "保存",
+      "saving": "保存中…",
+      "saved": "{name} を保存しました",
+      "active": "有効",
+      "inactive": "無効",
+      "edit": "編集",
+      "view": "表示"
+    }
+  }
+}

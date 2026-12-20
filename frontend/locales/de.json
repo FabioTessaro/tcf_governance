@@ -1,0 +1,28 @@
+{
+  "tcf_governance": {
+    "app": {
+      "title": "Governance"
+    },
+    "nav": {
+      "audit": "Audit",
+      "audit_trail": "Audit-Protokoll",
+      "classification": "Klassifizierung",
+      "levels": "Stufen",
+      "authorisations": "Berechtigungen",
+      "reference_lists": "Referenzlisten",
+      "party_types": "Parteitypen",
+      "identifier_types": "Kennungstypen",
+      "platform": "Plattform",
+      "frappe": "Framework-Einstellungen"
+    },
+    "common": {
+      "save": "Speichern",
+      "saving": "Wird gespeichert…",
+      "saved": "{name} gespeichert",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "edit": "Bearbeiten",
+      "view": "Ansehen"
+    }
+  }
+}

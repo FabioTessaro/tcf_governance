@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "classification_levels": {
+      "fields": {
+        "code": "Code",
+        "label": "Name",
+        "rank": "Rang",
+        "audit_reads": "Lesezugriffe protokollieren",
+        "requires_authorisation": "Erfordert Berechtigung",
+        "restricted_search": "Eingeschränkte Suche",
+        "allowed_storage_classes": "Zulässige Speicherklassen",
+        "default_retention_class": "Standard-Aufbewahrungsklasse",
+        "user": "Benutzer",
+        "level": "Stufe",
+        "reason": "Grund",
+        "valid_from": "Von",
+        "valid_to": "Bis",
+        "active": "Status"
+      },
+      "code_helper": "Nach dem Speichern fest. Datensätze verweisen darauf.",
+      "code_taken": "Dieser Code wird bereits verwendet.",
+      "rank_helper": "Höher bedeutet sensibler.",
+      "audit_reads_help": "Jeder Lesezugriff auf einen Datensatz dieser Stufe wird protokolliert.",
+      "requires_authorisation_help": "Nur Benutzer mit einer Berechtigung für diese Stufe sehen ihre Datensätze.",
+      "restricted_search_help": "Datensätze dieser Stufe erscheinen für alle anderen nicht in Suchergebnissen.",
+      "storage_helper": "Wo Dateien dieser Stufe liegen dürfen. Keine bedeutet beliebig.",
+      "reason_helper": "Warum diese Person Zugriff braucht. Prüfer lesen es.",
+      "valid_from_helper": "Heute, wenn leer.",
+      "valid_to_helper": "Ohne Enddatum, wenn leer.",
+      "flags": {
+        "authorisation": "Erforderlich",
+        "audited": "Protokolliert",
+        "no": "Nein"
+      },
+      "levels": {
+        "title": "Klassifizierungsstufen",
+        "intro": "Wie sensibel ein Datensatz sein kann und was jede Stufe verlangt.",
+        "new": "Neue Stufe",
+        "empty": "Noch keine Stufen"
+      },
+      "authorisations": {
+        "title": "Berechtigungen",
+        "intro": "Wer Datensätze einer berechtigungspflichtigen Stufe sehen darf, und bis wann.",
+        "new": "Berechtigung erteilen",
+        "grant": "Erteilen",
+        "granted": "Berechtigung erteilt",
+        "empty": "Keine Berechtigungen",
+        "revoke": "Entziehen",
+        "revoke_title": "Diese Berechtigung entziehen?",
+        "revoke_message": "{user} verliert ab heute den Zugriff auf {level}-Datensätze.",
+        "revoked": "Berechtigung entzogen",
+        "revoke_failed": "Die Berechtigung konnte nicht entzogen werden. Bitte erneut versuchen."
+      }
+    }
+  }
+}

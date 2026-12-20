@@ -2,6 +2,27 @@
   "tcf_governance": {
     "app": {
       "title": "Governance"
+    },
+    "nav": {
+      "audit": "Audit",
+      "audit_trail": "Audit trail",
+      "classification": "Classification",
+      "levels": "Levels",
+      "authorisations": "Authorisations",
+      "reference_lists": "Reference lists",
+      "party_types": "Party types",
+      "identifier_types": "Identifier types",
+      "platform": "Platform",
+      "frappe": "Framework settings"
+    },
+    "common": {
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "{name} saved",
+      "active": "Active",
+      "inactive": "Inactive",
+      "edit": "Edit",
+      "view": "View"
     }
   }
 }

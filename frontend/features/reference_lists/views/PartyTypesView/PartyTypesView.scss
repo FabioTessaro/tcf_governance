@@ -1,0 +1,8 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with New, then the table; the form in a drawer.
+
+.party-types-view {
+  display: flex;
+  flex-direction: column;
+}

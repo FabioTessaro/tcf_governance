@@ -1,0 +1,59 @@
+{
+  "tcf_governance": {
+    "audit_trail": {
+      "title": "审计跟踪",
+      "intro": "按顺序记录每次更改、访问和安全事件。每个事件都与前一个事件链接，因此可以发现被更改或缺失的事件。",
+      "label": "审计事件",
+      "export": "导出 CSV",
+      "exporting": "正在导出…",
+      "export_failed": "导出失败。请重试。",
+      "empty": "没有匹配的事件。",
+      "columns": {
+        "timestamp": "时间",
+        "event": "事件",
+        "category": "类别",
+        "user": "用户",
+        "ref_doctype": "记录类型",
+        "ref_name": "记录",
+        "channel": "渠道"
+      },
+      "categories": {
+        "data": "数据",
+        "action": "操作",
+        "read": "读取",
+        "security": "安全",
+        "configuration": "配置"
+      },
+      "channels": {
+        "portal": "门户",
+        "desk": "Desk",
+        "integration": "集成",
+        "job": "后台任务",
+        "system": "系统"
+      },
+      "chain": {
+        "intact": "链完整",
+        "broken": "链在事件 {seq} 处断开",
+        "unchecked": "链尚未检查",
+        "checked_at": "上次检查 {time}"
+      },
+      "detail": {
+        "title": "审计事件",
+        "time": "时间",
+        "event": "事件",
+        "category": "类别",
+        "user": "用户",
+        "impersonated_by": "代为操作者",
+        "channel": "渠道",
+        "record": "记录",
+        "reason": "原因",
+        "ip": "IP 地址",
+        "trace": "跟踪 ID",
+        "chain": "在链中的位置",
+        "position": "{stream} · #{seq}",
+        "changes": "更改",
+        "data": "其他数据"
+      }
+    }
+  }
+}

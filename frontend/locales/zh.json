@@ -1,0 +1,28 @@
+{
+  "tcf_governance": {
+    "app": {
+      "title": "治理"
+    },
+    "nav": {
+      "audit": "审计",
+      "audit_trail": "审计日志",
+      "classification": "分级",
+      "levels": "级别",
+      "authorisations": "授权",
+      "reference_lists": "参考列表",
+      "party_types": "当事方类型",
+      "identifier_types": "标识符类型",
+      "platform": "平台",
+      "frappe": "框架设置"
+    },
+    "common": {
+      "save": "保存",
+      "saving": "正在保存…",
+      "saved": "已保存 {name}",
+      "active": "有效",
+      "inactive": "无效",
+      "edit": "编辑",
+      "view": "查看"
+    }
+  }
+}

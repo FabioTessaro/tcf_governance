@@ -1,0 +1,28 @@
+{
+  "tcf_governance": {
+    "reference_lists": {
+      "fields": {
+        "code": "Code",
+        "label": "Nom",
+        "is_active": "Actif",
+        "is_active_help": "Les parties peuvent prendre ce rôle",
+        "validation_pattern": "Motif de validation"
+      },
+      "code_helper": "Lettres minuscules, chiffres et tirets bas. Il ne pourra plus être modifié.",
+      "pattern_helper": "Une expression régulière que doit respecter chaque identifiant de ce type, par ex. ^IT[0-9]{11}$. Laissez vide pour accepter toute valeur.",
+      "code_taken": "Ce code est déjà utilisé.",
+      "party_types": {
+        "title": "Types de partie",
+        "intro": "Les rôles qu'une partie peut jouer, comme client ou fournisseur. Désactivez un type plutôt que de le supprimer : les parties gardent leurs rôles.",
+        "new": "Nouveau type de partie",
+        "empty": "Aucun type de partie."
+      },
+      "identifier_types": {
+        "title": "Types d'identifiant",
+        "intro": "Les types d'identifiant qu'une partie peut détenir, comme un numéro de TVA, chacun avec un motif facultatif que ses valeurs doivent respecter.",
+        "new": "Nouveau type d'identifiant",
+        "empty": "Aucun type d'identifiant."
+      }
+    }
+  }
+}

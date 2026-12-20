@@ -1,0 +1,36 @@
+{
+  "tcf_governance": {
+    "frappe_links": {
+      "title": "Framework settings",
+      "intro": "These settings belong to the framework and open in Desk.",
+      "new_tab": "Opens in a new tab",
+      "links": {
+        "system_settings": {
+          "label": "System settings",
+          "description": "Sessions, passwords, date formats and other site-wide defaults."
+        },
+        "users": { "label": "Users", "description": "Every account on the site, in Desk." },
+        "roles": {
+          "label": "Roles",
+          "description": "The roles and the desk access each one gives."
+        },
+        "role_permissions": {
+          "label": "Role permissions",
+          "description": "What each role may do on each document type."
+        },
+        "email_accounts": {
+          "label": "Email accounts",
+          "description": "Outgoing and incoming mail."
+        },
+        "scheduled_jobs": {
+          "label": "Scheduled jobs",
+          "description": "Background jobs and when they last ran."
+        },
+        "error_logs": {
+          "label": "Error logs",
+          "description": "Server errors, for troubleshooting."
+        }
+      }
+    }
+  }
+}

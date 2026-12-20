@@ -1,0 +1,8 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with Grant, then the table; the form in a drawer.
+
+.authorisations-view {
+  display: flex;
+  flex-direction: column;
+}
