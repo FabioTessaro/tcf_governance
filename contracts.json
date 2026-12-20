@@ -1656,14 +1656,7 @@
                 "title": "Valid To"
               }
             },
-            "required": [
-              "name",
-              "user",
-              "classification_level",
-              "reason",
-              "valid_from",
-              "active"
-            ],
+            "required": ["name", "user", "classification_level", "reason", "valid_from", "active"],
             "title": "AuthorisationOut",
             "type": "object"
           }
@@ -4581,14 +4574,7 @@
                 "type": "array"
               }
             },
-            "required": [
-              "name",
-              "party_name",
-              "kind",
-              "status",
-              "classification",
-              "types"
-            ],
+            "required": ["name", "party_name", "kind", "status", "classification", "types"],
             "title": "PartyRow",
             "type": "object"
           }

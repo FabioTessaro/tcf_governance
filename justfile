@@ -103,7 +103,7 @@ generate: (_fe "generate")
     # The app's API contract, by the core sdk's exporter, compared with the last release by
     # api-diff (BE-API-032); formatted by the core app's Prettier.
     PYTHONPATH="{{ root }}:{{ apps }}/{{ core }}" "{{ bench }}/env/bin/python" -m {{ core }}.sdk.contracts export {{ app }} "{{ root }}/contracts.json"
-    "{{ core_frontend }}/node_modules/.bin/prettier" --log-level warn --write $types "{{ root }}/contracts.json" "{{ root }}/frontend/generated"
+    "{{ core_frontend }}/node_modules/.bin/prettier" --log-level warn --config "{{ core_frontend }}/.prettierrc.json" --write $types "{{ root }}/contracts.json" "{{ root }}/frontend/generated"
 
 # `just generate`, then fail if a committed file changed or a new one appeared (CT-GEN-002)
 check-generated: generate

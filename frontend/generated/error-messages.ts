@@ -8,14 +8,11 @@ export const errorMessages: Record<string, Messages> = {
     errors: {
       tcf_governance: {
         access: {
-          account_exists:
-            "Ein Konto mit dieser E-Mail-Adresse existiert bereits.",
+          account_exists: "Ein Konto mit dieser E-Mail-Adresse existiert bereits.",
           own_account: "Sie können Ihr eigenes Konto hier nicht ändern.",
           protected_account: "Nur ein System Manager kann dieses Konto ändern.",
-          role_never_assignable:
-            "{role} kann nicht über das Portal zugewiesen werden.",
-          role_not_assignable:
-            "{role} ist keine Rolle, die Sie hier zuweisen können.",
+          role_never_assignable: "{role} kann nicht über das Portal zugewiesen werden.",
+          role_not_assignable: "{role} ist keine Rolle, die Sie hier zuweisen können.",
         },
         integrations: {
           client_exists: "Ein Client mit diesem Namen existiert bereits.",
@@ -46,18 +43,15 @@ export const errorMessages: Record<string, Messages> = {
     errors: {
       tcf_governance: {
         access: {
-          account_exists:
-            "Ya existe una cuenta con esta dirección de correo electrónico.",
+          account_exists: "Ya existe una cuenta con esta dirección de correo electrónico.",
           own_account: "No puede cambiar su propia cuenta aquí.",
-          protected_account:
-            "Solo un System Manager puede cambiar esta cuenta.",
+          protected_account: "Solo un System Manager puede cambiar esta cuenta.",
           role_never_assignable: "{role} no se puede asignar desde el portal.",
           role_not_assignable: "{role} no es un rol que pueda asignar aquí.",
         },
         integrations: {
           client_exists: "Ya existe un cliente con este nombre.",
-          party_fixed:
-            "La parte de un cliente no puede cambiar: cree un cliente nuevo.",
+          party_fixed: "La parte de un cliente no puede cambiar: cree un cliente nuevo.",
         },
       },
     },
@@ -69,15 +63,12 @@ export const errorMessages: Record<string, Messages> = {
           account_exists: "Un compte avec cette adresse e-mail existe déjà.",
           own_account: "Vous ne pouvez pas modifier votre propre compte ici.",
           protected_account: "Seul un System Manager peut modifier ce compte.",
-          role_never_assignable:
-            "{role} ne peut pas être attribué depuis le portail.",
-          role_not_assignable:
-            "{role} n'est pas un rôle que vous pouvez attribuer ici.",
+          role_never_assignable: "{role} ne peut pas être attribué depuis le portail.",
+          role_not_assignable: "{role} n'est pas un rôle que vous pouvez attribuer ici.",
         },
         integrations: {
           client_exists: "Un client portant ce nom existe déjà.",
-          party_fixed:
-            "La partie d'un client ne peut pas changer : créez un nouveau client.",
+          party_fixed: "La partie d'un client ne peut pas changer : créez un nouveau client.",
         },
       },
     },
@@ -88,15 +79,13 @@ export const errorMessages: Record<string, Messages> = {
         access: {
           account_exists: "Esiste già un account con questo indirizzo email.",
           own_account: "Non puoi modificare il tuo account qui.",
-          protected_account:
-            "Solo un System Manager può modificare questo account.",
+          protected_account: "Solo un System Manager può modificare questo account.",
           role_never_assignable: "{role} non può essere assegnato dal portale.",
           role_not_assignable: "{role} non è un ruolo che puoi assegnare qui.",
         },
         integrations: {
           client_exists: "Esiste già un client con questo nome.",
-          party_fixed:
-            "La parte di un client non può cambiare: crea un nuovo client.",
+          party_fixed: "La parte di un client non può cambiare: crea un nuovo client.",
         },
       },
     },
@@ -107,11 +96,9 @@ export const errorMessages: Record<string, Messages> = {
         access: {
           account_exists: "このメールアドレスのアカウントは既に存在します。",
           own_account: "ここでは自分のアカウントを変更できません。",
-          protected_account:
-            "このアカウントを変更できるのは System Manager のみです。",
+          protected_account: "このアカウントを変更できるのは System Manager のみです。",
           role_never_assignable: "{role} はポータルから割り当てできません。",
-          role_not_assignable:
-            "{role} はここで割り当てられるロールではありません。",
+          role_not_assignable: "{role} はここで割り当てられるロールではありません。",
         },
         integrations: {
           client_exists: "この名前のクライアントは既に存在します。",
