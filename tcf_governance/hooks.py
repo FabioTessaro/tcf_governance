@@ -15,7 +15,7 @@ app_license = "AGPL-3.0-only"
 required_apps = ["tcf_core"]
 
 # Core sdk versions this app supports (SYS-DEP-002).
-core_sdk_version = ">=0.2,<0.3"
+core_sdk_version = ">=0.3,<0.4"
 
 # Launcher entry (CT-REG-*): the id equals the id of frontend/manifest.ts
 # (CT-REG-003). The roles of the pages built so far, and System Manager (SYS-APP-010).
@@ -25,6 +25,14 @@ portal_apps = [
         "title": "tcf_governance.app.title",
         "icon": "admin_panel_settings",
         "route": "/governance",
-        "roles": ["System Manager", "Auditor", "Party Manager", "Security Manager"],
+        "roles": [
+            "System Manager",
+            "Auditor",
+            "Access Manager",
+            "Party Manager",
+            "Security Manager",
+            "Integration Manager",
+            "Platform Administrator",
+        ],
     },
 ]

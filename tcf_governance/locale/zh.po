@@ -1,0 +1,31 @@
+# Chinese translations for TCF_GOVERNANCE.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TCF_GOVERNANCE VERSION\n"
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "An account with this email address already exists."
+msgstr "使用此电子邮件地址的账户已存在。"
+
+msgid "You cannot change your own account here."
+msgstr "您不能在此更改自己的账户。"
+
+msgid "Only a System Manager can change this account."
+msgstr "只有 System Manager 可以更改此账户。"
+
+msgid "{role} cannot be assigned from the portal."
+msgstr "{role} 无法从门户分配。"
+
+msgid "{role} is not a role you can assign here."
+msgstr "{role} 不是您可以在此分配的角色。"
+
+msgid "A client with this name already exists."
+msgstr "已存在同名客户端。"
+
+msgid "A client's party cannot change: create a new client."
+msgstr "客户端的参与方无法更改：请创建新的客户端。"

@@ -1,0 +1,38 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 14:00:00.000000",
+ "description": "Settings of the governance app, changed by a System Manager at runtime (DOM-SET-001).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["access_section", "assignable_roles"],
+ "fields": [
+  {
+   "description": "What the Access Manager may grant and revoke in the portal (SEC-BASE-010). System Manager and Access Manager never are.",
+   "fieldname": "access_section",
+   "fieldtype": "Section Break",
+   "label": "Access"
+  },
+  {
+   "fieldname": "assignable_roles",
+   "fieldtype": "Table",
+   "label": "Assignable roles",
+   "options": "Governance Assignable Role"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-20 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Access Management",
+ "name": "Governance Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "read": 1, "role": "System Manager", "write": 1},
+  {"read": 1, "role": "Access Manager"},
+  {"read": 1, "role": "Auditor"}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

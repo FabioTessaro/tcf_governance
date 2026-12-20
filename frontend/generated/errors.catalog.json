@@ -1,0 +1,52 @@
+{
+  "//": "GENERATED \u2014 do not edit; source: tcf_governance/access_management/errors.py, tcf_governance/integration_clients/errors.py; generator: tcf_core.sdk.errors_export",
+  "codes": {
+    "tcf_governance.access.account_exists": {
+      "status": 409,
+      "message": "An account with this email address already exists.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.access.own_account": {
+      "status": 403,
+      "message": "You cannot change your own account here.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.access.protected_account": {
+      "status": 403,
+      "message": "Only a System Manager can change this account.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.access.role_never_assignable": {
+      "status": 422,
+      "message": "{role} cannot be assigned from the portal.",
+      "params": {
+        "role": "string"
+      },
+      "deprecated": false
+    },
+    "tcf_governance.access.role_not_assignable": {
+      "status": 403,
+      "message": "{role} is not a role you can assign here.",
+      "params": {
+        "role": "string"
+      },
+      "deprecated": false
+    },
+    "tcf_governance.integrations.client_exists": {
+      "status": 409,
+      "message": "A client with this name already exists.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.integrations.party_fixed": {
+      "status": 422,
+      "message": "A client's party cannot change: create a new client.",
+      "params": {},
+      "deprecated": false
+    }
+  },
+  "generic": {}
+}

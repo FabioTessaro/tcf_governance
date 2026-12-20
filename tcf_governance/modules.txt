@@ -2,3 +2,8 @@ Tcf Governance Shared
 Audit Trail
 Reference Lists
 Classification Levels
+Access Management
+Party Directory
+Integration Clients
+File Controls
+Platform Settings
