@@ -1,0 +1,45 @@
+{
+  "tcf_governance": {
+    "integration_clients": {
+      "title": "Client di integrazione",
+      "intro": "I sistemi esterni che chiamano l'API di integrazione: il soggetto per cui agisce ciascuno, cosa può fare e con quale frequenza.",
+      "new": "Nuovo client",
+      "empty": "Ancora nessun client di integrazione",
+      "fields": {
+        "client_name": "Nome",
+        "party": "Soggetto",
+        "enabled": "Stato",
+        "scopes": "Ambiti",
+        "rate_limit": "Richieste al minuto",
+        "description": "Descrizione",
+        "has_key": "Chiave"
+      },
+      "name_helper": "Non modificabile dopo il salvataggio.",
+      "party_helper": "Non modificabile dopo il salvataggio: l'account di servizio del client agisce solo per questo soggetto.",
+      "enabled_help": "Le chiamate di un client disattivato vengono rifiutate. La sua chiave resta.",
+      "scopes_helper": "Ciascuno come risorsa:read o risorsa:write, per esempio orders:read.",
+      "scope_invalid": "Scrivi un ambito come risorsa:read o risorsa:write.",
+      "rate_limit_helper": "Le chiamate oltre questo limite, al minuto, vengono rifiutate.",
+      "keys": {
+        "has_key": "Ha una chiave",
+        "no_key": "Nessuna chiave",
+        "rotate": "Rinnova chiave",
+        "rotate_title": "Rinnova la chiave di {client}",
+        "rotate_replaces": "La chiave attuale smette subito di funzionare. Il sistema deve passare a quella nuova.",
+        "rotate_first": "Il client riceve la sua prima chiave.",
+        "reason": "Motivo",
+        "reason_helper": "Conservato nel registro di audit.",
+        "rotate_failed": "Non è stato possibile rinnovare la chiave. Riprova.",
+        "key": "Chiave API",
+        "secret": "Segreto API",
+        "done": "Fatto",
+        "cancel": "Annulla",
+        "revoke": "Revoca chiave",
+        "revoke_title": "Revocare questa chiave?",
+        "revoke_message": "{client} smette di funzionare finché non riceve una nuova chiave.",
+        "revoked": "Chiave revocata",
+        "revoke_failed": "Non è stato possibile revocare la chiave. Riprova."
+      }
+    }
+  }
+}

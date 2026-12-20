@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "access_management": {
+      "fields": {
+        "name": "姓名",
+        "user": "账户",
+        "email": "电子邮件地址",
+        "first_name": "名",
+        "last_name": "姓",
+        "user_type": "类型",
+        "roles": "角色",
+        "parties": "参与方",
+        "enabled": "状态",
+        "last_login": "上次登录",
+        "send_link": "发送设置密码的链接"
+      },
+      "types": {
+        "internal": "内部",
+        "external": "外部",
+        "service": "服务账户"
+      },
+      "disabled": "已停用",
+      "never": "从未",
+      "enabled_help": "已停用的账户无法登录。其记录会保留。",
+      "roles_helper": "仅限可分配角色列表中的角色。",
+      "other_roles": "其他角色，仅 System Manager 可更改",
+      "send_link_help": "对方通过该链接设置密码。",
+      "accounts": {
+        "title": "账户",
+        "intro": "谁可以登录、拥有哪些角色。导出列表以进行访问审查。",
+        "new": "新建账户",
+        "create": "创建账户",
+        "created": "已创建账户 {user}",
+        "empty": "没有匹配的账户",
+        "export": "导出审查",
+        "exporting": "正在导出…",
+        "export_failed": "无法导出审查。请重试。",
+        "save_roles": "保存角色",
+        "roles_saved": "角色已保存",
+        "send_link": "发送设置密码链接",
+        "sending": "正在发送…",
+        "link_sent": "链接已发送",
+        "link_failed": "无法发送链接。请重试。",
+        "not_manageable": "您无法在此更改此账户：它是您自己的账户、服务账户，或拥有只有 System Manager 才能更改的角色。"
+      },
+      "assignable": {
+        "title": "可分配角色",
+        "intro": "Access Manager 可在账户页面分配的角色。",
+        "helper": "System Manager 和 Access Manager 永远不在此列表中。",
+        "saved": "可分配角色已保存",
+        "empty": "尚无可分配的角色。",
+        "load_failed": "无法加载列表。请刷新页面。"
+      }
+    }
+  }
+}

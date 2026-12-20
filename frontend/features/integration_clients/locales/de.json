@@ -1,0 +1,45 @@
+{
+  "tcf_governance": {
+    "integration_clients": {
+      "title": "Integrations-Clients",
+      "intro": "Die externen Systeme, die die Integrations-API aufrufen: für welche Partei jedes handelt, was es darf und wie oft.",
+      "new": "Neuer Client",
+      "empty": "Noch keine Integrations-Clients",
+      "fields": {
+        "client_name": "Name",
+        "party": "Partei",
+        "enabled": "Status",
+        "scopes": "Bereiche",
+        "rate_limit": "Anfragen pro Minute",
+        "description": "Beschreibung",
+        "has_key": "Schlüssel"
+      },
+      "name_helper": "Nach dem Speichern unveränderlich.",
+      "party_helper": "Nach dem Speichern unveränderlich: Das Dienstkonto des Clients handelt nur für diese Partei.",
+      "enabled_help": "Aufrufe eines deaktivierten Clients werden abgelehnt. Sein Schlüssel bleibt erhalten.",
+      "scopes_helper": "Jeweils als Ressource:read oder Ressource:write, zum Beispiel orders:read.",
+      "scope_invalid": "Geben Sie einen Bereich als Ressource:read oder Ressource:write an.",
+      "rate_limit_helper": "Aufrufe über diesem Wert pro Minute werden abgelehnt.",
+      "keys": {
+        "has_key": "Hat einen Schlüssel",
+        "no_key": "Kein Schlüssel",
+        "rotate": "Schlüssel erneuern",
+        "rotate_title": "Schlüssel von {client} erneuern",
+        "rotate_replaces": "Der aktuelle Schlüssel funktioniert sofort nicht mehr. Das System muss auf den neuen umstellen.",
+        "rotate_first": "Der Client erhält seinen ersten Schlüssel.",
+        "reason": "Grund",
+        "reason_helper": "Wird im Prüfprotokoll gespeichert.",
+        "rotate_failed": "Der Schlüssel konnte nicht erneuert werden. Versuchen Sie es erneut.",
+        "key": "API-Schlüssel",
+        "secret": "API-Geheimnis",
+        "done": "Fertig",
+        "cancel": "Abbrechen",
+        "revoke": "Schlüssel widerrufen",
+        "revoke_title": "Diesen Schlüssel widerrufen?",
+        "revoke_message": "{client} funktioniert erst wieder mit einem neuen Schlüssel.",
+        "revoked": "Schlüssel widerrufen",
+        "revoke_failed": "Der Schlüssel konnte nicht widerrufen werden. Versuchen Sie es erneut."
+      }
+    }
+  }
+}

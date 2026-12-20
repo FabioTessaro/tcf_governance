@@ -1,0 +1,29 @@
+{
+  "tcf_governance": {
+    "platform_settings": {
+      "title": "Configuración de la plataforma",
+      "intro": "El nombre del portal, qué aplicación aporta cada capacidad, los límites de frecuencia de la API y la duración de las sesiones.",
+      "load_failed": "No se pudo cargar la configuración. Vuelva a cargar la página.",
+      "saved": "Configuración guardada",
+      "fields": {
+        "portal_name": "Nombre del portal",
+        "rate_limit_default": "Lecturas",
+        "rate_limit_write": "Cambios",
+        "rate_limit_expensive": "Exportaciones y llamadas costosas",
+        "rate_limit_guest": "Visitantes sin sesión",
+        "session_minutes_system_users": "Cuentas internas",
+        "session_minutes_website_users": "Cuentas externas"
+      },
+      "portal_name_helper": "Visible para todos. Vacío usa el nombre predeterminado.",
+      "capabilities": "Proveedores de capacidades",
+      "provider_of": "Proveedor de {capability}",
+      "provider_helper": "Vacío usa la alternativa predeterminada.",
+      "no_provider": "Ninguna aplicación instalada la ofrece: se usa la alternativa predeterminada.",
+      "no_capabilities": "No hay capacidades definidas.",
+      "rate_limits": "Límites de frecuencia de la API",
+      "per_minute": "Solicitudes por minuto y cuenta.",
+      "sessions": "Duración de la sesión",
+      "minutes_helper": "Minutos sin actividad antes de volver a iniciar sesión. Al menos 15."
+    }
+  }
+}

@@ -9,11 +9,21 @@
       "classification": "分级",
       "levels": "级别",
       "authorisations": "授权",
-      "reference_lists": "参考列表",
       "party_types": "当事方类型",
       "identifier_types": "标识符类型",
       "platform": "平台",
-      "frappe": "框架设置"
+      "frappe": "框架设置",
+      "access": "访问",
+      "accounts": "账户",
+      "assignable_roles": "可分配角色",
+      "files": "文件",
+      "file_policies": "文件策略",
+      "quarantine": "隔离区",
+      "parties_group": "参与方",
+      "parties": "参与方目录",
+      "integrations": "集成",
+      "integration_clients": "集成客户端",
+      "platform_settings": "平台设置"
     },
     "common": {
       "save": "保存",

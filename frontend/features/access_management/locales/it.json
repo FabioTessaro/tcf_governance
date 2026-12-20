@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "access_management": {
+      "fields": {
+        "name": "Nome",
+        "user": "Account",
+        "email": "Indirizzo email",
+        "first_name": "Nome",
+        "last_name": "Cognome",
+        "user_type": "Tipo",
+        "roles": "Ruoli",
+        "parties": "Soggetti",
+        "enabled": "Stato",
+        "last_login": "Ultimo accesso",
+        "send_link": "Invia un link per impostare la password"
+      },
+      "types": {
+        "internal": "Interno",
+        "external": "Esterno",
+        "service": "Account di servizio"
+      },
+      "disabled": "Disattivato",
+      "never": "Mai",
+      "enabled_help": "Un account disattivato non può accedere. I suoi dati restano.",
+      "roles_helper": "Solo i ruoli dell'elenco dei ruoli assegnabili.",
+      "other_roles": "Altri ruoli, modificabili solo da un System Manager",
+      "send_link_help": "La persona sceglie una password tramite il link.",
+      "accounts": {
+        "title": "Account",
+        "intro": "Chi può accedere e con quali ruoli. Esporta l'elenco per la revisione degli accessi.",
+        "new": "Nuovo account",
+        "create": "Crea account",
+        "created": "Account {user} creato",
+        "empty": "Nessun account corrisponde",
+        "export": "Esporta revisione",
+        "exporting": "Esportazione…",
+        "export_failed": "Non è stato possibile esportare la revisione. Riprova.",
+        "save_roles": "Salva ruoli",
+        "roles_saved": "Ruoli salvati",
+        "send_link": "Invia link per la password",
+        "sending": "Invio…",
+        "link_sent": "Link inviato",
+        "link_failed": "Non è stato possibile inviare il link. Riprova.",
+        "not_manageable": "Non puoi modificare questo account qui: è il tuo, è un account di servizio oppure ha un ruolo che solo un System Manager può modificare."
+      },
+      "assignable": {
+        "title": "Ruoli assegnabili",
+        "intro": "I ruoli che un Access Manager può assegnare nella pagina degli account.",
+        "helper": "System Manager e Access Manager non sono mai in questo elenco.",
+        "saved": "Ruoli assegnabili salvati",
+        "empty": "Nessun ruolo è ancora assegnabile.",
+        "load_failed": "Non è stato possibile caricare l'elenco. Ricarica la pagina."
+      }
+    }
+  }
+}

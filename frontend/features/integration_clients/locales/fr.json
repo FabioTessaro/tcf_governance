@@ -1,0 +1,45 @@
+{
+  "tcf_governance": {
+    "integration_clients": {
+      "title": "Clients d'intégration",
+      "intro": "Les systèmes externes qui appellent l'API d'intégration : la partie pour laquelle chacun agit, ce qu'il peut faire et à quelle fréquence.",
+      "new": "Nouveau client",
+      "empty": "Aucun client d'intégration pour l'instant",
+      "fields": {
+        "client_name": "Nom",
+        "party": "Partie",
+        "enabled": "Statut",
+        "scopes": "Portées",
+        "rate_limit": "Requêtes par minute",
+        "description": "Description",
+        "has_key": "Clé"
+      },
+      "name_helper": "Non modifiable une fois enregistré.",
+      "party_helper": "Non modifiable une fois enregistré : le compte de service du client agit uniquement pour cette partie.",
+      "enabled_help": "Les appels d'un client désactivé sont refusés. Sa clé est conservée.",
+      "scopes_helper": "Chacune sous la forme ressource:read ou ressource:write, par exemple orders:read.",
+      "scope_invalid": "Écrivez une portée sous la forme ressource:read ou ressource:write.",
+      "rate_limit_helper": "Les appels au-delà de cette limite par minute sont refusés.",
+      "keys": {
+        "has_key": "A une clé",
+        "no_key": "Aucune clé",
+        "rotate": "Renouveler la clé",
+        "rotate_title": "Renouveler la clé de {client}",
+        "rotate_replaces": "La clé actuelle cesse immédiatement de fonctionner. Le système doit passer à la nouvelle.",
+        "rotate_first": "Le client reçoit sa première clé.",
+        "reason": "Motif",
+        "reason_helper": "Conservé dans la piste d'audit.",
+        "rotate_failed": "La clé n'a pas pu être renouvelée. Réessayez.",
+        "key": "Clé d'API",
+        "secret": "Secret d'API",
+        "done": "Terminé",
+        "cancel": "Annuler",
+        "revoke": "Révoquer la clé",
+        "revoke_title": "Révoquer cette clé ?",
+        "revoke_message": "{client} cesse de fonctionner jusqu'à ce qu'il reçoive une nouvelle clé.",
+        "revoked": "Clé révoquée",
+        "revoke_failed": "La clé n'a pas pu être révoquée. Réessayez."
+      }
+    }
+  }
+}

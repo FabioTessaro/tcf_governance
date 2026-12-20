@@ -1,0 +1,9 @@
+@use "@/styles/abstracts" as *;
+
+// The warning before rotating, in body text; the secret after.
+
+.rotate-key-intro {
+  @include type-role("body-s");
+
+  margin: 0;
+}

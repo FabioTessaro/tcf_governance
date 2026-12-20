@@ -16,5 +16,16 @@
   "download",
   "block",
   "edit",
-  "visibility"
+  "visibility",
+  "delete",
+  "person_add",
+  "link_off",
+  "key",
+  "tune",
+  "manage_accounts",
+  "hub",
+  "folder_managed",
+  "gpp_maybe",
+  "corporate_fare",
+  "lock_person"
 ]

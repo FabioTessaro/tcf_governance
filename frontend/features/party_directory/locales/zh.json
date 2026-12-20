@@ -1,0 +1,51 @@
+{
+  "tcf_governance": {
+    "party_directory": {
+      "title": "参与方",
+      "intro": "平台往来的组织和个人、其标识符以及代表其操作的外部账户。",
+      "new": "新建参与方",
+      "empty": "没有匹配的参与方",
+      "load_failed": "无法打开参与方。请重试。",
+      "fields": {
+        "name": "ID",
+        "party_name": "名称",
+        "kind": "类别",
+        "status": "状态",
+        "classification": "密级",
+        "types": "类型",
+        "identifiers": "标识符",
+        "identifier_type": "标识符类型",
+        "identifier_value": "值",
+        "member": "外部账户",
+        "email": "电子邮件地址",
+        "first_name": "名",
+        "last_name": "姓",
+        "member_role": "在参与方中的职务",
+        "is_primary": "主要联系人"
+      },
+      "kinds": {
+        "Organisation": "组织",
+        "Person": "个人"
+      },
+      "types_helper": "该参与方对我们的身份：供应商、客户……",
+      "no_identifiers": "尚无标识符。",
+      "add_identifier": "添加标识符",
+      "remove_identifier": "移除标识符",
+      "member_role_helper": "例如：采购员、质量经理。",
+      "members": {
+        "title": "成员",
+        "empty": "尚无人代表该参与方操作。",
+        "add": "添加成员",
+        "added": "成员已添加",
+        "existing": "现有账户",
+        "invite": "通过电子邮件邀请",
+        "end": "结束成员关系",
+        "end_for": "结束 {user} 的成员关系",
+        "end_title": "结束此成员关系？",
+        "end_message": "从今天起 {user} 将不再代表 {party} 操作。记录会保留。",
+        "ended": "成员关系已结束",
+        "end_failed": "无法结束成员关系。请重试。"
+      }
+    }
+  }
+}

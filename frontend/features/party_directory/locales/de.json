@@ -1,0 +1,51 @@
+{
+  "tcf_governance": {
+    "party_directory": {
+      "title": "Parteien",
+      "intro": "Die Organisationen und Personen, mit denen die Plattform zu tun hat, ihre Kennungen und die externen Konten, die für sie handeln.",
+      "new": "Neue Partei",
+      "empty": "Keine passenden Parteien",
+      "load_failed": "Die Partei konnte nicht geöffnet werden. Versuchen Sie es erneut.",
+      "fields": {
+        "name": "ID",
+        "party_name": "Name",
+        "kind": "Art",
+        "status": "Status",
+        "classification": "Klassifizierung",
+        "types": "Typen",
+        "identifiers": "Kennungen",
+        "identifier_type": "Kennungstyp",
+        "identifier_value": "Wert",
+        "member": "Externes Konto",
+        "email": "E-Mail-Adresse",
+        "first_name": "Vorname",
+        "last_name": "Nachname",
+        "member_role": "Rolle bei der Partei",
+        "is_primary": "Hauptkontakt"
+      },
+      "kinds": {
+        "Organisation": "Organisation",
+        "Person": "Person"
+      },
+      "types_helper": "Was die Partei für uns ist: Lieferant, Kunde…",
+      "no_identifiers": "Noch keine Kennungen.",
+      "add_identifier": "Kennung hinzufügen",
+      "remove_identifier": "Kennung entfernen",
+      "member_role_helper": "Zum Beispiel: Einkäufer, Qualitätsleiter.",
+      "members": {
+        "title": "Mitglieder",
+        "empty": "Noch handelt niemand für diese Partei.",
+        "add": "Mitglied hinzufügen",
+        "added": "Mitglied hinzugefügt",
+        "existing": "Bestehendes Konto",
+        "invite": "Per E-Mail einladen",
+        "end": "Mitgliedschaft beenden",
+        "end_for": "Mitgliedschaft von {user} beenden",
+        "end_title": "Diese Mitgliedschaft beenden?",
+        "end_message": "{user} handelt ab heute nicht mehr für {party}. Der Datensatz bleibt erhalten.",
+        "ended": "Mitgliedschaft beendet",
+        "end_failed": "Die Mitgliedschaft konnte nicht beendet werden. Versuchen Sie es erneut."
+      }
+    }
+  }
+}

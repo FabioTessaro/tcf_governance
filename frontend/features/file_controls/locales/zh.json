@@ -1,0 +1,57 @@
+{
+  "tcf_governance": {
+    "file_controls": {
+      "fields": {
+        "policy": "策略",
+        "app": "应用",
+        "max_size": "大小上限",
+        "antivirus": "防病毒",
+        "allowed_types": "文件类型",
+        "storage_class": "存储类别",
+        "tightened": "设置",
+        "file_name": "文件",
+        "scan_status": "扫描",
+        "scan_detail": "发现",
+        "attached_to": "附加到",
+        "uploaded_by": "上传者",
+        "uploaded_on": "上传时间",
+        "size": "大小"
+      },
+      "antivirus": {
+        "off": "不扫描",
+        "async": "上传后扫描",
+        "required": "访问前扫描"
+      },
+      "scan": {
+        "pending": "等待中",
+        "infected": "已感染",
+        "failed": "扫描失败"
+      },
+      "declared": {
+        "max_size": "声明的大小上限",
+        "antivirus": "声明的防病毒设置",
+        "allowed_types": "声明的文件类型"
+      },
+      "any_type": "除程序外的任何类型",
+      "tightened": "已收紧",
+      "as_declared": "按声明",
+      "tighten": "收紧",
+      "reset": "恢复为声明值",
+      "saved": "策略 {policy} 已保存",
+      "max_size_helper": "小于声明的上限。留空则保持不变。",
+      "antivirus_helper": "比声明更严格。留空则保持不变。",
+      "allowed_types_helper": "MIME 类型，仅限声明的类型。留空则保持不变。",
+      "policies": {
+        "title": "文件策略",
+        "intro": "各应用文件的存储与检查方式。此处只能让策略更严格。",
+        "empty": "没有文件策略",
+        "load_failed": "无法加载策略。请刷新页面。"
+      },
+      "quarantine": {
+        "title": "隔离区",
+        "intro": "防病毒尚未放行的文件：等待扫描、已感染或扫描失败。",
+        "empty": "隔离区中没有文件"
+      }
+    }
+  }
+}

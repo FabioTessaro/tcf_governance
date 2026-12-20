@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "access_management": {
+      "fields": {
+        "name": "Name",
+        "user": "Konto",
+        "email": "E-Mail-Adresse",
+        "first_name": "Vorname",
+        "last_name": "Nachname",
+        "user_type": "Typ",
+        "roles": "Rollen",
+        "parties": "Parteien",
+        "enabled": "Status",
+        "last_login": "Letzte Anmeldung",
+        "send_link": "Link zum Festlegen des Passworts senden"
+      },
+      "types": {
+        "internal": "Intern",
+        "external": "Extern",
+        "service": "Dienstkonto"
+      },
+      "disabled": "Deaktiviert",
+      "never": "Nie",
+      "enabled_help": "Ein deaktiviertes Konto kann sich nicht anmelden. Seine Datensätze bleiben erhalten.",
+      "roles_helper": "Nur die Rollen der Liste zuweisbarer Rollen.",
+      "other_roles": "Weitere Rollen, nur von einem System Manager änderbar",
+      "send_link_help": "Die Person wählt über den Link ein Passwort.",
+      "accounts": {
+        "title": "Konten",
+        "intro": "Wer sich mit welchen Rollen anmelden kann. Exportieren Sie die Liste für die Zugriffsprüfung.",
+        "new": "Neues Konto",
+        "create": "Konto anlegen",
+        "created": "Konto {user} angelegt",
+        "empty": "Keine passenden Konten",
+        "export": "Prüfung exportieren",
+        "exporting": "Wird exportiert…",
+        "export_failed": "Die Prüfung konnte nicht exportiert werden. Versuchen Sie es erneut.",
+        "save_roles": "Rollen speichern",
+        "roles_saved": "Rollen gespeichert",
+        "send_link": "Passwort-Link senden",
+        "sending": "Wird gesendet…",
+        "link_sent": "Link gesendet",
+        "link_failed": "Der Link konnte nicht gesendet werden. Versuchen Sie es erneut.",
+        "not_manageable": "Sie können dieses Konto hier nicht ändern: Es ist Ihr eigenes, ein Dienstkonto oder es hat eine Rolle, die nur ein System Manager ändern kann."
+      },
+      "assignable": {
+        "title": "Zuweisbare Rollen",
+        "intro": "Die Rollen, die ein Access Manager auf der Kontenseite zuweisen kann.",
+        "helper": "System Manager und Access Manager stehen nie auf dieser Liste.",
+        "saved": "Zuweisbare Rollen gespeichert",
+        "empty": "Noch keine Rollen zuweisbar.",
+        "load_failed": "Die Liste konnte nicht geladen werden. Laden Sie die Seite neu."
+      }
+    }
+  }
+}

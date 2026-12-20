@@ -1,0 +1,13 @@
+@use "@/styles/abstracts" as *;
+
+// The page head, a load error if any, then the table; a policy's tightening
+// in a drawer.
+
+.file-policies-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.file-policies-message {
+  margin-block-end: var(--space-4);
+}

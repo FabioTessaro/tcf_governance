@@ -1,0 +1,13 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with New party, then the table; a party, its form and its
+// members, in a drawer.
+
+.parties-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.parties-message {
+  margin-block-end: var(--space-4);
+}

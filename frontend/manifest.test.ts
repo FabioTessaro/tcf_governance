@@ -19,6 +19,9 @@ describe("manifest of tcf_governance", () => {
   it("opens the first page the user's roles reach", () => {
     expect(homeRoute(["Auditor"])).toBe("governance-audit-trail");
     expect(homeRoute(["Security Manager"])).toBe("governance-classification-levels");
-    expect(homeRoute(["Party Manager"])).toBe("governance-party-types");
+    expect(homeRoute(["Party Manager"])).toBe("governance-parties");
+    expect(homeRoute(["Access Manager"])).toBe("governance-accounts");
+    expect(homeRoute(["Integration Manager"])).toBe("governance-integration-clients");
+    expect(homeRoute(["Platform Administrator"])).toBe("governance-platform-settings");
   });
 });

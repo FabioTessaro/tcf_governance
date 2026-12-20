@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "access_management": {
+      "fields": {
+        "name": "Nom",
+        "user": "Compte",
+        "email": "Adresse e-mail",
+        "first_name": "Prénom",
+        "last_name": "Nom",
+        "user_type": "Type",
+        "roles": "Rôles",
+        "parties": "Parties",
+        "enabled": "Statut",
+        "last_login": "Dernière connexion",
+        "send_link": "Envoyer un lien pour définir le mot de passe"
+      },
+      "types": {
+        "internal": "Interne",
+        "external": "Externe",
+        "service": "Compte de service"
+      },
+      "disabled": "Désactivé",
+      "never": "Jamais",
+      "enabled_help": "Un compte désactivé ne peut pas se connecter. Ses enregistrements sont conservés.",
+      "roles_helper": "Uniquement les rôles de la liste des rôles attribuables.",
+      "other_roles": "Autres rôles, modifiables uniquement par un System Manager",
+      "send_link_help": "La personne choisit un mot de passe via le lien.",
+      "accounts": {
+        "title": "Comptes",
+        "intro": "Qui peut se connecter, avec quels rôles. Exportez la liste pour la revue des accès.",
+        "new": "Nouveau compte",
+        "create": "Créer le compte",
+        "created": "Compte {user} créé",
+        "empty": "Aucun compte ne correspond",
+        "export": "Exporter la revue",
+        "exporting": "Exportation…",
+        "export_failed": "La revue n'a pas pu être exportée. Réessayez.",
+        "save_roles": "Enregistrer les rôles",
+        "roles_saved": "Rôles enregistrés",
+        "send_link": "Envoyer le lien de mot de passe",
+        "sending": "Envoi…",
+        "link_sent": "Lien envoyé",
+        "link_failed": "Le lien n'a pas pu être envoyé. Réessayez.",
+        "not_manageable": "Vous ne pouvez pas modifier ce compte ici : c'est le vôtre, un compte de service, ou il a un rôle que seul un System Manager peut modifier."
+      },
+      "assignable": {
+        "title": "Rôles attribuables",
+        "intro": "Les rôles qu'un Access Manager peut attribuer sur la page des comptes.",
+        "helper": "System Manager et Access Manager ne figurent jamais dans cette liste.",
+        "saved": "Rôles attribuables enregistrés",
+        "empty": "Aucun rôle n'est encore attribuable.",
+        "load_failed": "La liste n'a pas pu être chargée. Rechargez la page."
+      }
+    }
+  }
+}

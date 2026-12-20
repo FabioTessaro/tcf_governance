@@ -1,0 +1,29 @@
+{
+  "tcf_governance": {
+    "platform_settings": {
+      "title": "Impostazioni della piattaforma",
+      "intro": "Il nome del portale, quale app fornisce ogni funzionalità, i limiti di frequenza dell'API e la durata delle sessioni.",
+      "load_failed": "Non è stato possibile caricare le impostazioni. Ricarica la pagina.",
+      "saved": "Impostazioni salvate",
+      "fields": {
+        "portal_name": "Nome del portale",
+        "rate_limit_default": "Letture",
+        "rate_limit_write": "Modifiche",
+        "rate_limit_expensive": "Esportazioni e chiamate onerose",
+        "rate_limit_guest": "Visitatori non autenticati",
+        "session_minutes_system_users": "Account interni",
+        "session_minutes_website_users": "Account esterni"
+      },
+      "portal_name_helper": "Visibile a tutti. Vuoto usa il nome predefinito.",
+      "capabilities": "Fornitori di funzionalità",
+      "provider_of": "Fornitore di {capability}",
+      "provider_helper": "Vuoto usa la soluzione predefinita.",
+      "no_provider": "Nessuna app installata la fornisce: si usa la soluzione predefinita.",
+      "no_capabilities": "Nessuna funzionalità definita.",
+      "rate_limits": "Limiti di frequenza dell'API",
+      "per_minute": "Richieste al minuto, per account.",
+      "sessions": "Durata della sessione",
+      "minutes_helper": "Minuti di inattività prima di dover accedere di nuovo. Almeno 15."
+    }
+  }
+}

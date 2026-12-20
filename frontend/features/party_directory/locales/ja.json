@@ -1,0 +1,51 @@
+{
+  "tcf_governance": {
+    "party_directory": {
+      "title": "取引先",
+      "intro": "プラットフォームが取引する組織と個人、その識別子、代理で操作する社外アカウント。",
+      "new": "新しい取引先",
+      "empty": "該当する取引先はありません",
+      "load_failed": "取引先を開けませんでした。もう一度お試しください。",
+      "fields": {
+        "name": "ID",
+        "party_name": "名称",
+        "kind": "種別",
+        "status": "状態",
+        "classification": "機密区分",
+        "types": "種類",
+        "identifiers": "識別子",
+        "identifier_type": "識別子の種類",
+        "identifier_value": "値",
+        "member": "社外アカウント",
+        "email": "メールアドレス",
+        "first_name": "名",
+        "last_name": "姓",
+        "member_role": "取引先での役割",
+        "is_primary": "主担当"
+      },
+      "kinds": {
+        "Organisation": "組織",
+        "Person": "個人"
+      },
+      "types_helper": "当社にとっての位置付け：仕入先、顧客など",
+      "no_identifiers": "識別子はまだありません。",
+      "add_identifier": "識別子を追加",
+      "remove_identifier": "識別子を削除",
+      "member_role_helper": "例：購買担当、品質管理責任者。",
+      "members": {
+        "title": "メンバー",
+        "empty": "この取引先の代理で操作する人はまだいません。",
+        "add": "メンバーを追加",
+        "added": "メンバーを追加しました",
+        "existing": "既存のアカウント",
+        "invite": "メールで招待",
+        "end": "メンバーシップを終了",
+        "end_for": "{user} のメンバーシップを終了",
+        "end_title": "このメンバーシップを終了しますか？",
+        "end_message": "{user} は本日から {party} の代理で操作できなくなります。記録は残ります。",
+        "ended": "メンバーシップを終了しました",
+        "end_failed": "メンバーシップを終了できませんでした。もう一度お試しください。"
+      }
+    }
+  }
+}

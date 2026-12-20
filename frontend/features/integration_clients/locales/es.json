@@ -1,0 +1,45 @@
+{
+  "tcf_governance": {
+    "integration_clients": {
+      "title": "Clientes de integración",
+      "intro": "Los sistemas externos que llaman a la API de integración: la parte por la que actúa cada uno, qué puede hacer y con qué frecuencia.",
+      "new": "Nuevo cliente",
+      "empty": "Todavía no hay clientes de integración",
+      "fields": {
+        "client_name": "Nombre",
+        "party": "Parte",
+        "enabled": "Estado",
+        "scopes": "Ámbitos",
+        "rate_limit": "Solicitudes por minuto",
+        "description": "Descripción",
+        "has_key": "Clave"
+      },
+      "name_helper": "No se puede cambiar una vez guardado.",
+      "party_helper": "No se puede cambiar una vez guardado: la cuenta de servicio del cliente actúa solo por esta parte.",
+      "enabled_help": "Las llamadas de un cliente desactivado se rechazan. Su clave se conserva.",
+      "scopes_helper": "Cada uno como recurso:read o recurso:write, por ejemplo orders:read.",
+      "scope_invalid": "Escriba un ámbito como recurso:read o recurso:write.",
+      "rate_limit_helper": "Las llamadas que superen este valor por minuto se rechazan.",
+      "keys": {
+        "has_key": "Tiene clave",
+        "no_key": "Sin clave",
+        "rotate": "Rotar clave",
+        "rotate_title": "Rotar la clave de {client}",
+        "rotate_replaces": "La clave actual deja de funcionar de inmediato. El sistema debe pasar a la nueva.",
+        "rotate_first": "El cliente recibe su primera clave.",
+        "reason": "Motivo",
+        "reason_helper": "Se guarda en el registro de auditoría.",
+        "rotate_failed": "No se pudo rotar la clave. Inténtelo de nuevo.",
+        "key": "Clave de API",
+        "secret": "Secreto de API",
+        "done": "Listo",
+        "cancel": "Cancelar",
+        "revoke": "Revocar clave",
+        "revoke_title": "¿Revocar esta clave?",
+        "revoke_message": "{client} deja de funcionar hasta que reciba una clave nueva.",
+        "revoked": "Clave revocada",
+        "revoke_failed": "No se pudo revocar la clave. Inténtelo de nuevo."
+      }
+    }
+  }
+}

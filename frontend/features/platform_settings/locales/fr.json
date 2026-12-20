@@ -1,0 +1,29 @@
+{
+  "tcf_governance": {
+    "platform_settings": {
+      "title": "Paramètres de la plateforme",
+      "intro": "Le nom du portail, l'application qui fournit chaque capacité, les limites de débit de l'API et la durée des sessions.",
+      "load_failed": "Les paramètres n'ont pas pu être chargés. Rechargez la page.",
+      "saved": "Paramètres enregistrés",
+      "fields": {
+        "portal_name": "Nom du portail",
+        "rate_limit_default": "Lectures",
+        "rate_limit_write": "Modifications",
+        "rate_limit_expensive": "Exports et appels lourds",
+        "rate_limit_guest": "Visiteurs non connectés",
+        "session_minutes_system_users": "Comptes internes",
+        "session_minutes_website_users": "Comptes externes"
+      },
+      "portal_name_helper": "Visible par tous. Vide utilise le nom intégré.",
+      "capabilities": "Fournisseurs de capacités",
+      "provider_of": "Fournisseur de {capability}",
+      "provider_helper": "Vide utilise la solution intégrée.",
+      "no_provider": "Aucune application installée ne la fournit : la solution intégrée est utilisée.",
+      "no_capabilities": "Aucune capacité définie.",
+      "rate_limits": "Limites de débit de l'API",
+      "per_minute": "Requêtes par minute et par compte.",
+      "sessions": "Durée de session",
+      "minutes_helper": "Minutes d'inactivité avant de devoir se reconnecter. Au moins 15."
+    }
+  }
+}

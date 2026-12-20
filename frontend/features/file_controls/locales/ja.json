@@ -1,0 +1,57 @@
+{
+  "tcf_governance": {
+    "file_controls": {
+      "fields": {
+        "policy": "ポリシー",
+        "app": "アプリ",
+        "max_size": "サイズ上限",
+        "antivirus": "ウイルス対策",
+        "allowed_types": "ファイル形式",
+        "storage_class": "ストレージクラス",
+        "tightened": "設定",
+        "file_name": "ファイル",
+        "scan_status": "スキャン",
+        "scan_detail": "検出内容",
+        "attached_to": "添付先",
+        "uploaded_by": "アップロードした人",
+        "uploaded_on": "アップロード日時",
+        "size": "サイズ"
+      },
+      "antivirus": {
+        "off": "スキャンなし",
+        "async": "アップロード後にスキャン",
+        "required": "アクセス前にスキャン"
+      },
+      "scan": {
+        "pending": "待機中",
+        "infected": "感染",
+        "failed": "スキャン失敗"
+      },
+      "declared": {
+        "max_size": "宣言されたサイズ上限",
+        "antivirus": "宣言されたウイルス対策",
+        "allowed_types": "宣言されたファイル形式"
+      },
+      "any_type": "プログラム以外のすべての形式",
+      "tightened": "強化済み",
+      "as_declared": "宣言どおり",
+      "tighten": "強化",
+      "reset": "宣言どおりに戻す",
+      "saved": "ポリシー {policy} を保存しました",
+      "max_size_helper": "宣言された上限より小さい値。空欄なら変更しません。",
+      "antivirus_helper": "宣言より厳しい設定。空欄なら変更しません。",
+      "allowed_types_helper": "MIME タイプ（宣言されたものの中から）。空欄なら変更しません。",
+      "policies": {
+        "title": "ファイルポリシー",
+        "intro": "各アプリのファイルの保存方法とチェック方法。ここではポリシーを厳しくすることだけができます。",
+        "empty": "ファイルポリシーはありません",
+        "load_failed": "ポリシーを読み込めませんでした。ページを再読み込みしてください。"
+      },
+      "quarantine": {
+        "title": "隔離",
+        "intro": "ウイルス対策で解放されていないファイル：スキャン待ち、感染、またはスキャン失敗。",
+        "empty": "隔離中のファイルはありません"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+@use "@/styles/abstracts" as *;
+
+// What the code declares, as label and value pairs; the tightening below.
+
+.tightening-declared {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+
+  dt {
+    @include type-role("caption");
+
+    color: var(--color-ink-muted);
+  }
+
+  dd {
+    @include type-role("body-s");
+
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.tightening-mono {
+  @include type-role("mono-s");
+}

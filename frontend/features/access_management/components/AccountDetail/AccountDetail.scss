@@ -1,0 +1,42 @@
+@use "@/styles/abstracts" as *;
+
+// The account's facts as label and value pairs, labels muted in caption; then
+// its switch, its roles and the set-password link.
+
+.account-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+
+  dt {
+    @include type-role("caption");
+
+    color: var(--color-ink-muted);
+  }
+
+  dd {
+    @include type-role("body-s");
+
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.account-other-roles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.account-other-label {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.account-other-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

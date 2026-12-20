@@ -1,0 +1,51 @@
+{
+  "tcf_governance": {
+    "party_directory": {
+      "title": "Parties",
+      "intro": "Les organisations et personnes avec lesquelles la plateforme travaille, leurs identifiants et les comptes externes qui agissent pour elles.",
+      "new": "Nouvelle partie",
+      "empty": "Aucune partie ne correspond",
+      "load_failed": "La partie n'a pas pu être ouverte. Réessayez.",
+      "fields": {
+        "name": "ID",
+        "party_name": "Nom",
+        "kind": "Nature",
+        "status": "Statut",
+        "classification": "Classification",
+        "types": "Types",
+        "identifiers": "Identifiants",
+        "identifier_type": "Type d'identifiant",
+        "identifier_value": "Valeur",
+        "member": "Compte externe",
+        "email": "Adresse e-mail",
+        "first_name": "Prénom",
+        "last_name": "Nom",
+        "member_role": "Fonction chez la partie",
+        "is_primary": "Contact principal"
+      },
+      "kinds": {
+        "Organisation": "Organisation",
+        "Person": "Personne"
+      },
+      "types_helper": "Ce que la partie est pour nous : fournisseur, client…",
+      "no_identifiers": "Aucun identifiant pour l'instant.",
+      "add_identifier": "Ajouter un identifiant",
+      "remove_identifier": "Retirer l'identifiant",
+      "member_role_helper": "Par exemple : acheteur, responsable qualité.",
+      "members": {
+        "title": "Membres",
+        "empty": "Personne n'agit encore pour cette partie.",
+        "add": "Ajouter un membre",
+        "added": "Membre ajouté",
+        "existing": "Compte existant",
+        "invite": "Inviter par e-mail",
+        "end": "Mettre fin à l'adhésion",
+        "end_for": "Mettre fin à l'adhésion de {user}",
+        "end_title": "Mettre fin à cette adhésion ?",
+        "end_message": "{user} n'agira plus pour {party} à partir d'aujourd'hui. L'enregistrement est conservé.",
+        "ended": "Adhésion terminée",
+        "end_failed": "L'adhésion n'a pas pu être terminée. Réessayez."
+      }
+    }
+  }
+}

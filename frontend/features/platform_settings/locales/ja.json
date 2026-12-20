@@ -1,0 +1,29 @@
+{
+  "tcf_governance": {
+    "platform_settings": {
+      "title": "プラットフォーム設定",
+      "intro": "ポータル名、各機能を提供するアプリ、API のレート制限、セッションの有効期間。",
+      "load_failed": "設定を読み込めませんでした。ページを再読み込みしてください。",
+      "saved": "設定を保存しました",
+      "fields": {
+        "portal_name": "ポータル名",
+        "rate_limit_default": "読み取り",
+        "rate_limit_write": "変更",
+        "rate_limit_expensive": "エクスポートと高負荷の呼び出し",
+        "rate_limit_guest": "未サインインの訪問者",
+        "session_minutes_system_users": "社内アカウント",
+        "session_minutes_website_users": "社外アカウント"
+      },
+      "portal_name_helper": "全員に表示されます。空欄なら既定の名前を使います。",
+      "capabilities": "機能の提供元",
+      "provider_of": "{capability} の提供元",
+      "provider_helper": "空欄なら組み込みの代替を使います。",
+      "no_provider": "提供するアプリがインストールされていません。組み込みの代替が使われます。",
+      "no_capabilities": "定義された機能はありません。",
+      "rate_limits": "API レート制限",
+      "per_minute": "アカウントごとの 1 分あたりのリクエスト数。",
+      "sessions": "セッションの有効期間",
+      "minutes_helper": "再サインインが必要になるまでの無操作時間（分）。15 以上。"
+    }
+  }
+}

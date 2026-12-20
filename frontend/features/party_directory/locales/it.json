@@ -1,0 +1,51 @@
+{
+  "tcf_governance": {
+    "party_directory": {
+      "title": "Soggetti",
+      "intro": "Le organizzazioni e le persone con cui la piattaforma ha rapporti, i loro identificativi e gli account esterni che agiscono per loro.",
+      "new": "Nuovo soggetto",
+      "empty": "Nessun soggetto corrisponde",
+      "load_failed": "Non è stato possibile aprire il soggetto. Riprova.",
+      "fields": {
+        "name": "ID",
+        "party_name": "Nome",
+        "kind": "Natura",
+        "status": "Stato",
+        "classification": "Classificazione",
+        "types": "Tipi",
+        "identifiers": "Identificativi",
+        "identifier_type": "Tipo di identificativo",
+        "identifier_value": "Valore",
+        "member": "Account esterno",
+        "email": "Indirizzo email",
+        "first_name": "Nome",
+        "last_name": "Cognome",
+        "member_role": "Ruolo presso il soggetto",
+        "is_primary": "Referente principale"
+      },
+      "kinds": {
+        "Organisation": "Organizzazione",
+        "Person": "Persona"
+      },
+      "types_helper": "Cosa rappresenta per noi: fornitore, cliente…",
+      "no_identifiers": "Ancora nessun identificativo.",
+      "add_identifier": "Aggiungi identificativo",
+      "remove_identifier": "Rimuovi identificativo",
+      "member_role_helper": "Per esempio: buyer, responsabile qualità.",
+      "members": {
+        "title": "Membri",
+        "empty": "Ancora nessuno agisce per questo soggetto.",
+        "add": "Aggiungi membro",
+        "added": "Membro aggiunto",
+        "existing": "Account esistente",
+        "invite": "Invita per email",
+        "end": "Termina appartenenza",
+        "end_for": "Termina l'appartenenza di {user}",
+        "end_title": "Terminare questa appartenenza?",
+        "end_message": "{user} non agirà più per {party} da oggi. Il dato resta.",
+        "ended": "Appartenenza terminata",
+        "end_failed": "Non è stato possibile terminare l'appartenenza. Riprova."
+      }
+    }
+  }
+}

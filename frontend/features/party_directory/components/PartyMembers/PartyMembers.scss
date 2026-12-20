@@ -1,0 +1,65 @@
+@use "@/styles/abstracts" as *;
+
+// Members as rows: who (name, account, role, period), their tags, then the
+// end button; the add form below.
+
+.party-members {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.party-members-title {
+  @include type-role("body-strong");
+
+  margin: 0;
+}
+
+.party-members-empty {
+  @include type-role("body-s");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.party-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.party-member {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding-block: var(--space-2);
+  border-block-end: var(--line-hair) solid var(--color-line);
+}
+
+.party-member-who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.party-member-name {
+  @include type-role("body-s-strong");
+}
+
+.party-member-meta {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.party-member-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
