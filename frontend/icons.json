@@ -1,7 +1,6 @@
 [
   "admin_panel_settings",
   "history",
-  "shield",
   "verified_user",
   "category",
   "badge",
@@ -25,7 +24,7 @@
   "manage_accounts",
   "hub",
   "folder_managed",
-  "gpp_maybe",
   "corporate_fare",
-  "lock_person"
+  "lock_person",
+  "stacks"
 ]

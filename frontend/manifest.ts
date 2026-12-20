@@ -67,7 +67,7 @@ const access: NavItem[] = [
   },
 ];
 const classification: NavItem[] = [
-  { label: "tcf_governance.nav.levels", icon: "shield", to: LEVELS_ROUTE, roles: security },
+  { label: "tcf_governance.nav.levels", icon: "stacks", to: LEVELS_ROUTE, roles: security },
   {
     label: "tcf_governance.nav.authorisations",
     icon: "verified_user",
@@ -84,7 +84,7 @@ const files: NavItem[] = [
   },
   {
     label: "tcf_governance.nav.quarantine",
-    icon: "gpp_maybe",
+    icon: "bug_report",
     to: QUARANTINE_ROUTE,
     roles: fileReaders,
   },
