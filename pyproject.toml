@@ -1,0 +1,37 @@
+[project]
+name = "tcf_governance"
+authors = [{ name = "FabioTessaro" }]
+description = "Administration and audit screens for the platform: audit trail, access, privacy, security incidents, classification, records, integrations and platform settings."
+requires-python = ">=3.14,<3.15"
+readme = "README.md"
+license = "AGPL-3.0-only"
+dynamic = ["version"]
+# Frappe and pydantic come from the bench (BE-LAY-006: apps never pin pydantic).
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+
+# Import boundaries (SYS-DEP-004, BE-STR-004/005, BE-SDK-001), checked by
+# `just lint` (import-linter). Add one contract per new rule, never remove one.
+[tool.importlinter]
+root_packages = ["tcf_governance", "tcf_core"]
+
+[[tool.importlinter.contracts]]
+name = "Only the core sdk is imported from the core app (BE-SDK-001, SYS-DEP-004)"
+type = "forbidden"
+source_modules = ["tcf_governance"]
+forbidden_modules = ["tcf_core"]
+ignore_imports = ["tcf_governance.** -> tcf_core.sdk", "tcf_governance.** -> tcf_core.sdk.**"]
+# The app may not import the sdk at all yet.
+unmatched_ignore_imports_alerting = "none"
+
+[[tool.importlinter.contracts]]
+name = "The interface does not reach into features (BE-INT-001)"
+type = "forbidden"
+source_modules = ["tcf_governance.interface"]
+forbidden_modules = ["tcf_governance.tcf_governance_shared"]

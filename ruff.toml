@@ -1,0 +1,21 @@
+# Shared Ruff configuration (DEL-TOOL-003) — copied by `just sync-config`; do
+# not edit the copy. Lint (incl. the security `S` rules) and format.
+line-length = 100
+target-version = "py314"
+
+[lint]
+# pycodestyle, pyflakes, bugbear, pyupgrade, isort, security (bandit rules)
+select = ["E", "W", "F", "B", "UP", "I", "S", "TID251"]
+
+# DOM-SET-002: settings are read only through the app's typed accessor,
+# `<app>.interface.settings()`, never from the Single directly.
+[lint.flake8-tidy-imports.banned-api]
+"frappe.db.get_single_value".msg = "DOM-SET-002: read settings through the app's accessor (<app>.interface.settings)"
+"frappe.get_single".msg = "DOM-SET-002: read settings through the app's accessor (<app>.interface.settings)"
+
+[lint.per-file-ignores]
+# Tests may use assert, and set up a Single directly (DOM-SET-002 is about reads in app code).
+"**/tests/**" = ["S101", "TID251"]
+"**/test_*.py" = ["S101", "TID251"]
+# The settings accessor is the one place that reads a Single (DOM-SET-002).
+"**/interface/settings.py" = ["TID251"]
