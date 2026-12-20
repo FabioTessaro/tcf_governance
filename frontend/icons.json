@@ -1,1 +1,20 @@
-["apps"]
+[
+  "admin_panel_settings",
+  "history",
+  "shield",
+  "verified_user",
+  "category",
+  "badge",
+  "settings",
+  "group",
+  "rule",
+  "mail",
+  "schedule",
+  "bug_report",
+  "open_in_new",
+  "add",
+  "download",
+  "block",
+  "edit",
+  "visibility"
+]

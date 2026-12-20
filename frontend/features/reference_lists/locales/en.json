@@ -1,0 +1,28 @@
+{
+  "tcf_governance": {
+    "reference_lists": {
+      "fields": {
+        "code": "Code",
+        "label": "Name",
+        "is_active": "Active",
+        "is_active_help": "Parties can take this role",
+        "validation_pattern": "Validation pattern"
+      },
+      "code_helper": "Lowercase letters, digits and underscores. It cannot be changed later.",
+      "pattern_helper": "A regular expression every identifier of this type must match, e.g. ^IT[0-9]{11}$. Leave empty to accept any value.",
+      "code_taken": "This code is already in use.",
+      "party_types": {
+        "title": "Party types",
+        "intro": "The roles a party can play, such as customer or supplier. Turn a type off instead of deleting it: parties keep the roles they had.",
+        "new": "New party type",
+        "empty": "No party types yet."
+      },
+      "identifier_types": {
+        "title": "Identifier types",
+        "intro": "The kinds of identifier a party can hold, such as a VAT number, each with an optional pattern its values must match.",
+        "new": "New identifier type",
+        "empty": "No identifier types yet."
+      }
+    }
+  }
+}

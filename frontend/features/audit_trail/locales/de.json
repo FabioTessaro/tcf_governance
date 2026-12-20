@@ -1,0 +1,59 @@
+{
+  "tcf_governance": {
+    "audit_trail": {
+      "title": "Prüfprotokoll",
+      "intro": "Jede Änderung, jeder Zugriff und jedes Sicherheitsereignis, in Reihenfolge. Jedes Ereignis ist mit dem vorherigen verkettet, sodass ein geändertes oder fehlendes Ereignis erkannt wird.",
+      "label": "Prüfereignisse",
+      "export": "CSV exportieren",
+      "exporting": "Wird exportiert…",
+      "export_failed": "Der Export ist fehlgeschlagen. Versuchen Sie es erneut.",
+      "empty": "Keine passenden Ereignisse.",
+      "columns": {
+        "timestamp": "Zeit",
+        "event": "Ereignis",
+        "category": "Kategorie",
+        "user": "Benutzer",
+        "ref_doctype": "Datensatztyp",
+        "ref_name": "Datensatz",
+        "channel": "Kanal"
+      },
+      "categories": {
+        "data": "Daten",
+        "action": "Aktion",
+        "read": "Lesen",
+        "security": "Sicherheit",
+        "configuration": "Konfiguration"
+      },
+      "channels": {
+        "portal": "Portal",
+        "desk": "Desk",
+        "integration": "Integration",
+        "job": "Hintergrundjob",
+        "system": "System"
+      },
+      "chain": {
+        "intact": "Kette intakt",
+        "broken": "Kette bei Ereignis {seq} unterbrochen",
+        "unchecked": "Kette noch nicht geprüft",
+        "checked_at": "Zuletzt geprüft {time}"
+      },
+      "detail": {
+        "title": "Prüfereignis",
+        "time": "Zeit",
+        "event": "Ereignis",
+        "category": "Kategorie",
+        "user": "Benutzer",
+        "impersonated_by": "Im Namen von",
+        "channel": "Kanal",
+        "record": "Datensatz",
+        "reason": "Grund",
+        "ip": "IP-Adresse",
+        "trace": "Trace-ID",
+        "chain": "Position in der Kette",
+        "position": "{stream} · Nr. {seq}",
+        "changes": "Änderungen",
+        "data": "Weitere Daten"
+      }
+    }
+  }
+}

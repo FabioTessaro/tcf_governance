@@ -1,0 +1,28 @@
+{
+  "tcf_governance": {
+    "reference_lists": {
+      "fields": {
+        "code": "Code",
+        "label": "Name",
+        "is_active": "Aktiv",
+        "is_active_help": "Parteien können diese Rolle einnehmen",
+        "validation_pattern": "Prüfmuster"
+      },
+      "code_helper": "Kleinbuchstaben, Ziffern und Unterstriche. Er kann später nicht geändert werden.",
+      "pattern_helper": "Ein regulärer Ausdruck, dem jede Kennung dieses Typs entsprechen muss, z. B. ^IT[0-9]{11}$. Leer lassen, um jeden Wert zu akzeptieren.",
+      "code_taken": "Dieser Code wird bereits verwendet.",
+      "party_types": {
+        "title": "Parteitypen",
+        "intro": "Die Rollen, die eine Partei einnehmen kann, etwa Kunde oder Lieferant. Deaktivieren Sie einen Typ, statt ihn zu löschen: Parteien behalten ihre Rollen.",
+        "new": "Neuer Parteityp",
+        "empty": "Noch keine Parteitypen."
+      },
+      "identifier_types": {
+        "title": "Kennungstypen",
+        "intro": "Die Arten von Kennungen, die eine Partei haben kann, etwa eine USt-IdNr., jeweils mit einem optionalen Muster für ihre Werte.",
+        "new": "Neuer Kennungstyp",
+        "empty": "Noch keine Kennungstypen."
+      }
+    }
+  }
+}

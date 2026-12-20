@@ -1,0 +1,44 @@
+@use "@/styles/abstracts" as *;
+
+// The title in the page-title role, the intro muted under it, at most a
+// readable line long; the actions at the end, wrapping under on narrow pages.
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.page-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.page-header-title {
+  @include type-role("page-title");
+
+  margin: 0;
+
+  // The title bar's h1 names the page on phones: one h1 per page.
+  @include phone {
+    display: none;
+  }
+}
+
+.page-header-intro {
+  @include type-role("body-s");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}

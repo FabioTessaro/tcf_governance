@@ -1,0 +1,39 @@
+{
+  "tcf_governance": {
+    "frappe_links": {
+      "title": "Framework-Einstellungen",
+      "intro": "Diese Einstellungen gehören zum Framework und öffnen sich in Desk.",
+      "new_tab": "Öffnet in einem neuen Tab",
+      "links": {
+        "system_settings": {
+          "label": "Systemeinstellungen",
+          "description": "Sitzungen, Passwörter, Datumsformate und andere seitenweite Vorgaben."
+        },
+        "users": {
+          "label": "Benutzer",
+          "description": "Alle Konten der Site, in Desk."
+        },
+        "roles": {
+          "label": "Rollen",
+          "description": "Die Rollen und der Desk-Zugriff, den jede gewährt."
+        },
+        "role_permissions": {
+          "label": "Rollenberechtigungen",
+          "description": "Was jede Rolle mit jedem Dokumenttyp tun darf."
+        },
+        "email_accounts": {
+          "label": "E-Mail-Konten",
+          "description": "Ausgehende und eingehende E-Mails."
+        },
+        "scheduled_jobs": {
+          "label": "Geplante Jobs",
+          "description": "Hintergrundjobs und ihre letzte Ausführung."
+        },
+        "error_logs": {
+          "label": "Fehlerprotokolle",
+          "description": "Serverfehler, zur Fehlersuche."
+        }
+      }
+    }
+  }
+}

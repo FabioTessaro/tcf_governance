@@ -1,0 +1,39 @@
+{
+  "tcf_governance": {
+    "frappe_links": {
+      "title": "Paramètres du framework",
+      "intro": "Ces paramètres appartiennent au framework et s’ouvrent dans Desk.",
+      "new_tab": "S’ouvre dans un nouvel onglet",
+      "links": {
+        "system_settings": {
+          "label": "Paramètres système",
+          "description": "Sessions, mots de passe, formats de date et autres valeurs par défaut du site."
+        },
+        "users": {
+          "label": "Utilisateurs",
+          "description": "Tous les comptes du site, dans Desk."
+        },
+        "roles": {
+          "label": "Rôles",
+          "description": "Les rôles et l’accès à Desk que chacun donne."
+        },
+        "role_permissions": {
+          "label": "Permissions des rôles",
+          "description": "Ce que chaque rôle peut faire sur chaque type de document."
+        },
+        "email_accounts": {
+          "label": "Comptes e-mail",
+          "description": "Courrier sortant et entrant."
+        },
+        "scheduled_jobs": {
+          "label": "Tâches planifiées",
+          "description": "Les tâches d’arrière-plan et leur dernière exécution."
+        },
+        "error_logs": {
+          "label": "Journaux d’erreurs",
+          "description": "Erreurs du serveur, pour le diagnostic."
+        }
+      }
+    }
+  }
+}

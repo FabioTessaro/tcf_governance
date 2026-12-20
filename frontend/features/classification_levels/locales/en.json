@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "classification_levels": {
+      "fields": {
+        "code": "Code",
+        "label": "Name",
+        "rank": "Rank",
+        "audit_reads": "Audit reads",
+        "requires_authorisation": "Requires authorisation",
+        "restricted_search": "Restricted search",
+        "allowed_storage_classes": "Allowed storage classes",
+        "default_retention_class": "Default retention class",
+        "user": "User",
+        "level": "Level",
+        "reason": "Reason",
+        "valid_from": "From",
+        "valid_to": "Until",
+        "active": "Status"
+      },
+      "code_helper": "Fixed once saved. Records refer to it.",
+      "code_taken": "This code is already in use.",
+      "rank_helper": "Higher means more sensitive.",
+      "audit_reads_help": "Every read of a record at this level is logged.",
+      "requires_authorisation_help": "Only users with an authorisation for this level can see its records.",
+      "restricted_search_help": "Records at this level stay out of search results for everyone else.",
+      "storage_helper": "Where files at this level may be kept. None means any.",
+      "reason_helper": "Why this person needs access. Auditors read it.",
+      "valid_from_helper": "Today if left empty.",
+      "valid_to_helper": "No end date if left empty.",
+      "flags": {
+        "authorisation": "Required",
+        "audited": "Audited",
+        "no": "No"
+      },
+      "levels": {
+        "title": "Classification levels",
+        "intro": "How sensitive a record can be, and what each level demands.",
+        "new": "New level",
+        "empty": "No levels yet"
+      },
+      "authorisations": {
+        "title": "Authorisations",
+        "intro": "Who may see records of a level that requires an authorisation, and until when.",
+        "new": "Grant authorisation",
+        "grant": "Grant",
+        "granted": "Authorisation granted",
+        "empty": "No authorisations",
+        "revoke": "Revoke",
+        "revoke_title": "Revoke this authorisation?",
+        "revoke_message": "{user} will lose access to {level} records from today.",
+        "revoked": "Authorisation revoked",
+        "revoke_failed": "The authorisation could not be revoked. Try again."
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "classification_levels": {
+      "fields": {
+        "code": "代码",
+        "label": "名称",
+        "rank": "等级",
+        "audit_reads": "审计读取",
+        "requires_authorisation": "需要授权",
+        "restricted_search": "限制搜索",
+        "allowed_storage_classes": "允许的存储类别",
+        "default_retention_class": "默认保留类别",
+        "user": "用户",
+        "level": "级别",
+        "reason": "理由",
+        "valid_from": "起始",
+        "valid_to": "截止",
+        "active": "状态"
+      },
+      "code_helper": "保存后不可更改。记录会引用它。",
+      "code_taken": "该代码已被使用。",
+      "rank_helper": "数值越高越敏感。",
+      "audit_reads_help": "对此级别记录的每次读取都会被记录。",
+      "requires_authorisation_help": "只有获得此级别授权的用户才能查看其记录。",
+      "restricted_search_help": "此级别的记录不会出现在其他人的搜索结果中。",
+      "storage_helper": "此级别的文件可存放的位置。不选表示任意。",
+      "reason_helper": "此人需要访问的原因。审计员会查看。",
+      "valid_from_helper": "留空则为今天。",
+      "valid_to_helper": "留空则无截止日期。",
+      "flags": {
+        "authorisation": "需要",
+        "audited": "已审计",
+        "no": "否"
+      },
+      "levels": {
+        "title": "分级级别",
+        "intro": "记录的敏感程度，以及每个级别的要求。",
+        "new": "新建级别",
+        "empty": "尚无级别"
+      },
+      "authorisations": {
+        "title": "授权",
+        "intro": "谁可以查看需要授权的级别的记录，以及截止时间。",
+        "new": "授予授权",
+        "grant": "授予",
+        "granted": "已授予授权",
+        "empty": "暂无授权",
+        "revoke": "撤销",
+        "revoke_title": "撤销此授权？",
+        "revoke_message": "{user} 将从今天起无法访问 {level} 记录。",
+        "revoked": "已撤销授权",
+        "revoke_failed": "无法撤销授权，请重试。"
+      }
+    }
+  }
+}

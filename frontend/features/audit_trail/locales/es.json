@@ -1,0 +1,59 @@
+{
+  "tcf_governance": {
+    "audit_trail": {
+      "title": "Registro de auditoría",
+      "intro": "Cada cambio, acceso y evento de seguridad, en orden. Cada evento está encadenado al anterior, así se detecta un evento modificado o ausente.",
+      "label": "Eventos de auditoría",
+      "export": "Exportar CSV",
+      "exporting": "Exportando…",
+      "export_failed": "La exportación ha fallado. Inténtelo de nuevo.",
+      "empty": "Ningún evento coincide.",
+      "columns": {
+        "timestamp": "Hora",
+        "event": "Evento",
+        "category": "Categoría",
+        "user": "Usuario",
+        "ref_doctype": "Tipo de registro",
+        "ref_name": "Registro",
+        "channel": "Canal"
+      },
+      "categories": {
+        "data": "Datos",
+        "action": "Acción",
+        "read": "Lectura",
+        "security": "Seguridad",
+        "configuration": "Configuración"
+      },
+      "channels": {
+        "portal": "Portal",
+        "desk": "Desk",
+        "integration": "Integración",
+        "job": "Tarea en segundo plano",
+        "system": "Sistema"
+      },
+      "chain": {
+        "intact": "Cadena íntegra",
+        "broken": "Cadena rota en el evento {seq}",
+        "unchecked": "Cadena aún no verificada",
+        "checked_at": "Última verificación {time}"
+      },
+      "detail": {
+        "title": "Evento de auditoría",
+        "time": "Hora",
+        "event": "Evento",
+        "category": "Categoría",
+        "user": "Usuario",
+        "impersonated_by": "Suplantado por",
+        "channel": "Canal",
+        "record": "Registro",
+        "reason": "Motivo",
+        "ip": "Dirección IP",
+        "trace": "ID de traza",
+        "chain": "Posición en la cadena",
+        "position": "{stream} · n.º {seq}",
+        "changes": "Cambios",
+        "data": "Otros datos"
+      }
+    }
+  }
+}

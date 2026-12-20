@@ -1,0 +1,59 @@
+{
+  "tcf_governance": {
+    "audit_trail": {
+      "title": "監査証跡",
+      "intro": "すべての変更、アクセス、セキュリティイベントを順に記録します。各イベントは直前のイベントと連結されているため、変更や欠落を検出できます。",
+      "label": "監査イベント",
+      "export": "CSV をエクスポート",
+      "exporting": "エクスポート中…",
+      "export_failed": "エクスポートに失敗しました。もう一度お試しください。",
+      "empty": "該当するイベントはありません。",
+      "columns": {
+        "timestamp": "日時",
+        "event": "イベント",
+        "category": "カテゴリ",
+        "user": "ユーザー",
+        "ref_doctype": "レコードの種類",
+        "ref_name": "レコード",
+        "channel": "チャネル"
+      },
+      "categories": {
+        "data": "データ",
+        "action": "操作",
+        "read": "閲覧",
+        "security": "セキュリティ",
+        "configuration": "設定"
+      },
+      "channels": {
+        "portal": "ポータル",
+        "desk": "Desk",
+        "integration": "連携",
+        "job": "バックグラウンド処理",
+        "system": "システム"
+      },
+      "chain": {
+        "intact": "チェーンは正常です",
+        "broken": "イベント {seq} でチェーンが壊れています",
+        "unchecked": "チェーンはまだ検証されていません",
+        "checked_at": "最終検証 {time}"
+      },
+      "detail": {
+        "title": "監査イベント",
+        "time": "日時",
+        "event": "イベント",
+        "category": "カテゴリ",
+        "user": "ユーザー",
+        "impersonated_by": "代理操作者",
+        "channel": "チャネル",
+        "record": "レコード",
+        "reason": "理由",
+        "ip": "IP アドレス",
+        "trace": "トレース ID",
+        "chain": "チェーン内の位置",
+        "position": "{stream} · #{seq}",
+        "changes": "変更",
+        "data": "その他のデータ"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "tcf_governance": {
+    "frappe_links": {
+      "title": "フレームワーク設定",
+      "intro": "これらの設定はフレームワークに属し、Desk で開きます。",
+      "new_tab": "新しいタブで開きます",
+      "links": {
+        "system_settings": {
+          "label": "システム設定",
+          "description": "セッション、パスワード、日付形式などのサイト全体の既定値。"
+        },
+        "users": {
+          "label": "ユーザー",
+          "description": "サイトのすべてのアカウント（Desk）。"
+        },
+        "roles": {
+          "label": "ロール",
+          "description": "ロールと、それぞれが与える Desk へのアクセス。"
+        },
+        "role_permissions": {
+          "label": "ロール権限",
+          "description": "各ロールが各文書タイプでできること。"
+        },
+        "email_accounts": {
+          "label": "メールアカウント",
+          "description": "送信メールと受信メール。"
+        },
+        "scheduled_jobs": {
+          "label": "スケジュールジョブ",
+          "description": "バックグラウンドジョブと最後の実行。"
+        },
+        "error_logs": {
+          "label": "エラーログ",
+          "description": "トラブルシューティング用のサーバーエラー。"
+        }
+      }
+    }
+  }
+}

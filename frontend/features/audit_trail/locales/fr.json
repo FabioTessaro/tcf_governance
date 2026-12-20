@@ -1,0 +1,59 @@
+{
+  "tcf_governance": {
+    "audit_trail": {
+      "title": "Journal d'audit",
+      "intro": "Chaque modification, accès et événement de sécurité, dans l'ordre. Chaque événement est chaîné au précédent : un événement modifié ou manquant est détecté.",
+      "label": "Événements d'audit",
+      "export": "Exporter en CSV",
+      "exporting": "Export en cours…",
+      "export_failed": "L'export a échoué. Réessayez.",
+      "empty": "Aucun événement ne correspond.",
+      "columns": {
+        "timestamp": "Heure",
+        "event": "Événement",
+        "category": "Catégorie",
+        "user": "Utilisateur",
+        "ref_doctype": "Type d'enregistrement",
+        "ref_name": "Enregistrement",
+        "channel": "Canal"
+      },
+      "categories": {
+        "data": "Données",
+        "action": "Action",
+        "read": "Lecture",
+        "security": "Sécurité",
+        "configuration": "Configuration"
+      },
+      "channels": {
+        "portal": "Portail",
+        "desk": "Desk",
+        "integration": "Intégration",
+        "job": "Tâche de fond",
+        "system": "Système"
+      },
+      "chain": {
+        "intact": "Chaîne intacte",
+        "broken": "Chaîne rompue à l'événement {seq}",
+        "unchecked": "Chaîne pas encore vérifiée",
+        "checked_at": "Dernière vérification {time}"
+      },
+      "detail": {
+        "title": "Événement d'audit",
+        "time": "Heure",
+        "event": "Événement",
+        "category": "Catégorie",
+        "user": "Utilisateur",
+        "impersonated_by": "Usurpé par",
+        "channel": "Canal",
+        "record": "Enregistrement",
+        "reason": "Motif",
+        "ip": "Adresse IP",
+        "trace": "ID de trace",
+        "chain": "Position dans la chaîne",
+        "position": "{stream} · n° {seq}",
+        "changes": "Modifications",
+        "data": "Autres données"
+      }
+    }
+  }
+}

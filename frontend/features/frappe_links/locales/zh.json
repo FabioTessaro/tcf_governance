@@ -1,0 +1,39 @@
+{
+  "tcf_governance": {
+    "frappe_links": {
+      "title": "框架设置",
+      "intro": "这些设置属于框架，会在 Desk 中打开。",
+      "new_tab": "在新标签页中打开",
+      "links": {
+        "system_settings": {
+          "label": "系统设置",
+          "description": "会话、密码、日期格式及其他全站默认值。"
+        },
+        "users": {
+          "label": "用户",
+          "description": "站点上的所有账户（Desk）。"
+        },
+        "roles": {
+          "label": "角色",
+          "description": "各个角色及其授予的 Desk 访问权限。"
+        },
+        "role_permissions": {
+          "label": "角色权限",
+          "description": "每个角色可对每种文档类型执行的操作。"
+        },
+        "email_accounts": {
+          "label": "邮件账户",
+          "description": "外发和接收邮件。"
+        },
+        "scheduled_jobs": {
+          "label": "计划任务",
+          "description": "后台任务及其最近一次运行。"
+        },
+        "error_logs": {
+          "label": "错误日志",
+          "description": "服务器错误，用于排查问题。"
+        }
+      }
+    }
+  }
+}

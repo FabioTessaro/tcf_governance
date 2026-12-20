@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "classification_levels": {
+      "fields": {
+        "code": "Code",
+        "label": "Nom",
+        "rank": "Rang",
+        "audit_reads": "Journaliser les lectures",
+        "requires_authorisation": "Exige une autorisation",
+        "restricted_search": "Recherche restreinte",
+        "allowed_storage_classes": "Classes de stockage autorisées",
+        "default_retention_class": "Classe de conservation par défaut",
+        "user": "Utilisateur",
+        "level": "Niveau",
+        "reason": "Motif",
+        "valid_from": "Du",
+        "valid_to": "Au",
+        "active": "Statut"
+      },
+      "code_helper": "Fixé une fois enregistré. Les enregistrements y font référence.",
+      "code_taken": "Ce code est déjà utilisé.",
+      "rank_helper": "Plus haut signifie plus sensible.",
+      "audit_reads_help": "Chaque lecture d’un enregistrement de ce niveau est journalisée.",
+      "requires_authorisation_help": "Seuls les utilisateurs autorisés pour ce niveau en voient les enregistrements.",
+      "restricted_search_help": "Les enregistrements de ce niveau n’apparaissent pas dans les recherches des autres.",
+      "storage_helper": "Où les fichiers de ce niveau peuvent être conservés. Aucune signifie n’importe laquelle.",
+      "reason_helper": "Pourquoi cette personne a besoin d’accès. Les auditeurs le lisent.",
+      "valid_from_helper": "Aujourd’hui, si vide.",
+      "valid_to_helper": "Sans date de fin, si vide.",
+      "flags": {
+        "authorisation": "Requise",
+        "audited": "Journalisé",
+        "no": "Non"
+      },
+      "levels": {
+        "title": "Niveaux de classification",
+        "intro": "Le degré de sensibilité d’un enregistrement et ce que chaque niveau exige.",
+        "new": "Nouveau niveau",
+        "empty": "Aucun niveau pour l’instant"
+      },
+      "authorisations": {
+        "title": "Autorisations",
+        "intro": "Qui peut voir les enregistrements d’un niveau soumis à autorisation, et jusqu’à quand.",
+        "new": "Accorder une autorisation",
+        "grant": "Accorder",
+        "granted": "Autorisation accordée",
+        "empty": "Aucune autorisation",
+        "revoke": "Révoquer",
+        "revoke_title": "Révoquer cette autorisation ?",
+        "revoke_message": "{user} perdra l’accès aux enregistrements {level} dès aujourd’hui.",
+        "revoked": "Autorisation révoquée",
+        "revoke_failed": "L’autorisation n’a pas pu être révoquée. Réessayez."
+      }
+    }
+  }
+}

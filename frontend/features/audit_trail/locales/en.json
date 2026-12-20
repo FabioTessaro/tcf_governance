@@ -1,0 +1,59 @@
+{
+  "tcf_governance": {
+    "audit_trail": {
+      "title": "Audit trail",
+      "intro": "Every change, access and security event, in order. Each event is chained to the one before it, so a changed or missing event is detected.",
+      "label": "Audit events",
+      "export": "Export CSV",
+      "exporting": "Exporting…",
+      "export_failed": "The export failed. Try again.",
+      "empty": "No events match.",
+      "columns": {
+        "timestamp": "Time",
+        "event": "Event",
+        "category": "Category",
+        "user": "User",
+        "ref_doctype": "Record type",
+        "ref_name": "Record",
+        "channel": "Channel"
+      },
+      "categories": {
+        "data": "Data",
+        "action": "Action",
+        "read": "Read",
+        "security": "Security",
+        "configuration": "Configuration"
+      },
+      "channels": {
+        "portal": "Portal",
+        "desk": "Desk",
+        "integration": "Integration",
+        "job": "Background job",
+        "system": "System"
+      },
+      "chain": {
+        "intact": "Chain intact",
+        "broken": "Chain broken at event {seq}",
+        "unchecked": "Chain not checked yet",
+        "checked_at": "Last checked {time}"
+      },
+      "detail": {
+        "title": "Audit event",
+        "time": "Time",
+        "event": "Event",
+        "category": "Category",
+        "user": "User",
+        "impersonated_by": "Impersonated by",
+        "channel": "Channel",
+        "record": "Record",
+        "reason": "Reason",
+        "ip": "IP address",
+        "trace": "Trace ID",
+        "chain": "Position in the chain",
+        "position": "{stream} · #{seq}",
+        "changes": "Changes",
+        "data": "Other data"
+      }
+    }
+  }
+}

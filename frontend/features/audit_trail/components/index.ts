@@ -1,0 +1,1 @@
+export { AuditEventDetail } from "./AuditEventDetail";

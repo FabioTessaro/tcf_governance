@@ -1,0 +1,28 @@
+{
+  "tcf_governance": {
+    "reference_lists": {
+      "fields": {
+        "code": "Código",
+        "label": "Nombre",
+        "is_active": "Activo",
+        "is_active_help": "Las partes pueden asumir este rol",
+        "validation_pattern": "Patrón de validación"
+      },
+      "code_helper": "Letras minúsculas, dígitos y guiones bajos. No se podrá cambiar después.",
+      "pattern_helper": "Una expresión regular que debe cumplir cada identificador de este tipo, p. ej. ^IT[0-9]{11}$. Déjelo vacío para aceptar cualquier valor.",
+      "code_taken": "Este código ya está en uso.",
+      "party_types": {
+        "title": "Tipos de parte",
+        "intro": "Los roles que puede asumir una parte, como cliente o proveedor. Desactive un tipo en lugar de eliminarlo: las partes conservan los roles que tenían.",
+        "new": "Nuevo tipo de parte",
+        "empty": "Aún no hay tipos de parte."
+      },
+      "identifier_types": {
+        "title": "Tipos de identificador",
+        "intro": "Los tipos de identificador que puede tener una parte, como el NIF-IVA, cada uno con un patrón opcional que deben cumplir sus valores.",
+        "new": "Nuevo tipo de identificador",
+        "empty": "Aún no hay tipos de identificador."
+      }
+    }
+  }
+}
