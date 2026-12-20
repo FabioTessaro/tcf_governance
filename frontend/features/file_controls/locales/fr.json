@@ -1,0 +1,57 @@
+{
+  "tcf_governance": {
+    "file_controls": {
+      "fields": {
+        "policy": "Politique",
+        "app": "Application",
+        "max_size": "Taille maximale",
+        "antivirus": "Antivirus",
+        "allowed_types": "Types de fichier",
+        "storage_class": "Classe de stockage",
+        "tightened": "Réglage",
+        "file_name": "Fichier",
+        "scan_status": "Analyse",
+        "scan_detail": "Résultat",
+        "attached_to": "Joint à",
+        "uploaded_by": "Téléversé par",
+        "uploaded_on": "Téléversé le",
+        "size": "Taille"
+      },
+      "antivirus": {
+        "off": "Non analysés",
+        "async": "Analysés après le téléversement",
+        "required": "Analysés avant l'accès"
+      },
+      "scan": {
+        "pending": "En attente",
+        "infected": "Infecté",
+        "failed": "Analyse échouée"
+      },
+      "declared": {
+        "max_size": "Taille maximale déclarée",
+        "antivirus": "Antivirus déclaré",
+        "allowed_types": "Types de fichier déclarés"
+      },
+      "any_type": "Tout type sauf les programmes",
+      "tightened": "Renforcée",
+      "as_declared": "Comme déclarée",
+      "tighten": "Renforcer",
+      "reset": "Rétablir la déclaration",
+      "saved": "Politique {policy} enregistrée",
+      "max_size_helper": "Inférieure à la limite déclarée. Vide la conserve.",
+      "antivirus_helper": "Plus strict que déclaré. Vide le conserve.",
+      "allowed_types_helper": "Types MIME, uniquement parmi ceux déclarés. Vide les conserve.",
+      "policies": {
+        "title": "Politiques de fichiers",
+        "intro": "Comment les fichiers de chaque application sont stockés et contrôlés. Ici, une politique ne peut que devenir plus stricte.",
+        "empty": "Aucune politique de fichiers",
+        "load_failed": "Les politiques n'ont pas pu être chargées. Rechargez la page."
+      },
+      "quarantine": {
+        "title": "Quarantaine",
+        "intro": "Fichiers que l'antivirus n'a pas libérés : en attente d'analyse, infectés ou dont l'analyse a échoué.",
+        "empty": "Aucun fichier en quarantaine"
+      }
+    }
+  }
+}

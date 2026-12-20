@@ -1,0 +1,45 @@
+{
+  "tcf_governance": {
+    "integration_clients": {
+      "title": "Integration clients",
+      "intro": "The external systems that call the integration API: the party each acts for, what it may do and how often.",
+      "new": "New client",
+      "empty": "No integration clients yet",
+      "fields": {
+        "client_name": "Name",
+        "party": "Party",
+        "enabled": "Status",
+        "scopes": "Scopes",
+        "rate_limit": "Requests per minute",
+        "description": "Description",
+        "has_key": "Key"
+      },
+      "name_helper": "Fixed once saved.",
+      "party_helper": "Fixed once saved: the client's service account acts for this party alone.",
+      "enabled_help": "A disabled client's calls are refused. Its key stays.",
+      "scopes_helper": "Each as resource:read or resource:write, for example orders:read.",
+      "scope_invalid": "Write a scope as resource:read or resource:write.",
+      "rate_limit_helper": "Calls beyond this, per minute, are refused.",
+      "keys": {
+        "has_key": "Has a key",
+        "no_key": "No key",
+        "rotate": "Rotate key",
+        "rotate_title": "Rotate the key of {client}",
+        "rotate_replaces": "The current key stops working at once. The system must switch to the new one.",
+        "rotate_first": "The client gets its first key.",
+        "reason": "Reason",
+        "reason_helper": "Kept in the audit trail.",
+        "rotate_failed": "The key could not be rotated. Try again.",
+        "key": "API key",
+        "secret": "API secret",
+        "done": "Done",
+        "cancel": "Cancel",
+        "revoke": "Revoke key",
+        "revoke_title": "Revoke this key?",
+        "revoke_message": "{client} stops working until it gets a new key.",
+        "revoked": "Key revoked",
+        "revoke_failed": "The key could not be revoked. Try again."
+      }
+    }
+  }
+}

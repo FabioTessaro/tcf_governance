@@ -1,8 +1,8 @@
 // Governance's main journeys (TST-E2E-002), as the accounts of the
 // governance seed (tcf_governance_shared/seed.py) and core's employee, who has
 // no governance role: an Auditor lands on the audit trail and exports it
-// (SEC-AUD-011); a Party Manager adds an identifier type (DOM-PTY-011) and
-// lands on the party types; the employee's direct link shows not found
+// (SEC-AUD-011); a Party Manager lands on the party directory and adds an
+// identifier type (DOM-PTY-011); the employee's direct link shows not found
 // (FE-SHELL-006).
 import { expect, test, type Page } from "@playwright/test";
 
@@ -36,7 +36,7 @@ test("an Auditor lands on the audit trail and exports what it shows", async ({ p
 
 test("a Party Manager adds an identifier type", async ({ page }) => {
   await signIn(page, "e2e.partymanager@example.com", "/governance");
-  await expect(page).toHaveURL(/\/portal\/governance\/party-types$/);
+  await expect(page).toHaveURL(/\/portal\/governance\/parties$/);
   await page.goto("/portal/governance/identifier-types");
   const code = `e2e_${test.info().project.name.replace(/\W/g, "_")}_${Date.now()}`;
   await page.getByRole("button", { name: lists.identifier_types.new }).click();

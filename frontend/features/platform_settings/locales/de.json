@@ -1,0 +1,29 @@
+{
+  "tcf_governance": {
+    "platform_settings": {
+      "title": "Plattformeinstellungen",
+      "intro": "Der Name des Portals, welche App jede Fähigkeit bereitstellt, API-Ratenlimits und Sitzungsdauer.",
+      "load_failed": "Die Einstellungen konnten nicht geladen werden. Laden Sie die Seite neu.",
+      "saved": "Einstellungen gespeichert",
+      "fields": {
+        "portal_name": "Portalname",
+        "rate_limit_default": "Lesezugriffe",
+        "rate_limit_write": "Änderungen",
+        "rate_limit_expensive": "Exporte und aufwendige Aufrufe",
+        "rate_limit_guest": "Nicht angemeldete Besucher",
+        "session_minutes_system_users": "Interne Konten",
+        "session_minutes_website_users": "Externe Konten"
+      },
+      "portal_name_helper": "Für alle sichtbar. Leer verwendet den eingebauten Namen.",
+      "capabilities": "Anbieter von Fähigkeiten",
+      "provider_of": "Anbieter von {capability}",
+      "provider_helper": "Leer verwendet den eingebauten Ersatz.",
+      "no_provider": "Keine installierte App stellt sie bereit: Der eingebaute Ersatz wird verwendet.",
+      "no_capabilities": "Keine Fähigkeiten definiert.",
+      "rate_limits": "API-Ratenlimits",
+      "per_minute": "Anfragen pro Minute und Konto.",
+      "sessions": "Sitzungsdauer",
+      "minutes_helper": "Minuten ohne Aktivität bis zur erneuten Anmeldung. Mindestens 15."
+    }
+  }
+}

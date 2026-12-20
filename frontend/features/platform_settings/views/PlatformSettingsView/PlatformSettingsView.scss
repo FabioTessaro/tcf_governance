@@ -1,0 +1,20 @@
+@use "@/styles/abstracts" as *;
+
+// The page head, then one form in groups: name, capabilities, rate limits,
+// sessions; at most 48rem wide.
+
+.platform-settings-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.platform-settings-form {
+  max-inline-size: 48rem;
+}
+
+.platform-settings-note {
+  @include type-role("body-s");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}

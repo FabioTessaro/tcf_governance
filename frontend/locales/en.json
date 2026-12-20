@@ -9,11 +9,21 @@
       "classification": "Classification",
       "levels": "Levels",
       "authorisations": "Authorisations",
-      "reference_lists": "Reference lists",
       "party_types": "Party types",
       "identifier_types": "Identifier types",
       "platform": "Platform",
-      "frappe": "Framework settings"
+      "frappe": "Framework settings",
+      "access": "Access",
+      "accounts": "Accounts",
+      "assignable_roles": "Assignable roles",
+      "files": "Files",
+      "file_policies": "File policies",
+      "quarantine": "Quarantine",
+      "parties_group": "Parties",
+      "parties": "Party directory",
+      "integrations": "Integrations",
+      "integration_clients": "Integration clients",
+      "platform_settings": "Platform settings"
     },
     "common": {
       "save": "Save",

@@ -10,9 +10,8 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | Rule | What is missing | Closes when |
 |---|---|---|
 | BE-API-032 | `just api-diff` compares `contracts.json` with the last release tag, but stays inactive until a release tag holds it (ADR 0001) | The first release tag |
-| CT-GEN-001 | The app has no error codes of its own: the portal has no catalogue for a feature app's codes yet, so a taken code reuses `core.conflict`, worded by each form | The feature-app error catalogue is decided (open decision) |
 | SEC-REC-001 | Data Subject Requests are not built, nor core's doctype retention they need | Phase 3 (privacy) |
-| — | Phases 2 (access, parties, integrations, files, platform, Governance Settings) and 3 (privacy, incidents, records) of the agreed scope | Their pull requests |
+| — | Phase 3 (privacy, incidents, records) of the agreed scope | Its pull request |
 | CMP-REG-003, CMP-TRC-003 | No traceability rows for the norms the app covers | The first feature covering a norm |
 
 ## Implemented
@@ -24,10 +23,16 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | BE-STR-001, 003, 004 | `modules.txt`, `hooks.py` (wiring only), `tcf_governance_shared/` |
 | SYS-DEP-004, BE-SDK-001 | import-linter contracts in `pyproject.toml` (`just lint`) |
 | CT-REG-003, SYS-DEP-001, 002 | `hooks.py` (`portal_apps`, `required_apps`, `core_sdk_version`), `frontend/manifest.ts` |
-| CT-REG-*, FE-SHELL-002 | `hooks.py` `portal_apps` roles (System Manager, Auditor, Party Manager, Security Manager); `frontend/manifest.ts` navigation and route roles; the home opens the first page the user's roles reach |
+| CT-REG-*, FE-SHELL-002 | `hooks.py` `portal_apps` roles (System Manager, Auditor, Access Manager, Party Manager, Security Manager, Integration Manager, Platform Administrator); `frontend/manifest.ts` navigation and route roles; the home opens the first page the user's roles reach |
+| CT-GEN-001, CT-ERR-008, BE-I18N-002 | `access_management/errors.py`, `integration_clients/errors.py`: the app's own codes, generated into `frontend/generated/` (merged by the portal) and translated in `locale/*.po` |
+| SEC-BASE-010 | `access_management/`: accounts (review and CSV export, audited), internal accounts created with a set-password link, enabled and disabled, the assignable roles granted (Access Manager; never their own account, a service account or one holding another role); Governance Settings' assignable list (System Manager) |
+| DOM-PTY-001…005 | `party_directory/`: parties with types and identifiers; members added (existing external account or invited by email) and ended, never deleted while they ran (Party Manager edits, Auditor reads) |
+| BE-API-011…013, SEC-OBS-005 | `integration_clients/`: clients with their party (fixed), scopes and rate limit, each with its own service account; keys rotated (secret shown once) and revoked through core's sdk, audited (Integration Manager edits, Auditor reads) |
+| BE-FILE-006 | `file_controls/`: every app's file policies as declared and as tightened; the Security Manager tightens one (never looser) or resets it; the quarantine (Auditor reads) |
+| DOM-SET-001…004, DOM-CAP-004 | `platform_settings/`: Core Settings' portal name, capability providers (only apps that provide them), rate limits and session lifetimes (Platform Administrator edits; Security Manager and Auditor read) |
 | SEC-AUD-011, SEC-AUD-006 | `audit_trail/` (events, CSV export over POST, itself audited; the last chain check) and its page |
 | DOM-PTY-011 | `reference_lists/` party and identifier types (Party Manager edits, Auditor reads) |
 | DOM-CLS-003, 005, 006 | `classification_levels/` levels with storage classes, authorisations granted and revoked (Security Manager edits, Auditor reads) |
 | SYS-ACC-007 | `frappe_links/`: the framework's own settings open in Desk (System Manager) |
-| TST-E2E-002 | `frontend/tests/e2e/specs/governance.spec.ts` (Auditor exports, Party Manager adds a type, no role → not found); accounts in `tcf_governance_shared/seed.py` |
+| TST-E2E-002 | `frontend/tests/e2e/specs/governance.spec.ts` (Auditor exports, Party Manager adds a type, no role → not found), `administration.spec.ts` (Access Manager creates an account and grants a role, Integration Manager rotates a key, Security Manager tightens and resets a policy, Auditor reads clients); accounts, the assignable list and an integration client in `tcf_governance_shared/seed.py` |
 | FE-COMP-006 | `frontend/` has no tooling: the core app's toolchain checks it (`just lint`, `typecheck`, `test-unit`) |

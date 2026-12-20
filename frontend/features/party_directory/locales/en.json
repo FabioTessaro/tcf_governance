@@ -1,0 +1,51 @@
+{
+  "tcf_governance": {
+    "party_directory": {
+      "title": "Parties",
+      "intro": "The organisations and people the platform deals with, their identifiers and the external accounts that act for them.",
+      "new": "New party",
+      "empty": "No parties match",
+      "load_failed": "The party could not be opened. Try again.",
+      "fields": {
+        "name": "ID",
+        "party_name": "Name",
+        "kind": "Kind",
+        "status": "Status",
+        "classification": "Classification",
+        "types": "Types",
+        "identifiers": "Identifiers",
+        "identifier_type": "Identifier type",
+        "identifier_value": "Value",
+        "member": "External account",
+        "email": "Email address",
+        "first_name": "First name",
+        "last_name": "Last name",
+        "member_role": "Role at the party",
+        "is_primary": "Primary contact"
+      },
+      "kinds": {
+        "Organisation": "Organisation",
+        "Person": "Person"
+      },
+      "types_helper": "What the party is to us: supplier, customer…",
+      "no_identifiers": "No identifiers yet.",
+      "add_identifier": "Add identifier",
+      "remove_identifier": "Remove identifier",
+      "member_role_helper": "For example: buyer, quality manager.",
+      "members": {
+        "title": "Members",
+        "empty": "No one acts for this party yet.",
+        "add": "Add member",
+        "added": "Member added",
+        "existing": "Existing account",
+        "invite": "Invite by email",
+        "end": "End membership",
+        "end_for": "End membership of {user}",
+        "end_title": "End this membership?",
+        "end_message": "{user} will stop acting for {party} from today. The record stays.",
+        "ended": "Membership ended",
+        "end_failed": "The membership could not be ended. Try again."
+      }
+    }
+  }
+}

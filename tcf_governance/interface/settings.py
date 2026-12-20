@@ -1,19 +1,26 @@
 """Typed settings accessor of tcf_governance (DOM-SET-002).
 
-The only way code reads the settings of tcf_governance. There is no `Governance
-Settings` doctype yet (DOM-SET-001): add one only if business admins need
-runtime settings, then read it here, cached and invalidated on save.
+The only way code reads Governance Settings (DOM-SET-001): cached, cleared when the Single is
+saved (its controller's on_update).
 """
 
 from pydantic import BaseModel, ConfigDict
+from tcf_core.sdk.settings import SettingsAccessor
+
+
+class AssignableRole(BaseModel):
+    """A role the Access Manager may grant and revoke (SEC-BASE-010)."""
+
+    model_config = ConfigDict(frozen=True)
+    role: str
 
 
 class Settings(BaseModel):
     """Settings of tcf_governance, with their defaults."""
 
     model_config = ConfigDict(frozen=True)
+    # None by default: a System Manager chooses them.
+    assignable_roles: tuple[AssignableRole, ...] = ()
 
 
-def settings() -> Settings:
-    """Return the current settings of tcf_governance."""
-    return Settings()
+settings = SettingsAccessor("Governance Settings", Settings)

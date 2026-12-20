@@ -1,0 +1,31 @@
+# Spanish translations for TCF_GOVERNANCE.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TCF_GOVERNANCE VERSION\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "An account with this email address already exists."
+msgstr "Ya existe una cuenta con esta dirección de correo electrónico."
+
+msgid "You cannot change your own account here."
+msgstr "No puede cambiar su propia cuenta aquí."
+
+msgid "Only a System Manager can change this account."
+msgstr "Solo un System Manager puede cambiar esta cuenta."
+
+msgid "{role} cannot be assigned from the portal."
+msgstr "{role} no se puede asignar desde el portal."
+
+msgid "{role} is not a role you can assign here."
+msgstr "{role} no es un rol que pueda asignar aquí."
+
+msgid "A client with this name already exists."
+msgstr "Ya existe un cliente con este nombre."
+
+msgid "A client's party cannot change: create a new client."
+msgstr "La parte de un cliente no puede cambiar: cree un cliente nuevo."

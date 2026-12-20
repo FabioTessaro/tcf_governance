@@ -1,0 +1,45 @@
+{
+  "tcf_governance": {
+    "integration_clients": {
+      "title": "集成客户端",
+      "intro": "调用集成 API 的外部系统：各自代表的参与方、可执行的操作及调用频率。",
+      "new": "新建客户端",
+      "empty": "尚无集成客户端",
+      "fields": {
+        "client_name": "名称",
+        "party": "参与方",
+        "enabled": "状态",
+        "scopes": "范围",
+        "rate_limit": "每分钟请求数",
+        "description": "描述",
+        "has_key": "密钥"
+      },
+      "name_helper": "保存后不可更改。",
+      "party_helper": "保存后不可更改：客户端的服务账户仅代表该参与方操作。",
+      "enabled_help": "已停用客户端的调用会被拒绝。其密钥会保留。",
+      "scopes_helper": "每项格式为 资源:read 或 资源:write，例如 orders:read。",
+      "scope_invalid": "请按 资源:read 或 资源:write 的格式填写范围。",
+      "rate_limit_helper": "每分钟超出此数量的调用会被拒绝。",
+      "keys": {
+        "has_key": "已有密钥",
+        "no_key": "无密钥",
+        "rotate": "轮换密钥",
+        "rotate_title": "轮换 {client} 的密钥",
+        "rotate_replaces": "当前密钥将立即失效。系统必须切换到新密钥。",
+        "rotate_first": "客户端将获得第一个密钥。",
+        "reason": "原因",
+        "reason_helper": "记录在审计日志中。",
+        "rotate_failed": "无法轮换密钥。请重试。",
+        "key": "API 密钥",
+        "secret": "API 密文",
+        "done": "完成",
+        "cancel": "取消",
+        "revoke": "吊销密钥",
+        "revoke_title": "吊销此密钥？",
+        "revoke_message": "在获得新密钥之前，{client} 将无法工作。",
+        "revoked": "密钥已吊销",
+        "revoke_failed": "无法吊销密钥。请重试。"
+      }
+    }
+  }
+}

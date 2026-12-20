@@ -1,0 +1,57 @@
+{
+  "tcf_governance": {
+    "file_controls": {
+      "fields": {
+        "policy": "Policy",
+        "app": "App",
+        "max_size": "Size limit",
+        "antivirus": "Antivirus",
+        "allowed_types": "File types",
+        "storage_class": "Storage class",
+        "tightened": "Setting",
+        "file_name": "File",
+        "scan_status": "Scan",
+        "scan_detail": "Finding",
+        "attached_to": "Attached to",
+        "uploaded_by": "Uploaded by",
+        "uploaded_on": "Uploaded",
+        "size": "Size"
+      },
+      "antivirus": {
+        "off": "Not scanned",
+        "async": "Scanned after upload",
+        "required": "Scanned before access"
+      },
+      "scan": {
+        "pending": "Waiting",
+        "infected": "Infected",
+        "failed": "Scan failed"
+      },
+      "declared": {
+        "max_size": "Declared size limit",
+        "antivirus": "Declared antivirus",
+        "allowed_types": "Declared file types"
+      },
+      "any_type": "Any type except programs",
+      "tightened": "Tightened",
+      "as_declared": "As declared",
+      "tighten": "Tighten",
+      "reset": "Reset to declared",
+      "saved": "Policy {policy} saved",
+      "max_size_helper": "Smaller than the declared limit. Empty keeps it.",
+      "antivirus_helper": "Stricter than declared. Empty keeps it.",
+      "allowed_types_helper": "MIME types, only among the declared ones. Empty keeps them.",
+      "policies": {
+        "title": "File policies",
+        "intro": "How each app's files are stored and checked. Settings here can only make a policy stricter.",
+        "empty": "No file policies",
+        "load_failed": "The policies could not be loaded. Reload the page."
+      },
+      "quarantine": {
+        "title": "Quarantine",
+        "intro": "Files the antivirus has not released: waiting for a scan, infected, or the scan failed.",
+        "empty": "No files in quarantine"
+      }
+    }
+  }
+}

@@ -9,11 +9,21 @@
       "classification": "分類",
       "levels": "レベル",
       "authorisations": "承認",
-      "reference_lists": "参照リスト",
       "party_types": "当事者タイプ",
       "identifier_types": "識別子タイプ",
       "platform": "プラットフォーム",
-      "frappe": "フレームワーク設定"
+      "frappe": "フレームワーク設定",
+      "access": "アクセス",
+      "accounts": "アカウント",
+      "assignable_roles": "割り当て可能なロール",
+      "files": "ファイル",
+      "file_policies": "ファイルポリシー",
+      "quarantine": "隔離",
+      "parties_group": "取引先",
+      "parties": "取引先一覧",
+      "integrations": "連携",
+      "integration_clients": "連携クライアント",
+      "platform_settings": "プラットフォーム設定"
     },
     "common": {
       "save": "保存",

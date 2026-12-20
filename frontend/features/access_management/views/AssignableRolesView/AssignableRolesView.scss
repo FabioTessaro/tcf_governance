@@ -1,0 +1,28 @@
+@use "@/styles/abstracts" as *;
+
+// The page head, then the list: a form for a System Manager, tags for the
+// others.
+
+.assignable-roles-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.assignable-form {
+  max-inline-size: 40rem;
+}
+
+.assignable-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.assignable-empty {
+  @include type-role("body-s");
+
+  color: var(--color-ink-muted);
+}

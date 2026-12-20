@@ -1,0 +1,13 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with Export and New account, the export's error, then the
+// table; an account and the new-account form in drawers.
+
+.accounts-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.accounts-message {
+  margin-block-end: var(--space-4);
+}

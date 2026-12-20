@@ -1,0 +1,57 @@
+{
+  "tcf_governance": {
+    "file_controls": {
+      "fields": {
+        "policy": "Política",
+        "app": "Aplicación",
+        "max_size": "Tamaño máximo",
+        "antivirus": "Antivirus",
+        "allowed_types": "Tipos de archivo",
+        "storage_class": "Clase de almacenamiento",
+        "tightened": "Ajuste",
+        "file_name": "Archivo",
+        "scan_status": "Análisis",
+        "scan_detail": "Hallazgo",
+        "attached_to": "Adjunto a",
+        "uploaded_by": "Subido por",
+        "uploaded_on": "Subido el",
+        "size": "Tamaño"
+      },
+      "antivirus": {
+        "off": "Sin análisis",
+        "async": "Analizados tras la subida",
+        "required": "Analizados antes del acceso"
+      },
+      "scan": {
+        "pending": "En espera",
+        "infected": "Infectado",
+        "failed": "Análisis fallido"
+      },
+      "declared": {
+        "max_size": "Tamaño máximo declarado",
+        "antivirus": "Antivirus declarado",
+        "allowed_types": "Tipos de archivo declarados"
+      },
+      "any_type": "Cualquier tipo salvo programas",
+      "tightened": "Restringida",
+      "as_declared": "Según lo declarado",
+      "tighten": "Restringir",
+      "reset": "Restablecer lo declarado",
+      "saved": "Política {policy} guardada",
+      "max_size_helper": "Menor que el límite declarado. Vacío lo mantiene.",
+      "antivirus_helper": "Más estricto que lo declarado. Vacío lo mantiene.",
+      "allowed_types_helper": "Tipos MIME, solo entre los declarados. Vacío los mantiene.",
+      "policies": {
+        "title": "Políticas de archivos",
+        "intro": "Cómo se guardan y comprueban los archivos de cada aplicación. Aquí una política solo puede volverse más estricta.",
+        "empty": "No hay políticas de archivos",
+        "load_failed": "No se pudieron cargar las políticas. Vuelva a cargar la página."
+      },
+      "quarantine": {
+        "title": "Cuarentena",
+        "intro": "Archivos que el antivirus no ha liberado: en espera de análisis, infectados o con análisis fallido.",
+        "empty": "No hay archivos en cuarentena"
+      }
+    }
+  }
+}

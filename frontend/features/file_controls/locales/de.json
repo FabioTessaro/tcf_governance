@@ -1,0 +1,57 @@
+{
+  "tcf_governance": {
+    "file_controls": {
+      "fields": {
+        "policy": "Richtlinie",
+        "app": "App",
+        "max_size": "Größenlimit",
+        "antivirus": "Virenschutz",
+        "allowed_types": "Dateitypen",
+        "storage_class": "Speicherklasse",
+        "tightened": "Einstellung",
+        "file_name": "Datei",
+        "scan_status": "Prüfung",
+        "scan_detail": "Befund",
+        "attached_to": "Angehängt an",
+        "uploaded_by": "Hochgeladen von",
+        "uploaded_on": "Hochgeladen am",
+        "size": "Größe"
+      },
+      "antivirus": {
+        "off": "Nicht geprüft",
+        "async": "Nach dem Hochladen geprüft",
+        "required": "Vor dem Zugriff geprüft"
+      },
+      "scan": {
+        "pending": "Ausstehend",
+        "infected": "Infiziert",
+        "failed": "Prüfung fehlgeschlagen"
+      },
+      "declared": {
+        "max_size": "Angegebenes Größenlimit",
+        "antivirus": "Angegebener Virenschutz",
+        "allowed_types": "Angegebene Dateitypen"
+      },
+      "any_type": "Jeder Typ außer Programmen",
+      "tightened": "Verschärft",
+      "as_declared": "Wie angegeben",
+      "tighten": "Verschärfen",
+      "reset": "Auf Angabe zurücksetzen",
+      "saved": "Richtlinie {policy} gespeichert",
+      "max_size_helper": "Kleiner als das angegebene Limit. Leer behält es bei.",
+      "antivirus_helper": "Strenger als angegeben. Leer behält es bei.",
+      "allowed_types_helper": "MIME-Typen, nur aus den angegebenen. Leer behält sie bei.",
+      "policies": {
+        "title": "Dateirichtlinien",
+        "intro": "Wie die Dateien jeder App gespeichert und geprüft werden. Hier kann eine Richtlinie nur strenger werden.",
+        "empty": "Keine Dateirichtlinien",
+        "load_failed": "Die Richtlinien konnten nicht geladen werden. Laden Sie die Seite neu."
+      },
+      "quarantine": {
+        "title": "Quarantäne",
+        "intro": "Dateien, die der Virenschutz nicht freigegeben hat: wartend, infiziert oder Prüfung fehlgeschlagen.",
+        "empty": "Keine Dateien in Quarantäne"
+      }
+    }
+  }
+}

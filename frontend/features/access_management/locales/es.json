@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "access_management": {
+      "fields": {
+        "name": "Nombre",
+        "user": "Cuenta",
+        "email": "Correo electrónico",
+        "first_name": "Nombre",
+        "last_name": "Apellidos",
+        "user_type": "Tipo",
+        "roles": "Roles",
+        "parties": "Partes",
+        "enabled": "Estado",
+        "last_login": "Último acceso",
+        "send_link": "Enviar un enlace para establecer la contraseña"
+      },
+      "types": {
+        "internal": "Interna",
+        "external": "Externa",
+        "service": "Cuenta de servicio"
+      },
+      "disabled": "Desactivada",
+      "never": "Nunca",
+      "enabled_help": "Una cuenta desactivada no puede iniciar sesión. Sus registros se conservan.",
+      "roles_helper": "Solo los roles de la lista de roles asignables.",
+      "other_roles": "Otros roles, que solo un System Manager puede cambiar",
+      "send_link_help": "La persona elige una contraseña mediante el enlace.",
+      "accounts": {
+        "title": "Cuentas",
+        "intro": "Quién puede iniciar sesión y con qué roles. Exporte la lista para la revisión de accesos.",
+        "new": "Nueva cuenta",
+        "create": "Crear cuenta",
+        "created": "Cuenta {user} creada",
+        "empty": "Ninguna cuenta coincide",
+        "export": "Exportar revisión",
+        "exporting": "Exportando…",
+        "export_failed": "No se pudo exportar la revisión. Inténtelo de nuevo.",
+        "save_roles": "Guardar roles",
+        "roles_saved": "Roles guardados",
+        "send_link": "Enviar enlace de contraseña",
+        "sending": "Enviando…",
+        "link_sent": "Enlace enviado",
+        "link_failed": "No se pudo enviar el enlace. Inténtelo de nuevo.",
+        "not_manageable": "No puede cambiar esta cuenta aquí: es la suya, es una cuenta de servicio o tiene un rol que solo un System Manager puede cambiar."
+      },
+      "assignable": {
+        "title": "Roles asignables",
+        "intro": "Los roles que un Access Manager puede asignar en la página de cuentas.",
+        "helper": "System Manager y Access Manager nunca están en esta lista.",
+        "saved": "Roles asignables guardados",
+        "empty": "Todavía no se puede asignar ningún rol.",
+        "load_failed": "No se pudo cargar la lista. Vuelva a cargar la página."
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "access_management": {
+      "fields": {
+        "name": "Name",
+        "user": "Account",
+        "email": "Email address",
+        "first_name": "First name",
+        "last_name": "Last name",
+        "user_type": "Type",
+        "roles": "Roles",
+        "parties": "Parties",
+        "enabled": "Status",
+        "last_login": "Last sign-in",
+        "send_link": "Send a link to set the password"
+      },
+      "types": {
+        "internal": "Internal",
+        "external": "External",
+        "service": "Service account"
+      },
+      "disabled": "Disabled",
+      "never": "Never",
+      "enabled_help": "A disabled account cannot sign in. Its records stay.",
+      "roles_helper": "Only the roles on the assignable list.",
+      "other_roles": "Other roles, changed only by a System Manager",
+      "send_link_help": "The person chooses a password through the link.",
+      "accounts": {
+        "title": "Accounts",
+        "intro": "Who can sign in, with which roles. Export the list for the access review.",
+        "new": "New account",
+        "create": "Create account",
+        "created": "Account {user} created",
+        "empty": "No accounts match",
+        "export": "Export review",
+        "exporting": "Exporting…",
+        "export_failed": "The review could not be exported. Try again.",
+        "save_roles": "Save roles",
+        "roles_saved": "Roles saved",
+        "send_link": "Send set-password link",
+        "sending": "Sending…",
+        "link_sent": "Link sent",
+        "link_failed": "The link could not be sent. Try again.",
+        "not_manageable": "You cannot change this account here: it is your own, a service account, or it holds a role only a System Manager can change."
+      },
+      "assignable": {
+        "title": "Assignable roles",
+        "intro": "The roles an Access Manager can grant on the accounts page.",
+        "helper": "System Manager and Access Manager are never on this list.",
+        "saved": "Assignable roles saved",
+        "empty": "No roles can be assigned yet.",
+        "load_failed": "The list could not be loaded. Reload the page."
+      }
+    }
+  }
+}

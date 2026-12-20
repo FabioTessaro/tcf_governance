@@ -1,0 +1,51 @@
+{
+  "tcf_governance": {
+    "party_directory": {
+      "title": "Partes",
+      "intro": "Las organizaciones y personas con las que trata la plataforma, sus identificadores y las cuentas externas que actúan por ellas.",
+      "new": "Nueva parte",
+      "empty": "Ninguna parte coincide",
+      "load_failed": "No se pudo abrir la parte. Inténtelo de nuevo.",
+      "fields": {
+        "name": "ID",
+        "party_name": "Nombre",
+        "kind": "Clase",
+        "status": "Estado",
+        "classification": "Clasificación",
+        "types": "Tipos",
+        "identifiers": "Identificadores",
+        "identifier_type": "Tipo de identificador",
+        "identifier_value": "Valor",
+        "member": "Cuenta externa",
+        "email": "Correo electrónico",
+        "first_name": "Nombre",
+        "last_name": "Apellidos",
+        "member_role": "Función en la parte",
+        "is_primary": "Contacto principal"
+      },
+      "kinds": {
+        "Organisation": "Organización",
+        "Person": "Persona"
+      },
+      "types_helper": "Qué es la parte para nosotros: proveedor, cliente…",
+      "no_identifiers": "Todavía no hay identificadores.",
+      "add_identifier": "Añadir identificador",
+      "remove_identifier": "Quitar identificador",
+      "member_role_helper": "Por ejemplo: comprador, responsable de calidad.",
+      "members": {
+        "title": "Miembros",
+        "empty": "Todavía nadie actúa por esta parte.",
+        "add": "Añadir miembro",
+        "added": "Miembro añadido",
+        "existing": "Cuenta existente",
+        "invite": "Invitar por correo",
+        "end": "Finalizar pertenencia",
+        "end_for": "Finalizar la pertenencia de {user}",
+        "end_title": "¿Finalizar esta pertenencia?",
+        "end_message": "{user} dejará de actuar por {party} a partir de hoy. El registro se conserva.",
+        "ended": "Pertenencia finalizada",
+        "end_failed": "No se pudo finalizar la pertenencia. Inténtelo de nuevo."
+      }
+    }
+  }
+}

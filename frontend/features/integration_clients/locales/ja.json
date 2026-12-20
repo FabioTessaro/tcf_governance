@@ -1,0 +1,45 @@
+{
+  "tcf_governance": {
+    "integration_clients": {
+      "title": "連携クライアント",
+      "intro": "連携 API を呼び出す外部システム。それぞれが代理する取引先、許可される操作、呼び出し頻度。",
+      "new": "新しいクライアント",
+      "empty": "連携クライアントはまだありません",
+      "fields": {
+        "client_name": "名前",
+        "party": "取引先",
+        "enabled": "状態",
+        "scopes": "スコープ",
+        "rate_limit": "1 分あたりのリクエスト数",
+        "description": "説明",
+        "has_key": "キー"
+      },
+      "name_helper": "保存後は変更できません。",
+      "party_helper": "保存後は変更できません。クライアントのサービスアカウントはこの取引先のみの代理で操作します。",
+      "enabled_help": "無効なクライアントの呼び出しは拒否されます。キーは残ります。",
+      "scopes_helper": "それぞれ resource:read または resource:write の形式（例：orders:read）。",
+      "scope_invalid": "スコープは resource:read または resource:write の形式で入力してください。",
+      "rate_limit_helper": "1 分あたりこれを超える呼び出しは拒否されます。",
+      "keys": {
+        "has_key": "キーあり",
+        "no_key": "キーなし",
+        "rotate": "キーを更新",
+        "rotate_title": "{client} のキーを更新",
+        "rotate_replaces": "現在のキーはすぐに使えなくなります。システム側で新しいキーに切り替える必要があります。",
+        "rotate_first": "クライアントに最初のキーを発行します。",
+        "reason": "理由",
+        "reason_helper": "監査ログに記録されます。",
+        "rotate_failed": "キーを更新できませんでした。もう一度お試しください。",
+        "key": "API キー",
+        "secret": "API シークレット",
+        "done": "完了",
+        "cancel": "キャンセル",
+        "revoke": "キーを失効",
+        "revoke_title": "このキーを失効させますか？",
+        "revoke_message": "{client} は新しいキーを発行するまで動作しません。",
+        "revoked": "キーを失効させました",
+        "revoke_failed": "キーを失効できませんでした。もう一度お試しください。"
+      }
+    }
+  }
+}

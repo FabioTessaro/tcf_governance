@@ -1,0 +1,8 @@
+@use "@/styles/abstracts" as *;
+
+// The page head, then the table.
+
+.quarantine-view {
+  display: flex;
+  flex-direction: column;
+}

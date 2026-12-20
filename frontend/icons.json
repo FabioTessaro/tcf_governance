@@ -1,7 +1,6 @@
 [
   "admin_panel_settings",
   "history",
-  "shield",
   "verified_user",
   "category",
   "badge",
@@ -16,5 +15,16 @@
   "download",
   "block",
   "edit",
-  "visibility"
+  "visibility",
+  "delete",
+  "person_add",
+  "link_off",
+  "key",
+  "tune",
+  "manage_accounts",
+  "hub",
+  "folder_managed",
+  "corporate_fare",
+  "lock_person",
+  "stacks"
 ]

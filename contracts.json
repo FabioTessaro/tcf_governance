@@ -1,11 +1,929 @@
 {
   "//": "GENERATED — do not edit; the API contract of tcf_governance; generator: tcf_core.sdk.contracts",
   "errors": {
-    "codes": {},
+    "codes": {
+      "tcf_governance.access.account_exists": {
+        "deprecated": false,
+        "message": "An account with this email address already exists.",
+        "params": {},
+        "status": 409
+      },
+      "tcf_governance.access.own_account": {
+        "deprecated": false,
+        "message": "You cannot change your own account here.",
+        "params": {},
+        "status": 403
+      },
+      "tcf_governance.access.protected_account": {
+        "deprecated": false,
+        "message": "Only a System Manager can change this account.",
+        "params": {},
+        "status": 403
+      },
+      "tcf_governance.access.role_never_assignable": {
+        "deprecated": false,
+        "message": "{role} cannot be assigned from the portal.",
+        "params": {
+          "role": "string"
+        },
+        "status": 422
+      },
+      "tcf_governance.access.role_not_assignable": {
+        "deprecated": false,
+        "message": "{role} is not a role you can assign here.",
+        "params": {
+          "role": "string"
+        },
+        "status": 403
+      },
+      "tcf_governance.integrations.client_exists": {
+        "deprecated": false,
+        "message": "A client with this name already exists.",
+        "params": {},
+        "status": 409
+      },
+      "tcf_governance.integrations.party_fixed": {
+        "deprecated": false,
+        "message": "A client's party cannot change: create a new client.",
+        "params": {},
+        "status": 422
+      }
+    },
     "generic": {}
   },
   "integration": {},
   "methods": {
+    "tcf_governance.access_management.api.accounts": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "AccountOut": {
+            "description": "One account of the access review, and whether the reader may change it.",
+            "properties": {
+              "enabled": {
+                "title": "Enabled",
+                "type": "boolean"
+              },
+              "full_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Full Name"
+              },
+              "last_active": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Last Active"
+              },
+              "last_login": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Last Login"
+              },
+              "manageable": {
+                "title": "Manageable",
+                "type": "boolean"
+              },
+              "parties": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Parties",
+                "type": "array"
+              },
+              "roles": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Roles",
+                "type": "array"
+              },
+              "service_account": {
+                "title": "Service Account",
+                "type": "boolean"
+              },
+              "user": {
+                "title": "User",
+                "type": "string"
+              },
+              "user_type": {
+                "title": "User Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "user",
+              "user_type",
+              "enabled",
+              "roles",
+              "parties",
+              "service_account",
+              "manageable"
+            ],
+            "title": "AccountOut",
+            "type": "object"
+          }
+        },
+        "description": "One page of the access review.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/AccountOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["items", "total", "page"],
+        "title": "AccountPage",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.access_management.api.assignable": {
+      "deprecated_since": null,
+      "input": null,
+      "methods": ["GET", "POST"],
+      "output": {
+        "description": "The roles the Access Manager may grant and revoke.",
+        "properties": {
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": ["roles"],
+        "title": "AssignableRoles",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.access_management.api.create_account": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new internal account; it sets its password from the emailed link.",
+        "properties": {
+          "email": {
+            "maxLength": 140,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email",
+            "type": "string"
+          },
+          "first_name": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Name"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "send_link": {
+            "default": true,
+            "title": "Send Link",
+            "type": "boolean"
+          }
+        },
+        "required": ["email", "first_name"],
+        "title": "AccountIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "One account of the access review, and whether the reader may change it.",
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "full_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "pii": true,
+            "title": "Full Name"
+          },
+          "last_active": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Active"
+          },
+          "last_login": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Login"
+          },
+          "manageable": {
+            "title": "Manageable",
+            "type": "boolean"
+          },
+          "parties": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parties",
+            "type": "array"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "service_account": {
+            "title": "Service Account",
+            "type": "boolean"
+          },
+          "user": {
+            "title": "User",
+            "type": "string"
+          },
+          "user_type": {
+            "title": "User Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user",
+          "user_type",
+          "enabled",
+          "roles",
+          "parties",
+          "service_account",
+          "manageable"
+        ],
+        "title": "AccountOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.access_management.api.export_review": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "The access review as CSV, filtered as the table is.",
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          }
+        },
+        "required": ["filename", "content"],
+        "title": "ReviewExport",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.access_management.api.role_options": {
+      "deprecated_since": null,
+      "input": null,
+      "methods": ["GET", "POST"],
+      "output": {
+        "description": "The roles the Access Manager may grant and revoke.",
+        "properties": {
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": ["roles"],
+        "title": "AssignableRoles",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.access_management.api.save_assignable": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new list of assignable roles.",
+        "properties": {
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": ["roles"],
+        "title": "AssignableIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "The roles the Access Manager may grant and revoke.",
+        "properties": {
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": ["roles"],
+        "title": "AssignableRoles",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.access_management.api.send_link": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "An account, by its id.",
+        "properties": {
+          "user": {
+            "minLength": 1,
+            "title": "User",
+            "type": "string"
+          }
+        },
+        "required": ["user"],
+        "title": "AccountRef",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": null,
+      "surface": "portal"
+    },
+    "tcf_governance.access_management.api.set_enabled": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "Turn an account on or off.",
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "user": {
+            "minLength": 1,
+            "title": "User",
+            "type": "string"
+          }
+        },
+        "required": ["user", "enabled"],
+        "title": "EnabledIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "One account of the access review, and whether the reader may change it.",
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "full_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "pii": true,
+            "title": "Full Name"
+          },
+          "last_active": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Active"
+          },
+          "last_login": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Login"
+          },
+          "manageable": {
+            "title": "Manageable",
+            "type": "boolean"
+          },
+          "parties": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parties",
+            "type": "array"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "service_account": {
+            "title": "Service Account",
+            "type": "boolean"
+          },
+          "user": {
+            "title": "User",
+            "type": "string"
+          },
+          "user_type": {
+            "title": "User Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user",
+          "user_type",
+          "enabled",
+          "roles",
+          "parties",
+          "service_account",
+          "manageable"
+        ],
+        "title": "AccountOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.access_management.api.set_roles": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "The assignable roles an account should hold; its other roles stay.",
+        "properties": {
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "user": {
+            "minLength": 1,
+            "title": "User",
+            "type": "string"
+          }
+        },
+        "required": ["user", "roles"],
+        "title": "RolesIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "One account of the access review, and whether the reader may change it.",
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "full_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "pii": true,
+            "title": "Full Name"
+          },
+          "last_active": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Active"
+          },
+          "last_login": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Login"
+          },
+          "manageable": {
+            "title": "Manageable",
+            "type": "boolean"
+          },
+          "parties": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parties",
+            "type": "array"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "service_account": {
+            "title": "Service Account",
+            "type": "boolean"
+          },
+          "user": {
+            "title": "User",
+            "type": "string"
+          },
+          "user_type": {
+            "title": "User Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user",
+          "user_type",
+          "enabled",
+          "roles",
+          "parties",
+          "service_account",
+          "manageable"
+        ],
+        "title": "AccountOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
     "tcf_governance.audit_trail.api.events": {
       "deprecated_since": null,
       "input": {
@@ -738,14 +1656,7 @@
                 "title": "Valid To"
               }
             },
-            "required": [
-              "name",
-              "user",
-              "classification_level",
-              "reason",
-              "valid_from",
-              "active"
-            ],
+            "required": ["name", "user", "classification_level", "reason", "valid_from", "active"],
             "title": "AuthorisationOut",
             "type": "object"
           }
@@ -1438,6 +2349,3285 @@
         },
         "required": ["items"],
         "title": "UserOptions",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.file_controls.api.policies": {
+      "deprecated_since": null,
+      "input": null,
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "PolicyRow": {
+            "description": "One file policy of an installed app, or core's default.",
+            "properties": {
+              "app": {
+                "title": "App",
+                "type": "string"
+              },
+              "declared": {
+                "$ref": "#/$defs/PolicyValues"
+              },
+              "doctype": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Doctype"
+              },
+              "effective": {
+                "$ref": "#/$defs/PolicyValues"
+              },
+              "feature": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Feature"
+              },
+              "field": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Field"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "tightened": {
+                "title": "Tightened",
+                "type": "boolean"
+              }
+            },
+            "required": ["id", "app", "declared", "effective", "tightened"],
+            "title": "PolicyRow",
+            "type": "object"
+          },
+          "PolicyValues": {
+            "description": "The values a policy can be tightened on.",
+            "properties": {
+              "allowed_types": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Allowed Types"
+              },
+              "antivirus": {
+                "title": "Antivirus",
+                "type": "string"
+              },
+              "max_size": {
+                "title": "Max Size",
+                "type": "integer"
+              },
+              "retention_class": {
+                "title": "Retention Class",
+                "type": "string"
+              },
+              "storage_class": {
+                "title": "Storage Class",
+                "type": "string"
+              }
+            },
+            "required": [
+              "max_size",
+              "antivirus",
+              "allowed_types",
+              "storage_class",
+              "retention_class"
+            ],
+            "title": "PolicyValues",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PolicyRow"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": ["items"],
+        "title": "Policies",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.file_controls.api.quarantine": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "QuarantinedFile": {
+            "description": "A file the antivirus has not released, as core's sdk lists it: metadata only. Its own\nmodel here, so the page's API types hold it (guide 31).",
+            "properties": {
+              "attached_to_doctype": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Attached To Doctype"
+              },
+              "attached_to_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Attached To Name"
+              },
+              "classification": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Classification"
+              },
+              "content_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Content Type"
+              },
+              "file_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "File Name"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "scan_detail": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Scan Detail"
+              },
+              "scan_status": {
+                "title": "Scan Status",
+                "type": "string"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Size"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Source"
+              },
+              "storage_class": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Storage Class"
+              },
+              "uploaded_by": {
+                "title": "Uploaded By",
+                "type": "string"
+              },
+              "uploaded_on": {
+                "format": "date-time",
+                "title": "Uploaded On",
+                "type": "string"
+              }
+            },
+            "required": ["name", "uploaded_by", "uploaded_on", "scan_status"],
+            "title": "QuarantinedFile",
+            "type": "object"
+          }
+        },
+        "description": "One page of the files the antivirus has not released.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/QuarantinedFile"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["items", "total", "page"],
+        "title": "QuarantinePage",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.file_controls.api.tighten": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A policy's tightening; every value empty removes it.",
+        "properties": {
+          "allowed_types": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Allowed Types"
+          },
+          "antivirus": {
+            "anyOf": [
+              {
+                "enum": ["async", "required"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Antivirus"
+          },
+          "max_size": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Size"
+          },
+          "policy": {
+            "minLength": 1,
+            "title": "Policy",
+            "type": "string"
+          }
+        },
+        "required": ["policy"],
+        "title": "TighteningIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "$defs": {
+          "PolicyValues": {
+            "description": "The values a policy can be tightened on.",
+            "properties": {
+              "allowed_types": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Allowed Types"
+              },
+              "antivirus": {
+                "title": "Antivirus",
+                "type": "string"
+              },
+              "max_size": {
+                "title": "Max Size",
+                "type": "integer"
+              },
+              "retention_class": {
+                "title": "Retention Class",
+                "type": "string"
+              },
+              "storage_class": {
+                "title": "Storage Class",
+                "type": "string"
+              }
+            },
+            "required": [
+              "max_size",
+              "antivirus",
+              "allowed_types",
+              "storage_class",
+              "retention_class"
+            ],
+            "title": "PolicyValues",
+            "type": "object"
+          }
+        },
+        "description": "One file policy of an installed app, or core's default.",
+        "properties": {
+          "app": {
+            "title": "App",
+            "type": "string"
+          },
+          "declared": {
+            "$ref": "#/$defs/PolicyValues"
+          },
+          "doctype": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Doctype"
+          },
+          "effective": {
+            "$ref": "#/$defs/PolicyValues"
+          },
+          "feature": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Feature"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Field"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "tightened": {
+            "title": "Tightened",
+            "type": "boolean"
+          }
+        },
+        "required": ["id", "app", "declared", "effective", "tightened"],
+        "title": "PolicyRow",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.integration_clients.api.clients": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "ClientOut": {
+            "description": "An external system that calls the integration API, for one party.",
+            "properties": {
+              "client_name": {
+                "title": "Client Name",
+                "type": "string"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "enabled": {
+                "title": "Enabled",
+                "type": "boolean"
+              },
+              "has_key": {
+                "title": "Has Key",
+                "type": "boolean"
+              },
+              "party": {
+                "title": "Party",
+                "type": "string"
+              },
+              "party_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Party Name"
+              },
+              "rate_limit": {
+                "title": "Rate Limit",
+                "type": "integer"
+              },
+              "scopes": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Scopes",
+                "type": "array"
+              },
+              "service_user": {
+                "title": "Service User",
+                "type": "string"
+              }
+            },
+            "required": [
+              "client_name",
+              "enabled",
+              "party",
+              "service_user",
+              "rate_limit",
+              "scopes",
+              "has_key"
+            ],
+            "title": "ClientOut",
+            "type": "object"
+          }
+        },
+        "description": "One page of integration clients.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ClientOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["items", "total", "page"],
+        "title": "ClientPage",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.integration_clients.api.create_client": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new client, or the new values of one; the name and the party never change.",
+        "properties": {
+          "client_name": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Client Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "party": {
+            "minLength": 1,
+            "title": "Party",
+            "type": "string"
+          },
+          "rate_limit": {
+            "default": 300,
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit",
+            "type": "integer"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scopes",
+            "type": "array"
+          }
+        },
+        "required": ["client_name", "party"],
+        "title": "ClientIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "An external system that calls the integration API, for one party.",
+        "properties": {
+          "client_name": {
+            "title": "Client Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "has_key": {
+            "title": "Has Key",
+            "type": "boolean"
+          },
+          "party": {
+            "title": "Party",
+            "type": "string"
+          },
+          "party_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Party Name"
+          },
+          "rate_limit": {
+            "title": "Rate Limit",
+            "type": "integer"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scopes",
+            "type": "array"
+          },
+          "service_user": {
+            "title": "Service User",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_name",
+          "enabled",
+          "party",
+          "service_user",
+          "rate_limit",
+          "scopes",
+          "has_key"
+        ],
+        "title": "ClientOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.integration_clients.api.parties": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "Parties whose name holds the text.",
+        "properties": {
+          "text": {
+            "default": "",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "title": "PartySearch",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "PartyOption": {
+            "properties": {
+              "label": {
+                "title": "Label",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": ["value", "label"],
+            "title": "PartyOption",
+            "type": "object"
+          }
+        },
+        "description": "At most 20 matching active parties.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PartyOption"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": ["items"],
+        "title": "PartyOptions",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.integration_clients.api.revoke_key": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A key rotation or revocation, with its reason for the audit trail.",
+        "properties": {
+          "client": {
+            "minLength": 1,
+            "title": "Client",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": ["client"],
+        "title": "KeyIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "An external system that calls the integration API, for one party.",
+        "properties": {
+          "client_name": {
+            "title": "Client Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "has_key": {
+            "title": "Has Key",
+            "type": "boolean"
+          },
+          "party": {
+            "title": "Party",
+            "type": "string"
+          },
+          "party_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Party Name"
+          },
+          "rate_limit": {
+            "title": "Rate Limit",
+            "type": "integer"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scopes",
+            "type": "array"
+          },
+          "service_user": {
+            "title": "Service User",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_name",
+          "enabled",
+          "party",
+          "service_user",
+          "rate_limit",
+          "scopes",
+          "has_key"
+        ],
+        "title": "ClientOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.integration_clients.api.rotate_key": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A key rotation or revocation, with its reason for the audit trail.",
+        "properties": {
+          "client": {
+            "minLength": 1,
+            "title": "Client",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": ["client"],
+        "title": "KeyIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "A client's new key and secret: shown once, to whoever rotated them, never stored in\nclear (SEC-OBS-005).",
+        "properties": {
+          "api_key": {
+            "title": "Api Key",
+            "type": "string"
+          },
+          "api_secret": {
+            "title": "Api Secret",
+            "type": "string"
+          },
+          "client": {
+            "title": "Client",
+            "type": "string"
+          }
+        },
+        "required": ["client", "api_key", "api_secret"],
+        "title": "Credentials",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.integration_clients.api.update_client": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new client, or the new values of one; the name and the party never change.",
+        "properties": {
+          "client_name": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Client Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "party": {
+            "minLength": 1,
+            "title": "Party",
+            "type": "string"
+          },
+          "rate_limit": {
+            "default": 300,
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit",
+            "type": "integer"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scopes",
+            "type": "array"
+          }
+        },
+        "required": ["client_name", "party"],
+        "title": "ClientIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "An external system that calls the integration API, for one party.",
+        "properties": {
+          "client_name": {
+            "title": "Client Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "has_key": {
+            "title": "Has Key",
+            "type": "boolean"
+          },
+          "party": {
+            "title": "Party",
+            "type": "string"
+          },
+          "party_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Party Name"
+          },
+          "rate_limit": {
+            "title": "Rate Limit",
+            "type": "integer"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scopes",
+            "type": "array"
+          },
+          "service_user": {
+            "title": "Service User",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_name",
+          "enabled",
+          "party",
+          "service_user",
+          "rate_limit",
+          "scopes",
+          "has_key"
+        ],
+        "title": "ClientOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.party_directory.api.add_member": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new member: an existing external account (user), or a new one invited by email.",
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "pii": true,
+            "title": "Email"
+          },
+          "first_name": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "pii": true,
+            "title": "First Name"
+          },
+          "is_primary": {
+            "default": false,
+            "title": "Is Primary",
+            "type": "boolean"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "pii": true,
+            "title": "Last Name"
+          },
+          "member_role": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "pii": true,
+            "title": "Member Role"
+          },
+          "party": {
+            "minLength": 1,
+            "title": "Party",
+            "type": "string"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "User"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Valid From"
+          }
+        },
+        "required": ["party"],
+        "title": "MemberIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "$defs": {
+          "IdentifierIO": {
+            "additionalProperties": false,
+            "description": "An identifier of the party (VAT number, registration number…).",
+            "properties": {
+              "identifier_type": {
+                "minLength": 1,
+                "title": "Identifier Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              },
+              "value": {
+                "maxLength": 140,
+                "minLength": 1,
+                "pii": true,
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": ["identifier_type", "value"],
+            "title": "IdentifierIO",
+            "type": "object"
+          },
+          "MemberOut": {
+            "description": "An external user who acts for the party.",
+            "properties": {
+              "active": {
+                "title": "Active",
+                "type": "boolean"
+              },
+              "full_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Full Name"
+              },
+              "is_primary": {
+                "title": "Is Primary",
+                "type": "boolean"
+              },
+              "member_role": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Member Role"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "user": {
+                "pii": true,
+                "title": "User",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": ["name", "user", "is_primary", "active"],
+            "title": "MemberOut",
+            "type": "object"
+          },
+          "PartyRoleIO": {
+            "additionalProperties": false,
+            "description": "A party type the party holds, over a period.",
+            "properties": {
+              "party_type": {
+                "minLength": 1,
+                "title": "Party Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": ["party_type"],
+            "title": "PartyRoleIO",
+            "type": "object"
+          }
+        },
+        "description": "A party with its types, identifiers and members.",
+        "properties": {
+          "classification": {
+            "title": "Classification",
+            "type": "string"
+          },
+          "identifiers": {
+            "items": {
+              "$ref": "#/$defs/IdentifierIO"
+            },
+            "title": "Identifiers",
+            "type": "array"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/$defs/MemberOut"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "parent_party": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Party"
+          },
+          "party_name": {
+            "pii": true,
+            "title": "Party Name",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/$defs/PartyRoleIO"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "screening_checked_on": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Screening Checked On"
+          },
+          "screening_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Screening Status"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "party_name",
+          "kind",
+          "status",
+          "classification",
+          "roles",
+          "identifiers",
+          "members"
+        ],
+        "title": "PartyOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.party_directory.api.end_member": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A membership, by its id.",
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": ["name"],
+        "title": "MemberRef",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "$defs": {
+          "IdentifierIO": {
+            "additionalProperties": false,
+            "description": "An identifier of the party (VAT number, registration number…).",
+            "properties": {
+              "identifier_type": {
+                "minLength": 1,
+                "title": "Identifier Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              },
+              "value": {
+                "maxLength": 140,
+                "minLength": 1,
+                "pii": true,
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": ["identifier_type", "value"],
+            "title": "IdentifierIO",
+            "type": "object"
+          },
+          "MemberOut": {
+            "description": "An external user who acts for the party.",
+            "properties": {
+              "active": {
+                "title": "Active",
+                "type": "boolean"
+              },
+              "full_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Full Name"
+              },
+              "is_primary": {
+                "title": "Is Primary",
+                "type": "boolean"
+              },
+              "member_role": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Member Role"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "user": {
+                "pii": true,
+                "title": "User",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": ["name", "user", "is_primary", "active"],
+            "title": "MemberOut",
+            "type": "object"
+          },
+          "PartyRoleIO": {
+            "additionalProperties": false,
+            "description": "A party type the party holds, over a period.",
+            "properties": {
+              "party_type": {
+                "minLength": 1,
+                "title": "Party Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": ["party_type"],
+            "title": "PartyRoleIO",
+            "type": "object"
+          }
+        },
+        "description": "A party with its types, identifiers and members.",
+        "properties": {
+          "classification": {
+            "title": "Classification",
+            "type": "string"
+          },
+          "identifiers": {
+            "items": {
+              "$ref": "#/$defs/IdentifierIO"
+            },
+            "title": "Identifiers",
+            "type": "array"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/$defs/MemberOut"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "parent_party": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Party"
+          },
+          "party_name": {
+            "pii": true,
+            "title": "Party Name",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/$defs/PartyRoleIO"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "screening_checked_on": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Screening Checked On"
+          },
+          "screening_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Screening Status"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "party_name",
+          "kind",
+          "status",
+          "classification",
+          "roles",
+          "identifiers",
+          "members"
+        ],
+        "title": "PartyOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.party_directory.api.external_users": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "External accounts whose id or name holds the text.",
+        "properties": {
+          "text": {
+            "default": "",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "title": "UserSearch",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "ExternalUser": {
+            "description": "An external account to choose.",
+            "properties": {
+              "full_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Full Name"
+              },
+              "user": {
+                "pii": true,
+                "title": "User",
+                "type": "string"
+              }
+            },
+            "required": ["user"],
+            "title": "ExternalUser",
+            "type": "object"
+          }
+        },
+        "description": "At most 20 matching external accounts.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ExternalUser"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": ["items"],
+        "title": "ExternalUsers",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.party_directory.api.options": {
+      "deprecated_since": null,
+      "input": null,
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "Option": {
+            "description": "A choice: its value and what people call it.",
+            "properties": {
+              "label": {
+                "title": "Label",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": ["value", "label"],
+            "title": "Option",
+            "type": "object"
+          }
+        },
+        "description": "What the party form offers.",
+        "properties": {
+          "classifications": {
+            "items": {
+              "$ref": "#/$defs/Option"
+            },
+            "title": "Classifications",
+            "type": "array"
+          },
+          "identifier_types": {
+            "items": {
+              "$ref": "#/$defs/Option"
+            },
+            "title": "Identifier Types",
+            "type": "array"
+          },
+          "party_types": {
+            "items": {
+              "$ref": "#/$defs/Option"
+            },
+            "title": "Party Types",
+            "type": "array"
+          }
+        },
+        "required": ["party_types", "identifier_types", "classifications"],
+        "title": "PartyOptions",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.party_directory.api.parties": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "PartyRow": {
+            "description": "One party in the directory.",
+            "properties": {
+              "classification": {
+                "title": "Classification",
+                "type": "string"
+              },
+              "kind": {
+                "title": "Kind",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "party_name": {
+                "pii": true,
+                "title": "Party Name",
+                "type": "string"
+              },
+              "status": {
+                "title": "Status",
+                "type": "string"
+              },
+              "types": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Types",
+                "type": "array"
+              }
+            },
+            "required": ["name", "party_name", "kind", "status", "classification", "types"],
+            "title": "PartyRow",
+            "type": "object"
+          }
+        },
+        "description": "One page of parties.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PartyRow"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["items", "total", "page"],
+        "title": "PartyListPage",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.party_directory.api.party": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A party, by its id.",
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": ["name"],
+        "title": "PartyRef",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "IdentifierIO": {
+            "additionalProperties": false,
+            "description": "An identifier of the party (VAT number, registration number…).",
+            "properties": {
+              "identifier_type": {
+                "minLength": 1,
+                "title": "Identifier Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              },
+              "value": {
+                "maxLength": 140,
+                "minLength": 1,
+                "pii": true,
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": ["identifier_type", "value"],
+            "title": "IdentifierIO",
+            "type": "object"
+          },
+          "MemberOut": {
+            "description": "An external user who acts for the party.",
+            "properties": {
+              "active": {
+                "title": "Active",
+                "type": "boolean"
+              },
+              "full_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Full Name"
+              },
+              "is_primary": {
+                "title": "Is Primary",
+                "type": "boolean"
+              },
+              "member_role": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Member Role"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "user": {
+                "pii": true,
+                "title": "User",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": ["name", "user", "is_primary", "active"],
+            "title": "MemberOut",
+            "type": "object"
+          },
+          "PartyRoleIO": {
+            "additionalProperties": false,
+            "description": "A party type the party holds, over a period.",
+            "properties": {
+              "party_type": {
+                "minLength": 1,
+                "title": "Party Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": ["party_type"],
+            "title": "PartyRoleIO",
+            "type": "object"
+          }
+        },
+        "description": "A party with its types, identifiers and members.",
+        "properties": {
+          "classification": {
+            "title": "Classification",
+            "type": "string"
+          },
+          "identifiers": {
+            "items": {
+              "$ref": "#/$defs/IdentifierIO"
+            },
+            "title": "Identifiers",
+            "type": "array"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/$defs/MemberOut"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "parent_party": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Party"
+          },
+          "party_name": {
+            "pii": true,
+            "title": "Party Name",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/$defs/PartyRoleIO"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "screening_checked_on": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Screening Checked On"
+          },
+          "screening_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Screening Status"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "party_name",
+          "kind",
+          "status",
+          "classification",
+          "roles",
+          "identifiers",
+          "members"
+        ],
+        "title": "PartyOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.party_directory.api.save_party": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "IdentifierIO": {
+            "additionalProperties": false,
+            "description": "An identifier of the party (VAT number, registration number…).",
+            "properties": {
+              "identifier_type": {
+                "minLength": 1,
+                "title": "Identifier Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              },
+              "value": {
+                "maxLength": 140,
+                "minLength": 1,
+                "pii": true,
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": ["identifier_type", "value"],
+            "title": "IdentifierIO",
+            "type": "object"
+          },
+          "PartyRoleIO": {
+            "additionalProperties": false,
+            "description": "A party type the party holds, over a period.",
+            "properties": {
+              "party_type": {
+                "minLength": 1,
+                "title": "Party Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": ["party_type"],
+            "title": "PartyRoleIO",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A new party (no name), or the new values of one.",
+        "properties": {
+          "classification": {
+            "minLength": 1,
+            "title": "Classification",
+            "type": "string"
+          },
+          "identifiers": {
+            "items": {
+              "$ref": "#/$defs/IdentifierIO"
+            },
+            "title": "Identifiers",
+            "type": "array"
+          },
+          "kind": {
+            "enum": ["Organisation", "Person"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "parent_party": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Party"
+          },
+          "party_name": {
+            "maxLength": 140,
+            "minLength": 1,
+            "pii": true,
+            "title": "Party Name",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/$defs/PartyRoleIO"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "status": {
+            "default": "Active",
+            "enum": ["Active", "Inactive"],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": ["party_name", "kind", "classification"],
+        "title": "PartyIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "$defs": {
+          "IdentifierIO": {
+            "additionalProperties": false,
+            "description": "An identifier of the party (VAT number, registration number…).",
+            "properties": {
+              "identifier_type": {
+                "minLength": 1,
+                "title": "Identifier Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              },
+              "value": {
+                "maxLength": 140,
+                "minLength": 1,
+                "pii": true,
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": ["identifier_type", "value"],
+            "title": "IdentifierIO",
+            "type": "object"
+          },
+          "MemberOut": {
+            "description": "An external user who acts for the party.",
+            "properties": {
+              "active": {
+                "title": "Active",
+                "type": "boolean"
+              },
+              "full_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Full Name"
+              },
+              "is_primary": {
+                "title": "Is Primary",
+                "type": "boolean"
+              },
+              "member_role": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Member Role"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "user": {
+                "pii": true,
+                "title": "User",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": ["name", "user", "is_primary", "active"],
+            "title": "MemberOut",
+            "type": "object"
+          },
+          "PartyRoleIO": {
+            "additionalProperties": false,
+            "description": "A party type the party holds, over a period.",
+            "properties": {
+              "party_type": {
+                "minLength": 1,
+                "title": "Party Type",
+                "type": "string"
+              },
+              "valid_from": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid From"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": ["party_type"],
+            "title": "PartyRoleIO",
+            "type": "object"
+          }
+        },
+        "description": "A party with its types, identifiers and members.",
+        "properties": {
+          "classification": {
+            "title": "Classification",
+            "type": "string"
+          },
+          "identifiers": {
+            "items": {
+              "$ref": "#/$defs/IdentifierIO"
+            },
+            "title": "Identifiers",
+            "type": "array"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/$defs/MemberOut"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "parent_party": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Party"
+          },
+          "party_name": {
+            "pii": true,
+            "title": "Party Name",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/$defs/PartyRoleIO"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "screening_checked_on": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Screening Checked On"
+          },
+          "screening_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Screening Status"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "party_name",
+          "kind",
+          "status",
+          "classification",
+          "roles",
+          "identifiers",
+          "members"
+        ],
+        "title": "PartyOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.platform_settings.api.save": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "CapabilityChoice": {
+            "additionalProperties": false,
+            "properties": {
+              "app": {
+                "title": "App",
+                "type": "string"
+              },
+              "capability": {
+                "title": "Capability",
+                "type": "string"
+              }
+            },
+            "required": ["capability", "app"],
+            "title": "CapabilityChoice",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Core Settings' values the Platform Administrator keeps.",
+        "properties": {
+          "capability_providers": {
+            "items": {
+              "$ref": "#/$defs/CapabilityChoice"
+            },
+            "title": "Capability Providers",
+            "type": "array"
+          },
+          "portal_name": {
+            "default": "",
+            "maxLength": 140,
+            "title": "Portal Name",
+            "type": "string"
+          },
+          "rate_limit_default": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Default",
+            "type": "integer"
+          },
+          "rate_limit_expensive": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Expensive",
+            "type": "integer"
+          },
+          "rate_limit_guest": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Guest",
+            "type": "integer"
+          },
+          "rate_limit_write": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Write",
+            "type": "integer"
+          },
+          "session_minutes_system_users": {
+            "maximum": 10080,
+            "minimum": 15,
+            "title": "Session Minutes System Users",
+            "type": "integer"
+          },
+          "session_minutes_website_users": {
+            "maximum": 10080,
+            "minimum": 15,
+            "title": "Session Minutes Website Users",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rate_limit_default",
+          "rate_limit_write",
+          "rate_limit_expensive",
+          "rate_limit_guest",
+          "session_minutes_system_users",
+          "session_minutes_website_users"
+        ],
+        "title": "SettingsIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "$defs": {
+          "CapabilityChoice": {
+            "additionalProperties": false,
+            "properties": {
+              "app": {
+                "title": "App",
+                "type": "string"
+              },
+              "capability": {
+                "title": "Capability",
+                "type": "string"
+              }
+            },
+            "required": ["capability", "app"],
+            "title": "CapabilityChoice",
+            "type": "object"
+          },
+          "CapabilityOption": {
+            "description": "A capability and the installed apps that provide it; the fallback serves when none is\nchosen (DOM-CAP-004).",
+            "properties": {
+              "capability": {
+                "title": "Capability",
+                "type": "string"
+              },
+              "providers": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Providers",
+                "type": "array"
+              }
+            },
+            "required": ["capability", "providers"],
+            "title": "CapabilityOption",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "can_edit": {
+            "title": "Can Edit",
+            "type": "boolean"
+          },
+          "capabilities": {
+            "items": {
+              "$ref": "#/$defs/CapabilityOption"
+            },
+            "title": "Capabilities",
+            "type": "array"
+          },
+          "capability_providers": {
+            "items": {
+              "$ref": "#/$defs/CapabilityChoice"
+            },
+            "title": "Capability Providers",
+            "type": "array"
+          },
+          "portal_name": {
+            "default": "",
+            "maxLength": 140,
+            "title": "Portal Name",
+            "type": "string"
+          },
+          "rate_limit_default": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Default",
+            "type": "integer"
+          },
+          "rate_limit_expensive": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Expensive",
+            "type": "integer"
+          },
+          "rate_limit_guest": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Guest",
+            "type": "integer"
+          },
+          "rate_limit_write": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Write",
+            "type": "integer"
+          },
+          "session_minutes_system_users": {
+            "maximum": 10080,
+            "minimum": 15,
+            "title": "Session Minutes System Users",
+            "type": "integer"
+          },
+          "session_minutes_website_users": {
+            "maximum": 10080,
+            "minimum": 15,
+            "title": "Session Minutes Website Users",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rate_limit_default",
+          "rate_limit_write",
+          "rate_limit_expensive",
+          "rate_limit_guest",
+          "session_minutes_system_users",
+          "session_minutes_website_users",
+          "capabilities",
+          "can_edit"
+        ],
+        "title": "SettingsOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.platform_settings.api.settings": {
+      "deprecated_since": null,
+      "input": null,
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "CapabilityChoice": {
+            "additionalProperties": false,
+            "properties": {
+              "app": {
+                "title": "App",
+                "type": "string"
+              },
+              "capability": {
+                "title": "Capability",
+                "type": "string"
+              }
+            },
+            "required": ["capability", "app"],
+            "title": "CapabilityChoice",
+            "type": "object"
+          },
+          "CapabilityOption": {
+            "description": "A capability and the installed apps that provide it; the fallback serves when none is\nchosen (DOM-CAP-004).",
+            "properties": {
+              "capability": {
+                "title": "Capability",
+                "type": "string"
+              },
+              "providers": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Providers",
+                "type": "array"
+              }
+            },
+            "required": ["capability", "providers"],
+            "title": "CapabilityOption",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "can_edit": {
+            "title": "Can Edit",
+            "type": "boolean"
+          },
+          "capabilities": {
+            "items": {
+              "$ref": "#/$defs/CapabilityOption"
+            },
+            "title": "Capabilities",
+            "type": "array"
+          },
+          "capability_providers": {
+            "items": {
+              "$ref": "#/$defs/CapabilityChoice"
+            },
+            "title": "Capability Providers",
+            "type": "array"
+          },
+          "portal_name": {
+            "default": "",
+            "maxLength": 140,
+            "title": "Portal Name",
+            "type": "string"
+          },
+          "rate_limit_default": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Default",
+            "type": "integer"
+          },
+          "rate_limit_expensive": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Expensive",
+            "type": "integer"
+          },
+          "rate_limit_guest": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Guest",
+            "type": "integer"
+          },
+          "rate_limit_write": {
+            "maximum": 100000,
+            "minimum": 1,
+            "title": "Rate Limit Write",
+            "type": "integer"
+          },
+          "session_minutes_system_users": {
+            "maximum": 10080,
+            "minimum": 15,
+            "title": "Session Minutes System Users",
+            "type": "integer"
+          },
+          "session_minutes_website_users": {
+            "maximum": 10080,
+            "minimum": 15,
+            "title": "Session Minutes Website Users",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rate_limit_default",
+          "rate_limit_write",
+          "rate_limit_expensive",
+          "rate_limit_guest",
+          "session_minutes_system_users",
+          "session_minutes_website_users",
+          "capabilities",
+          "can_edit"
+        ],
+        "title": "SettingsOut",
         "type": "object"
       },
       "surface": "portal"

@@ -1,0 +1,57 @@
+{
+  "tcf_governance": {
+    "file_controls": {
+      "fields": {
+        "policy": "Regola",
+        "app": "App",
+        "max_size": "Dimensione massima",
+        "antivirus": "Antivirus",
+        "allowed_types": "Tipi di file",
+        "storage_class": "Classe di archiviazione",
+        "tightened": "Impostazione",
+        "file_name": "File",
+        "scan_status": "Scansione",
+        "scan_detail": "Esito",
+        "attached_to": "Allegato a",
+        "uploaded_by": "Caricato da",
+        "uploaded_on": "Caricato il",
+        "size": "Dimensione"
+      },
+      "antivirus": {
+        "off": "Non scansionati",
+        "async": "Scansionati dopo il caricamento",
+        "required": "Scansionati prima dell'accesso"
+      },
+      "scan": {
+        "pending": "In attesa",
+        "infected": "Infetto",
+        "failed": "Scansione non riuscita"
+      },
+      "declared": {
+        "max_size": "Dimensione massima dichiarata",
+        "antivirus": "Antivirus dichiarato",
+        "allowed_types": "Tipi di file dichiarati"
+      },
+      "any_type": "Qualsiasi tipo tranne i programmi",
+      "tightened": "Più restrittiva",
+      "as_declared": "Come dichiarata",
+      "tighten": "Restringi",
+      "reset": "Ripristina come dichiarata",
+      "saved": "Regola {policy} salvata",
+      "max_size_helper": "Inferiore al limite dichiarato. Vuoto lo mantiene.",
+      "antivirus_helper": "Più restrittivo di quanto dichiarato. Vuoto lo mantiene.",
+      "allowed_types_helper": "Tipi MIME, solo tra quelli dichiarati. Vuoto li mantiene.",
+      "policies": {
+        "title": "Regole sui file",
+        "intro": "Come vengono archiviati e controllati i file di ogni app. Qui una regola può solo diventare più restrittiva.",
+        "empty": "Nessuna regola sui file",
+        "load_failed": "Non è stato possibile caricare le regole. Ricarica la pagina."
+      },
+      "quarantine": {
+        "title": "Quarantena",
+        "intro": "File non ancora rilasciati dall'antivirus: in attesa di scansione, infetti o con scansione non riuscita.",
+        "empty": "Nessun file in quarantena"
+      }
+    }
+  }
+}

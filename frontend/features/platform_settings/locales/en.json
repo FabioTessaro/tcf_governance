@@ -1,0 +1,29 @@
+{
+  "tcf_governance": {
+    "platform_settings": {
+      "title": "Platform settings",
+      "intro": "The portal's name, which app provides each capability, API rate limits and session lifetimes.",
+      "load_failed": "The settings could not be loaded. Reload the page.",
+      "saved": "Settings saved",
+      "fields": {
+        "portal_name": "Portal name",
+        "rate_limit_default": "Reads",
+        "rate_limit_write": "Changes",
+        "rate_limit_expensive": "Exports and heavy calls",
+        "rate_limit_guest": "Visitors not signed in",
+        "session_minutes_system_users": "Internal accounts",
+        "session_minutes_website_users": "External accounts"
+      },
+      "portal_name_helper": "Shown to everyone. Empty uses the built-in name.",
+      "capabilities": "Capability providers",
+      "provider_of": "Provider of {capability}",
+      "provider_helper": "Empty uses the built-in fallback.",
+      "no_provider": "No installed app provides it: the built-in fallback serves.",
+      "no_capabilities": "No capabilities are defined.",
+      "rate_limits": "API rate limits",
+      "per_minute": "Requests per minute, per account.",
+      "sessions": "Session lifetime",
+      "minutes_helper": "Minutes without activity before signing in again. At least 15."
+    }
+  }
+}

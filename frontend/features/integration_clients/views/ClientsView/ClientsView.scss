@@ -1,0 +1,9 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with New client, then the table; the form in a drawer, the
+// key rotation in a dialog.
+
+.clients-view {
+  display: flex;
+  flex-direction: column;
+}

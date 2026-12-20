@@ -1,0 +1,36 @@
+@use "@/styles/abstracts" as *;
+
+// Identifiers as rows of type, value and a remove button, wrapping on phones.
+
+.party-identifiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  border: 0;
+
+  legend {
+    @include type-role("body-s-strong");
+
+    margin-block-end: var(--space-2);
+  }
+}
+
+.party-identifiers-empty {
+  @include type-role("body-s");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.party-identifier {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(10rem, 2fr) auto;
+  gap: var(--space-3);
+  align-items: end;
+
+  @include phone {
+    grid-template-columns: 1fr auto;
+  }
+}

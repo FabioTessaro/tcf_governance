@@ -1,0 +1,56 @@
+{
+  "tcf_governance": {
+    "access_management": {
+      "fields": {
+        "name": "名前",
+        "user": "アカウント",
+        "email": "メールアドレス",
+        "first_name": "名",
+        "last_name": "姓",
+        "user_type": "種類",
+        "roles": "ロール",
+        "parties": "取引先",
+        "enabled": "状態",
+        "last_login": "最終サインイン",
+        "send_link": "パスワード設定用リンクを送信"
+      },
+      "types": {
+        "internal": "社内",
+        "external": "社外",
+        "service": "サービスアカウント"
+      },
+      "disabled": "無効",
+      "never": "なし",
+      "enabled_help": "無効なアカウントはサインインできません。記録は残ります。",
+      "roles_helper": "割り当て可能なロール一覧のロールのみ。",
+      "other_roles": "その他のロール（System Manager のみ変更可能）",
+      "send_link_help": "本人がリンクからパスワードを設定します。",
+      "accounts": {
+        "title": "アカウント",
+        "intro": "誰がどのロールでサインインできるか。アクセスレビュー用に一覧をエクスポートできます。",
+        "new": "新しいアカウント",
+        "create": "アカウントを作成",
+        "created": "アカウント {user} を作成しました",
+        "empty": "該当するアカウントはありません",
+        "export": "レビューをエクスポート",
+        "exporting": "エクスポート中…",
+        "export_failed": "レビューをエクスポートできませんでした。もう一度お試しください。",
+        "save_roles": "ロールを保存",
+        "roles_saved": "ロールを保存しました",
+        "send_link": "パスワード設定リンクを送信",
+        "sending": "送信中…",
+        "link_sent": "リンクを送信しました",
+        "link_failed": "リンクを送信できませんでした。もう一度お試しください。",
+        "not_manageable": "このアカウントはここでは変更できません。自分のアカウント、サービスアカウント、または System Manager のみが変更できるロールを持つアカウントです。"
+      },
+      "assignable": {
+        "title": "割り当て可能なロール",
+        "intro": "Access Manager がアカウントページで割り当てられるロール。",
+        "helper": "System Manager と Access Manager はこの一覧に含められません。",
+        "saved": "割り当て可能なロールを保存しました",
+        "empty": "割り当て可能なロールはまだありません。",
+        "load_failed": "一覧を読み込めませんでした。ページを再読み込みしてください。"
+      }
+    }
+  }
+}

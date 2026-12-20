@@ -1,0 +1,29 @@
+{
+  "tcf_governance": {
+    "platform_settings": {
+      "title": "平台设置",
+      "intro": "门户名称、各项能力由哪个应用提供、API 速率限制以及会话时长。",
+      "load_failed": "无法加载设置。请刷新页面。",
+      "saved": "设置已保存",
+      "fields": {
+        "portal_name": "门户名称",
+        "rate_limit_default": "读取",
+        "rate_limit_write": "更改",
+        "rate_limit_expensive": "导出和高负载调用",
+        "rate_limit_guest": "未登录访客",
+        "session_minutes_system_users": "内部账户",
+        "session_minutes_website_users": "外部账户"
+      },
+      "portal_name_helper": "对所有人显示。留空则使用内置名称。",
+      "capabilities": "能力提供方",
+      "provider_of": "{capability} 的提供方",
+      "provider_helper": "留空则使用内置后备方案。",
+      "no_provider": "没有已安装的应用提供：使用内置后备方案。",
+      "no_capabilities": "未定义任何能力。",
+      "rate_limits": "API 速率限制",
+      "per_minute": "每个账户每分钟的请求数。",
+      "sessions": "会话时长",
+      "minutes_helper": "无操作多少分钟后需重新登录。至少 15。"
+    }
+  }
+}

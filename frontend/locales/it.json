@@ -9,11 +9,21 @@
       "classification": "Classificazione",
       "levels": "Livelli",
       "authorisations": "Autorizzazioni",
-      "reference_lists": "Elenchi di riferimento",
       "party_types": "Tipi di soggetto",
       "identifier_types": "Tipi di identificativo",
       "platform": "Piattaforma",
-      "frappe": "Impostazioni del framework"
+      "frappe": "Impostazioni del framework",
+      "access": "Accessi",
+      "accounts": "Account",
+      "assignable_roles": "Ruoli assegnabili",
+      "files": "File",
+      "file_policies": "Regole sui file",
+      "quarantine": "Quarantena",
+      "parties_group": "Soggetti",
+      "parties": "Anagrafica soggetti",
+      "integrations": "Integrazioni",
+      "integration_clients": "Client di integrazione",
+      "platform_settings": "Impostazioni della piattaforma"
     },
     "common": {
       "save": "Salva",

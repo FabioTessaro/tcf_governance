@@ -8,13 +8,32 @@ import { defineApp, hasAnyRole, type NavItem } from "@sdk";
 import { roles } from "@shared/constants";
 import { boot } from "@shared/frappe";
 
+import {
+  ACCOUNTS_ROUTE,
+  ASSIGNABLE_ROUTE,
+  accessReaders,
+  accessRoutes,
+} from "./features/access_management";
 import { AUDIT_TRAIL, auditTrailRoutes } from "./features/audit_trail";
 import {
   AUTHORISATIONS_ROUTE,
   LEVELS_ROUTE,
   classificationRoutes,
 } from "./features/classification_levels";
+import {
+  FILE_POLICIES_ROUTE,
+  QUARANTINE_ROUTE,
+  fileReaders,
+  fileRoutes,
+} from "./features/file_controls";
 import { FRAPPE_LINKS_ROUTE, frappeLinkRoutes } from "./features/frappe_links";
+import { CLIENTS_ROUTE, clientReaders, clientRoutes } from "./features/integration_clients";
+import { PARTIES_ROUTE, partyReaders, partyRoutes } from "./features/party_directory";
+import {
+  PLATFORM_SETTINGS_ROUTE,
+  platformSettingsRoutes,
+  settingsReaders,
+} from "./features/platform_settings";
 import {
   IDENTIFIER_TYPES_ROUTE,
   PARTY_TYPES_ROUTE,
@@ -33,8 +52,22 @@ const audit: NavItem[] = [
     roles: [roles.AUDITOR, SYSTEM_MANAGER],
   },
 ];
+const access: NavItem[] = [
+  {
+    label: "tcf_governance.nav.accounts",
+    icon: "manage_accounts",
+    to: ACCOUNTS_ROUTE,
+    roles: accessReaders,
+  },
+  {
+    label: "tcf_governance.nav.assignable_roles",
+    icon: "lock_person",
+    to: ASSIGNABLE_ROUTE,
+    roles: accessReaders,
+  },
+];
 const classification: NavItem[] = [
-  { label: "tcf_governance.nav.levels", icon: "shield", to: LEVELS_ROUTE, roles: security },
+  { label: "tcf_governance.nav.levels", icon: "stacks", to: LEVELS_ROUTE, roles: security },
   {
     label: "tcf_governance.nav.authorisations",
     icon: "verified_user",
@@ -42,7 +75,27 @@ const classification: NavItem[] = [
     roles: security,
   },
 ];
-const referenceLists: NavItem[] = [
+const files: NavItem[] = [
+  {
+    label: "tcf_governance.nav.file_policies",
+    icon: "folder_managed",
+    to: FILE_POLICIES_ROUTE,
+    roles: fileReaders,
+  },
+  {
+    label: "tcf_governance.nav.quarantine",
+    icon: "bug_report",
+    to: QUARANTINE_ROUTE,
+    roles: fileReaders,
+  },
+];
+const parties: NavItem[] = [
+  {
+    label: "tcf_governance.nav.parties",
+    icon: "corporate_fare",
+    to: PARTIES_ROUTE,
+    roles: partyReaders,
+  },
   {
     label: "tcf_governance.nav.party_types",
     icon: "category",
@@ -56,7 +109,21 @@ const referenceLists: NavItem[] = [
     roles: references,
   },
 ];
+const integrations: NavItem[] = [
+  {
+    label: "tcf_governance.nav.integration_clients",
+    icon: "hub",
+    to: CLIENTS_ROUTE,
+    roles: clientReaders,
+  },
+];
 const platform: NavItem[] = [
+  {
+    label: "tcf_governance.nav.platform_settings",
+    icon: "tune",
+    to: PLATFORM_SETTINGS_ROUTE,
+    roles: settingsReaders,
+  },
   {
     label: "tcf_governance.nav.frappe",
     icon: "settings",
@@ -67,7 +134,15 @@ const platform: NavItem[] = [
 
 /** The first entry, in navigation order, that the user's roles open. */
 export function homeRoute(userRoles: readonly string[]): string {
-  const entries = [...audit, ...classification, ...referenceLists, ...platform];
+  const entries = [
+    ...audit,
+    ...access,
+    ...classification,
+    ...files,
+    ...parties,
+    ...integrations,
+    ...platform,
+  ];
   return (
     (entries.find((entry) => hasAnyRole(userRoles, entry.roles)) ?? audit[0])?.to ?? AUDIT_TRAIL
   );
@@ -84,18 +159,34 @@ export default defineApp({
   title: "tcf_governance.app.title",
   icon: "admin_panel_settings",
   basePath: "/governance",
-  roles: [SYSTEM_MANAGER, roles.AUDITOR, roles.PARTY_MANAGER, roles.SECURITY_MANAGER],
+  roles: [
+    SYSTEM_MANAGER,
+    roles.AUDITOR,
+    roles.ACCESS_MANAGER,
+    roles.PARTY_MANAGER,
+    roles.SECURITY_MANAGER,
+    roles.INTEGRATION_MANAGER,
+    roles.PLATFORM_ADMINISTRATOR,
+  ],
   navigation: [
     { label: "tcf_governance.nav.audit", items: audit },
+    { label: "tcf_governance.nav.access", items: access },
     { label: "tcf_governance.nav.classification", items: classification },
-    { label: "tcf_governance.nav.reference_lists", items: referenceLists },
+    { label: "tcf_governance.nav.files", items: files },
+    { label: "tcf_governance.nav.parties_group", items: parties },
+    { label: "tcf_governance.nav.integrations", items: integrations },
     { label: "tcf_governance.nav.platform", items: platform },
   ],
   routes: [
     home,
     ...auditTrailRoutes,
+    ...accessRoutes,
     ...classificationRoutes,
+    ...fileRoutes,
+    ...partyRoutes,
     ...referenceListRoutes,
+    ...clientRoutes,
+    ...platformSettingsRoutes,
     ...frappeLinkRoutes,
   ],
   recordRoutes: {},
