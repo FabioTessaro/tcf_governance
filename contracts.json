@@ -5,5 +5,2112 @@
     "generic": {}
   },
   "integration": {},
-  "methods": {}
+  "methods": {
+    "tcf_governance.audit_trail.api.events": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "AuditEventOut": {
+            "description": "One audit event as the auditor reads it.",
+            "properties": {
+              "category": {
+                "title": "Category",
+                "type": "string"
+              },
+              "changes": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Changes"
+              },
+              "channel": {
+                "title": "Channel",
+                "type": "string"
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Data"
+              },
+              "event": {
+                "title": "Event",
+                "type": "string"
+              },
+              "impersonated_by": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Impersonated By"
+              },
+              "ip": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Ip"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Reason"
+              },
+              "ref_doctype": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Ref Doctype"
+              },
+              "ref_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Ref Name"
+              },
+              "seq": {
+                "title": "Seq",
+                "type": "integer"
+              },
+              "stream": {
+                "title": "Stream",
+                "type": "string"
+              },
+              "timestamp": {
+                "format": "date-time",
+                "title": "Timestamp",
+                "type": "string"
+              },
+              "trace_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Trace Id"
+              },
+              "user": {
+                "title": "User",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "timestamp",
+              "event",
+              "category",
+              "user",
+              "channel",
+              "stream",
+              "seq"
+            ],
+            "title": "AuditEventOut",
+            "type": "object"
+          }
+        },
+        "description": "One page of audit events.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/AuditEventOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["items", "total", "page"],
+        "title": "AuditEventPage",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.audit_trail.api.export": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "The events a query matches, as a CSV file.",
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          }
+        },
+        "required": ["filename", "content"],
+        "title": "AuditExport",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.audit_trail.api.verification": {
+      "deprecated_since": null,
+      "input": null,
+      "methods": ["GET", "POST"],
+      "output": {
+        "description": "The last daily check of the audit chain; `checked` false before the first.",
+        "properties": {
+          "checked": {
+            "title": "Checked",
+            "type": "boolean"
+          },
+          "first_bad_seq": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "First Bad Seq"
+          },
+          "intact": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Intact"
+          },
+          "verified_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Verified At"
+          }
+        },
+        "required": ["checked"],
+        "title": "ChainCheck",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.classification_levels.api.authorisations": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "AuthorisationOut": {
+            "description": "One user's authorisation for one level, over a period.",
+            "properties": {
+              "active": {
+                "title": "Active",
+                "type": "boolean"
+              },
+              "classification_level": {
+                "title": "Classification Level",
+                "type": "string"
+              },
+              "full_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Full Name"
+              },
+              "granted_by": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Granted By"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "reason": {
+                "pii": true,
+                "title": "Reason",
+                "type": "string"
+              },
+              "user": {
+                "pii": true,
+                "title": "User",
+                "type": "string"
+              },
+              "valid_from": {
+                "format": "date",
+                "title": "Valid From",
+                "type": "string"
+              },
+              "valid_to": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Valid To"
+              }
+            },
+            "required": [
+              "name",
+              "user",
+              "classification_level",
+              "reason",
+              "valid_from",
+              "active"
+            ],
+            "title": "AuthorisationOut",
+            "type": "object"
+          }
+        },
+        "description": "One page of authorisations.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/AuthorisationOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["items", "total", "page"],
+        "title": "AuthorisationPage",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.classification_levels.api.create_level": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new level, or the new values of one; the code never changes.",
+        "properties": {
+          "allowed_storage_classes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Storage Classes",
+            "type": "array"
+          },
+          "audit_reads": {
+            "default": false,
+            "title": "Audit Reads",
+            "type": "boolean"
+          },
+          "code": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "default_retention_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Default Retention Class"
+          },
+          "label": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "rank": {
+            "maximum": 1000,
+            "minimum": 0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "requires_authorisation": {
+            "default": false,
+            "title": "Requires Authorisation",
+            "type": "boolean"
+          },
+          "restricted_search": {
+            "default": false,
+            "title": "Restricted Search",
+            "type": "boolean"
+          }
+        },
+        "required": ["code", "label", "rank"],
+        "title": "LevelIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "One level of the classification scheme.",
+        "properties": {
+          "allowed_storage_classes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Storage Classes",
+            "type": "array"
+          },
+          "audit_reads": {
+            "title": "Audit Reads",
+            "type": "boolean"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "default_retention_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Default Retention Class"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "requires_authorisation": {
+            "title": "Requires Authorisation",
+            "type": "boolean"
+          },
+          "restricted_search": {
+            "title": "Restricted Search",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "rank",
+          "audit_reads",
+          "requires_authorisation",
+          "restricted_search",
+          "allowed_storage_classes"
+        ],
+        "title": "LevelOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.classification_levels.api.grant": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new authorisation.",
+        "properties": {
+          "classification_level": {
+            "title": "Classification Level",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "pii": true,
+            "title": "Reason",
+            "type": "string"
+          },
+          "user": {
+            "pii": true,
+            "title": "User",
+            "type": "string"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Valid To"
+          }
+        },
+        "required": ["user", "classification_level", "reason"],
+        "title": "AuthorisationIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "additionalProperties": false,
+        "description": "An authorisation, by its name.",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": ["name"],
+        "title": "AuthorisationRef",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.classification_levels.api.level_options": {
+      "deprecated_since": null,
+      "input": null,
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "Option": {
+            "description": "A choice: its value and what people call it.",
+            "properties": {
+              "label": {
+                "title": "Label",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": ["value", "label"],
+            "title": "Option",
+            "type": "object"
+          }
+        },
+        "description": "What a level's form offers: the site's storage classes and retention classes.",
+        "properties": {
+          "retention_classes": {
+            "items": {
+              "$ref": "#/$defs/Option"
+            },
+            "title": "Retention Classes",
+            "type": "array"
+          },
+          "storage_classes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Storage Classes",
+            "type": "array"
+          }
+        },
+        "required": ["storage_classes", "retention_classes"],
+        "title": "LevelOptions",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.classification_levels.api.levels": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "LevelOut": {
+            "description": "One level of the classification scheme.",
+            "properties": {
+              "allowed_storage_classes": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Allowed Storage Classes",
+                "type": "array"
+              },
+              "audit_reads": {
+                "title": "Audit Reads",
+                "type": "boolean"
+              },
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "default_retention_class": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Default Retention Class"
+              },
+              "label": {
+                "title": "Label",
+                "type": "string"
+              },
+              "rank": {
+                "title": "Rank",
+                "type": "integer"
+              },
+              "requires_authorisation": {
+                "title": "Requires Authorisation",
+                "type": "boolean"
+              },
+              "restricted_search": {
+                "title": "Restricted Search",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "label",
+              "rank",
+              "audit_reads",
+              "requires_authorisation",
+              "restricted_search",
+              "allowed_storage_classes"
+            ],
+            "title": "LevelOut",
+            "type": "object"
+          }
+        },
+        "description": "One page of classification levels.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/LevelOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["items", "total", "page"],
+        "title": "LevelPage",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.classification_levels.api.revoke": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "An authorisation, by its name.",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": ["name"],
+        "title": "AuthorisationRef",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": null,
+      "surface": "portal"
+    },
+    "tcf_governance.classification_levels.api.update_level": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new level, or the new values of one; the code never changes.",
+        "properties": {
+          "allowed_storage_classes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Storage Classes",
+            "type": "array"
+          },
+          "audit_reads": {
+            "default": false,
+            "title": "Audit Reads",
+            "type": "boolean"
+          },
+          "code": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "default_retention_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Default Retention Class"
+          },
+          "label": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "rank": {
+            "maximum": 1000,
+            "minimum": 0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "requires_authorisation": {
+            "default": false,
+            "title": "Requires Authorisation",
+            "type": "boolean"
+          },
+          "restricted_search": {
+            "default": false,
+            "title": "Restricted Search",
+            "type": "boolean"
+          }
+        },
+        "required": ["code", "label", "rank"],
+        "title": "LevelIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "One level of the classification scheme.",
+        "properties": {
+          "allowed_storage_classes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Storage Classes",
+            "type": "array"
+          },
+          "audit_reads": {
+            "title": "Audit Reads",
+            "type": "boolean"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "default_retention_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Default Retention Class"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "requires_authorisation": {
+            "title": "Requires Authorisation",
+            "type": "boolean"
+          },
+          "restricted_search": {
+            "title": "Restricted Search",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "rank",
+          "audit_reads",
+          "requires_authorisation",
+          "restricted_search",
+          "allowed_storage_classes"
+        ],
+        "title": "LevelOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.classification_levels.api.users": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "Accounts whose id or name holds the text.",
+        "properties": {
+          "text": {
+            "default": "",
+            "maxLength": 140,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "title": "UserSearch",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "UserOption": {
+            "description": "An account to choose.",
+            "properties": {
+              "full_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "pii": true,
+                "title": "Full Name"
+              },
+              "user": {
+                "pii": true,
+                "title": "User",
+                "type": "string"
+              }
+            },
+            "required": ["user"],
+            "title": "UserOption",
+            "type": "object"
+          }
+        },
+        "description": "At most 20 matching accounts.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/UserOption"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": ["items"],
+        "title": "UserOptions",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.reference_lists.api.create_identifier_type": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new identifier type, or the new values of one; the code never changes.",
+        "properties": {
+          "code": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "validation_pattern": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Validation Pattern"
+          }
+        },
+        "required": ["code", "label"],
+        "title": "IdentifierTypeIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "A kind of identifier a party may hold (VAT number, DUNS, ...).",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "validation_pattern": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Validation Pattern"
+          }
+        },
+        "required": ["code", "label"],
+        "title": "IdentifierTypeOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.reference_lists.api.create_party_type": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new party type, or the new values of one; the code never changes.",
+        "properties": {
+          "code": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "label": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "profile_doctype": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profile Doctype"
+          }
+        },
+        "required": ["code", "label"],
+        "title": "PartyTypeIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "A role a party plays (customer, supplier, ...).",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "profile_doctype": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profile Doctype"
+          }
+        },
+        "required": ["code", "label", "is_active"],
+        "title": "PartyTypeOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.reference_lists.api.identifier_types": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "IdentifierTypeOut": {
+            "description": "A kind of identifier a party may hold (VAT number, DUNS, ...).",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "label": {
+                "title": "Label",
+                "type": "string"
+              },
+              "validation_pattern": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Validation Pattern"
+              }
+            },
+            "required": ["code", "label"],
+            "title": "IdentifierTypeOut",
+            "type": "object"
+          }
+        },
+        "description": "One page of identifier types.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/IdentifierTypeOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["items", "total", "page"],
+        "title": "IdentifierTypePage",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.reference_lists.api.party_types": {
+      "deprecated_since": null,
+      "input": {
+        "$defs": {
+          "ListCondition": {
+            "additionalProperties": false,
+            "properties": {
+              "operator": {
+                "enum": [
+                  "contains",
+                  "notContains",
+                  "startsWith",
+                  "endsWith",
+                  "equals",
+                  "notEquals",
+                  "lt",
+                  "gt",
+                  "between",
+                  "before",
+                  "after",
+                  "lastDays",
+                  "empty",
+                  "notEmpty"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "to": {
+                "default": null,
+                "title": "To"
+              },
+              "value": {
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": ["operator"],
+            "title": "ListCondition",
+            "type": "object"
+          },
+          "ListFilter": {
+            "additionalProperties": false,
+            "description": "`values`: the row's value is one of them; `conditions`, joined by `join`. A key with\nboth passes rows that satisfy both.",
+            "properties": {
+              "conditions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ListCondition"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Conditions"
+              },
+              "join": {
+                "default": "and",
+                "enum": ["and", "or"],
+                "title": "Join",
+                "type": "string"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              }
+            },
+            "title": "ListFilter",
+            "type": "object"
+          },
+          "ListSort": {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "order": {
+                "default": "asc",
+                "enum": ["asc", "desc"],
+                "title": "Order",
+                "type": "string"
+              }
+            },
+            "required": ["field"],
+            "title": "ListSort",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The sdk list query (BE-API-034). Endpoints with more parameters subclass it.",
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ListFilter"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "rows": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/$defs/ListSort"
+            },
+            "title": "Sort",
+            "type": "array"
+          }
+        },
+        "title": "ListQuery",
+        "type": "object"
+      },
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "PartyTypeOut": {
+            "description": "A role a party plays (customer, supplier, ...).",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "is_active": {
+                "title": "Is Active",
+                "type": "boolean"
+              },
+              "label": {
+                "title": "Label",
+                "type": "string"
+              },
+              "profile_doctype": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Profile Doctype"
+              }
+            },
+            "required": ["code", "label", "is_active"],
+            "title": "PartyTypeOut",
+            "type": "object"
+          }
+        },
+        "description": "One page of party types.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PartyTypeOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["items", "total", "page"],
+        "title": "PartyTypePage",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.reference_lists.api.update_identifier_type": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new identifier type, or the new values of one; the code never changes.",
+        "properties": {
+          "code": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "validation_pattern": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Validation Pattern"
+          }
+        },
+        "required": ["code", "label"],
+        "title": "IdentifierTypeIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "A kind of identifier a party may hold (VAT number, DUNS, ...).",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "validation_pattern": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Validation Pattern"
+          }
+        },
+        "required": ["code", "label"],
+        "title": "IdentifierTypeOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_governance.reference_lists.api.update_party_type": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A new party type, or the new values of one; the code never changes.",
+        "properties": {
+          "code": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "label": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "profile_doctype": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profile Doctype"
+          }
+        },
+        "required": ["code", "label"],
+        "title": "PartyTypeIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "A role a party plays (customer, supplier, ...).",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "profile_doctype": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profile Doctype"
+          }
+        },
+        "required": ["code", "label", "is_active"],
+        "title": "PartyTypeOut",
+        "type": "object"
+      },
+      "surface": "portal"
+    }
+  }
 }
