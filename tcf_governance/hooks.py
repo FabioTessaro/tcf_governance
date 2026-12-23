@@ -35,8 +35,9 @@ portal_apps = [
             "Platform Administrator",
             "Data Protection Officer",
             "Records Manager",
-            # Everyone signed in: the "My data" page (GDPR Art. 12(2), SEC-PRIV-004).
-            "All",
+            # Not "All": only the governance roles open the app. Everyone else's "My data"
+            # (SEC-PRIV-004) moves to the account menu.
+            # TODO(core): an account-menu extension point for "My data".
         ],
     },
 ]

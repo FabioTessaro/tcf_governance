@@ -25,6 +25,25 @@ describe("manifest of tcf_governance", () => {
     expect(homeRoute(["Platform Administrator"])).toBe("governance-platform-settings");
     expect(homeRoute(["Data Protection Officer"])).toBe("governance-privacy-requests");
     expect(homeRoute(["Records Manager"])).toBe("governance-retention-classes");
-    expect(homeRoute(["All"])).toBe("governance-my-data");
+  });
+  it("opens only for the governance roles, never for everyone (SYS-APP-010)", () => {
+    expect(manifest.roles).not.toContain("All");
+    expect(manifest.roles).not.toContain("Guest");
+  });
+  it("gives every page but My data its roles (FE-SHELL-002)", () => {
+    const open = manifest.routes
+      .filter((route) => route.component && !route.meta?.roles)
+      .map((route) => route.name);
+    expect(open).toEqual(["governance-my-data"]);
+  });
+  it("shows a sidebar entry to exactly the roles its page admits (FE-SHELL-002)", () => {
+    const byName = new Map(manifest.routes.map((route) => [route.name, route.meta?.roles]));
+    const entries = manifest.navigation.flatMap((entry) =>
+      "items" in entry ? entry.items : [entry],
+    );
+    for (const entry of entries)
+      expect([...(entry.roles ?? [])].sort(), entry.to).toEqual(
+        [...((byName.get(entry.to) as string[] | undefined) ?? [])].sort(),
+      );
   });
 });

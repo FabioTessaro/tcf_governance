@@ -1,6 +1,6 @@
 # tcf_governance
 
-Targets Platform Architecture Guide 2.5.0.
+Targets Platform Architecture Guide 2.6.0.
 
 Administration and audit screens for the platform: audit trail, access, privacy, security incidents, classification, records, integrations and platform settings.
 

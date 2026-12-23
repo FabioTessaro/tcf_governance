@@ -1,7 +1,7 @@
 // Governance's privacy, security and records journeys (TST-E2E-002), as the
-// accounts of the governance seed (tcf_governance_shared/seed.py) and core's
-// employee, who has no governance role: the employee asks for a copy of their
-// data on My data and withdraws it (SEC-PRIV-004); the Data Protection
+// accounts of the governance seed (tcf_governance_shared/seed.py): a Party
+// Manager asks for a copy of their own data on My data and withdraws it
+// (SEC-PRIV-004); the Data Protection
 // Officer records a request received by letter and asks the requester to
 // prove who they are (SEC-PRIV-004); a Security Manager records an incident
 // (SEC-INC-001); a Records Manager places a legal hold on a party and
@@ -56,13 +56,12 @@ async function withdrawAll(page: Page): Promise<void> {
   }
 }
 
-test("anyone signed in asks for a copy of their data, then withdraws it", async ({
+test("a governance user asks for a copy of their data, then withdraws it", async ({
   page,
 }, info) => {
   // One person's open requests: the projects would race on the same account.
   test.skip(info.project.name.endsWith("-mobile"), "the same account as on desktop");
-  await signIn(page, "e2e.employee@example.com", "/governance");
-  await expect(page).toHaveURL(/\/portal\/governance\/my-data$/);
+  await signIn(page, "e2e.partymanager@example.com", "/governance/my-data");
   // The person's requests have loaded: some, or none yet.
   const main = page.getByRole("main");
   await expect(
