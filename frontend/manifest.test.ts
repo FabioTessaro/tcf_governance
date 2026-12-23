@@ -23,5 +23,8 @@ describe("manifest of tcf_governance", () => {
     expect(homeRoute(["Access Manager"])).toBe("governance-accounts");
     expect(homeRoute(["Integration Manager"])).toBe("governance-integration-clients");
     expect(homeRoute(["Platform Administrator"])).toBe("governance-platform-settings");
+    expect(homeRoute(["Data Protection Officer"])).toBe("governance-privacy-requests");
+    expect(homeRoute(["Records Manager"])).toBe("governance-retention-classes");
+    expect(homeRoute(["All"])).toBe("governance-my-data");
   });
 });

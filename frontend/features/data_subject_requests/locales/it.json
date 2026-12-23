@@ -1,0 +1,288 @@
+{
+  "tcf_governance": {
+    "data_subject_requests": {
+      "title": "Richieste degli interessati",
+      "intro": "Le richieste delle persone sui propri dati personali, con risposta entro un mese.",
+      "new": "Nuova richiesta",
+      "empty": "Nessuna richiesta",
+      "overdue": "In ritardo",
+      "extended": "Prorogata",
+      "on_time": "Nei tempi",
+      "back": "Tutte le richieste",
+      "not_found": "Impossibile aprire questa richiesta.",
+      "masked": "Chi ha fatto la richiesta è nascosto agli auditor. Sono mostrati i passaggi e le date.",
+      "overdue_message": "La scadenza è passata. Rispondi al richiedente o spiegagli il motivo del ritardo.",
+      "restricted_message": "I dati di questa persona sono limitati: conservati, ma esclusi da elenchi, ricerche e integrazioni, e non le vengono inviate e-mail.",
+      "hidden": "Nascosto",
+      "not_verified": "Non ancora verificata",
+      "duplicate_of": "Duplicato di {name}",
+      "notes": "Note",
+      "manual_search_helper": "Dove altro hai cercato: archivi cartacei, caselle di posta, altri sistemi.",
+      "records": "Documenti trovati",
+      "download": "Scarica la copia",
+      "no_subject": "Nessun account o soggetto: cerca a mano e annota dove hai cercato.",
+      "no_records": "Ricerca non ancora fatta, o nessun risultato.",
+      "exempt_because": "Conservato: {exemption}. {note}",
+      "rectified_by": "Corretto da {user} il {on}",
+      "change_exemption": "Modifica",
+      "exempt": "Conserva…",
+      "mark_rectified": "Segna come corretto",
+      "files": "File allegati",
+      "files_helper": "I file allegati ai documenti della persona possono contenere i suoi dati. Scegli quali cancellare.",
+      "erase_file": "Cancella",
+      "timeline": "Cronologia",
+      "deadline_paused": "{due}, sospesa in attesa del richiedente",
+      "deadline_overdue": "{due}, {days} giorni di ritardo",
+      "deadline_left": "{due}, mancano {days} giorni",
+      "action_failed": "Impossibile eseguire questo passaggio. Ricarica la pagina e riprova.",
+      "rectified_done": "Segnato come corretto",
+      "download_failed": "Impossibile scaricare la copia.",
+      "record": "Registra la richiesta",
+      "received_helper": "Quando è arrivata la richiesta. Adesso se lasciato vuoto. Da qui parte il mese per rispondere.",
+      "email_helper": "Dove inviare aggiornamenti e risposta. Senza, informa la persona con altri mezzi.",
+      "evidence_helper": "Cosa dimostra che può agire per la persona: una procura, una dichiarazione del genitore.",
+      "exemption_helper": "Perché questo documento viene conservato nonostante la cancellazione. Lascia vuoto per cancellarlo.",
+      "told_on_helper": "Quando hai informato il richiedente con altri mezzi. Lascia vuoto per inviare un'e-mail.",
+      "summary_helper": "Cosa hai risposto. Conservato come prova per tre anni.",
+      "recipients_helper": "Chi ha ricevuto i dati di questa persona ed è stato informato della modifica (GDPR art. 19).",
+      "duplicate_helper": "La richiesta precedente che questa ripete.",
+      "fields": {
+        "name": "Richiesta",
+        "requester_name": "Richiedente",
+        "request_type": "Tipo",
+        "status": "Stato",
+        "received_on": "Ricevuta",
+        "due_on": "Scadenza",
+        "deadline": "Scadenza",
+        "channel": "Ricevuta tramite",
+        "subject_kind": "Di chi sono i dati",
+        "user": "Account",
+        "party": "Soggetto",
+        "requester_email": "E-mail del richiedente",
+        "on_behalf": "Richiesta per conto di un'altra persona",
+        "representative_name": "Rappresentante",
+        "authority_evidence": "Prova dei poteri",
+        "details": "Cosa è stato chiesto",
+        "identity_method": "Come è stata verificata l'identità",
+        "export_format": "Formato della copia",
+        "exemption": "Motivo per conservare",
+        "note": "Nota",
+        "reason": "Motivo",
+        "told_on": "Richiedente informato il",
+        "response_summary": "Risposta",
+        "response_channel": "Inviata tramite",
+        "recipients_note": "Destinatari informati",
+        "duplicate_of": "Duplicato di",
+        "excessive": "Manifestamente infondata o eccessiva",
+        "extension_reason": "Motivo della proroga",
+        "subject": "Di chi sono i dati",
+        "identity": "Identità",
+        "identity_note": "Nota sull'identità",
+        "handler": "Gestita da",
+        "restriction": "Limitazione",
+        "rejection": "Respinta come",
+        "response": "Risposta data",
+        "closed_on": "Conclusa",
+        "close_reason": "Motivo della conclusione",
+        "manual_search": "Ricerca manuale"
+      },
+      "types": {
+        "Access": "Accesso",
+        "Portability": "Portabilità",
+        "Rectification": "Rettifica",
+        "Erasure": "Cancellazione",
+        "Restriction": "Limitazione",
+        "Other": "Altro"
+      },
+      "channels": {
+        "Portal": "Portale",
+        "Email": "E-mail",
+        "Letter": "Lettera",
+        "Phone": "Telefono",
+        "In person": "Di persona",
+        "Other": "Altro"
+      },
+      "kinds": {
+        "user": "Un account",
+        "party": "Un soggetto",
+        "none": "Non nel sistema"
+      },
+      "statuses": {
+        "Received": "Ricevuta",
+        "Verifying identity": "Verifica dell'identità",
+        "Awaiting requester": "In attesa del richiedente",
+        "In review": "In esame",
+        "In progress": "In corso",
+        "Response sent": "Risposta data",
+        "Closed": "Chiusa",
+        "Rejected": "Respinta",
+        "Withdrawn": "Ritirata"
+      },
+      "identity_methods": {
+        "Signed in to the portal": "Accesso al portale",
+        "Known contact details": "Recapiti noti",
+        "Document shown, not kept": "Documento mostrato, non conservato",
+        "Other": "Altro"
+      },
+      "exemptions": {
+        "Legal retention": "Obbligo di legge",
+        "Legal claims": "Azioni legali",
+        "Third-party rights": "Diritti di terzi",
+        "Legal hold": "Blocco legale"
+      },
+      "formats": {
+        "pdf": "PDF, da leggere",
+        "json": "JSON, da riutilizzare"
+      },
+      "events": {
+        "received": "Ricevuta",
+        "identity_verified": "Identità verificata",
+        "contact_changed": "Recapito modificato",
+        "awaiting_requester": "Chiesto al richiedente",
+        "requester_answered": "Il richiedente ha risposto",
+        "records_located": "Documenti cercati",
+        "export_started": "Copia in preparazione",
+        "erasure_started": "Cancellazione avviata",
+        "in_progress": "In corso",
+        "export_ready": "Copia pronta",
+        "erasure_done": "Cancellazione eseguita",
+        "erasure_blocked": "Cancellazione in parte rifiutata",
+        "record_rectified": "Documento corretto",
+        "processing_restricted": "Dati limitati",
+        "restriction_lifted": "Limitazione revocata",
+        "extended": "Scadenza prorogata",
+        "reminder_sent": "Promemoria inviato",
+        "export_removed": "Copia rimossa",
+        "response_sent": "Risposta inviata",
+        "closed": "Chiusa",
+        "rejected": "Respinta",
+        "withdrawn": "Ritirata"
+      },
+      "actions": {
+        "ask_requester": {
+          "button": "Chiedi al richiedente",
+          "title": "Chiedi al richiedente",
+          "intro": "La scadenza si sospende finché non risponde, solo per le verifiche d'identità.",
+          "confirm": "Sospendi e chiedi",
+          "done": "In attesa del richiedente"
+        },
+        "resume": {
+          "button": "Il richiedente ha risposto",
+          "title": "Il richiedente ha risposto",
+          "intro": "La scadenza riprende da oggi.",
+          "confirm": "Riprendi",
+          "done": "Richiesta ripresa"
+        },
+        "verify_identity": {
+          "button": "Identità verificata",
+          "title": "Identità verificata",
+          "intro": "Registra come ti sei assicurato che il richiedente sia la persona, o agisca per lei. Non conservare mai copia di un documento d'identità.",
+          "confirm": "Conferma l'identità",
+          "done": "Identità registrata"
+        },
+        "locate": {
+          "button": "Cerca i documenti",
+          "title": "Cerca i documenti",
+          "intro": "Trova i documenti di questa persona in ogni app installata.",
+          "confirm": "Cerca",
+          "done": "Documenti cercati"
+        },
+        "execute": {
+          "button": "Esegui",
+          "title": "Esegui la richiesta",
+          "intro": "Accesso e portabilità preparano una copia dei dati; una limitazione parte subito; rettifica e altre richieste passano alla gestione manuale.",
+          "confirm": "Esegui",
+          "done": "Richiesta eseguita",
+          "erasure": "I documenti trovati vengono cancellati o anonimizzati, tranne quelli che hai scelto di conservare, e i file scelti vengono eliminati. L'operazione è irreversibile."
+        },
+        "restrict": {
+          "button": "Limita i dati",
+          "title": "Limita i dati di questa persona",
+          "intro": "I suoi dati sono conservati ma esclusi da elenchi, ricerche e integrazioni, in sola lettura tranne che per te, e non le vengono inviate e-mail, mentre la richiesta è in esame (GDPR art. 18).",
+          "confirm": "Limita",
+          "done": "Dati limitati"
+        },
+        "lift_restriction": {
+          "button": "Revoca la limitazione",
+          "title": "Revoca la limitazione",
+          "intro": "La persona deve essere informata prima della revoca (GDPR art. 18(3)): viene inviata un'e-mail, oppure registra quando l'hai informata.",
+          "confirm": "Revoca",
+          "done": "Limitazione revocata"
+        },
+        "extend": {
+          "button": "Proroga la scadenza",
+          "title": "Proroga la scadenza",
+          "intro": "Altri due mesi per una richiesta complessa o per molte richieste (GDPR art. 12(3)). Il richiedente viene informato del motivo entro il primo mese.",
+          "confirm": "Proroga",
+          "done": "Scadenza prorogata"
+        },
+        "send_response": {
+          "button": "Invia la risposta",
+          "title": "Invia la risposta",
+          "intro": "Registra cosa è stato risposto. Per e-mail viene inviata subito, con il link alla copia se c'è.",
+          "confirm": "Invia",
+          "done": "Risposta inviata"
+        },
+        "close": {
+          "button": "Chiudi",
+          "title": "Chiudi la richiesta",
+          "intro": "La richiesta viene conservata come prova per tre anni da oggi, poi riesaminata.",
+          "confirm": "Chiudi",
+          "done": "Richiesta chiusa"
+        },
+        "reject": {
+          "button": "Respingi",
+          "title": "Respingi la richiesta",
+          "intro": "Solo se manifestamente infondata o eccessiva, o se ripete una precedente (GDPR art. 12(5)). Il richiedente viene informato del motivo e della possibilità di reclamo all'autorità di controllo.",
+          "confirm": "Respingi",
+          "done": "Richiesta respinta"
+        },
+        "withdraw": {
+          "button": "Ritirata",
+          "title": "Il richiedente ha ritirato la richiesta",
+          "intro": "Registra il motivo, come lo ha espresso.",
+          "confirm": "Segna come ritirata",
+          "done": "Richiesta ritirata"
+        },
+        "set_exemption": {
+          "button": "Conserva",
+          "title": "Conserva questo documento",
+          "intro": "Un documento può essere conservato nonostante la cancellazione se la legge lo impone, per azioni legali o per tutelare i diritti di altri (GDPR art. 17(3)).",
+          "confirm": "Salva",
+          "done": "Eccezione salvata"
+        }
+      },
+      "my_data": {
+        "title": "I miei dati",
+        "intro": "Chiedi una copia dei tuoi dati personali, la loro correzione o cancellazione, o la sospensione del loro uso. Rispondiamo entro un mese.",
+        "new": "Nuova richiesta",
+        "what": "Cosa desideri?",
+        "details": "Dettagli",
+        "details_helper": "Quali dati, cosa correggere o qualunque cosa ci aiuti.",
+        "deadline": "Rispondiamo entro un mese. L'accesso al portale conferma chi sei.",
+        "send": "Invia la richiesta",
+        "sent": "Richiesta inviata",
+        "yours": "Le tue richieste",
+        "empty": "Non hai fatto richieste.",
+        "received": "Inviata il {on}",
+        "answered": "Risposta il {on}",
+        "due": "Risposta entro il {on}",
+        "download": "Scarica i tuoi dati",
+        "withdraw": "Ritira",
+        "withdrawn": "Richiesta ritirata",
+        "withdraw_failed": "Impossibile ritirare la richiesta.",
+        "download_failed": "Impossibile scaricare i tuoi dati.",
+        "withdraw_title": "Ritirare questa richiesta?",
+        "withdraw_message": "{name} verrà chiusa. Puoi fare una nuova richiesta in qualsiasi momento.",
+        "types": {
+          "Access": "Una copia dei dati personali che conserviamo su di te.",
+          "Portability": "I tuoi dati in un file leggibile da una macchina, da portare altrove.",
+          "Rectification": "Correggi dati errati o incompleti.",
+          "Erasure": "Cancella i tuoi dati, salvo quelli che la legge ci obbliga a conservare.",
+          "Restriction": "Sospendi l'uso dei tuoi dati mentre si verifica qualcosa.",
+          "Other": "Qualsiasi altra domanda sui tuoi dati."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "tcf_governance": {
+    "data_subject_requests": {
+      "title": "本人からの請求",
+      "intro": "個人データに関する本人からの請求。1か月以内に回答します。",
+      "new": "新しい請求",
+      "empty": "請求はありません",
+      "overdue": "期限切れ",
+      "extended": "延長済み",
+      "on_time": "期限内",
+      "back": "すべての請求",
+      "not_found": "この請求を開けませんでした。",
+      "masked": "請求者は監査人には表示されません。手順と日付は表示されます。",
+      "overdue_message": "期限を過ぎています。請求者に回答するか、遅れの理由を伝えてください。",
+      "restricted_message": "この人のデータは制限されています。保存されますが、一覧・検索・連携から除外され、メールは送られません。",
+      "hidden": "非表示",
+      "not_verified": "未確認",
+      "duplicate_of": "{name} の重複",
+      "notes": "メモ",
+      "manual_search_helper": "ほかに探した場所：紙の書類、メールボックス、他のシステム。",
+      "records": "見つかった記録",
+      "download": "コピーをダウンロード",
+      "no_subject": "アカウントも当事者もありません。手作業で探し、探した場所を記録してください。",
+      "no_records": "まだ検索していないか、見つかりませんでした。",
+      "exempt_because": "保持：{exemption}。{note}",
+      "rectified_by": "{on} に {user} が訂正",
+      "change_exemption": "変更",
+      "exempt": "保持…",
+      "mark_rectified": "訂正済みにする",
+      "files": "添付ファイル",
+      "files_helper": "本人の記録に添付されたファイルには本人のデータが含まれることがあります。消去するものを選んでください。",
+      "erase_file": "消去",
+      "timeline": "タイムライン",
+      "deadline_paused": "{due}（請求者の回答待ちで停止中）",
+      "deadline_overdue": "{due}（{days} 日超過）",
+      "deadline_left": "{due}（残り {days} 日）",
+      "action_failed": "この手順を実行できませんでした。ページを再読み込みしてやり直してください。",
+      "rectified_done": "訂正済みにしました",
+      "download_failed": "コピーをダウンロードできませんでした。",
+      "record": "請求を登録",
+      "received_helper": "請求が届いた日時。空欄なら現在。回答までの1か月はここから数えます。",
+      "email_helper": "経過と回答の送付先。なければ別の方法で伝えてください。",
+      "evidence_helper": "本人に代わって行動できることを示すもの：委任状、保護者の申告など。",
+      "exemption_helper": "消去にもかかわらずこの記録を保持する理由。空欄なら消去します。",
+      "told_on_helper": "別の方法で請求者に伝えた日時。空欄ならメールを送ります。",
+      "summary_helper": "回答した内容。証拠として3年間保存されます。",
+      "recipients_helper": "この人のデータを受け取り、変更を知らされた相手（GDPR第19条）。",
+      "duplicate_helper": "この請求が繰り返している以前の請求。",
+      "fields": {
+        "name": "請求",
+        "requester_name": "請求者",
+        "request_type": "種類",
+        "status": "状態",
+        "received_on": "受付",
+        "due_on": "期限",
+        "deadline": "期限",
+        "channel": "受付方法",
+        "subject_kind": "誰のデータか",
+        "user": "アカウント",
+        "party": "当事者",
+        "requester_email": "請求者のメール",
+        "on_behalf": "他人に代わっての請求",
+        "representative_name": "代理人",
+        "authority_evidence": "代理権の証明",
+        "details": "請求内容",
+        "identity_method": "本人確認の方法",
+        "export_format": "コピーの形式",
+        "exemption": "保持の理由",
+        "note": "メモ",
+        "reason": "理由",
+        "told_on": "請求者への連絡日時",
+        "response_summary": "回答",
+        "response_channel": "送付方法",
+        "recipients_note": "通知した受領者",
+        "duplicate_of": "重複元",
+        "excessive": "明らかに根拠がないか過剰",
+        "extension_reason": "延長の理由",
+        "subject": "誰のデータか",
+        "identity": "本人確認",
+        "identity_note": "本人確認のメモ",
+        "handler": "担当者",
+        "restriction": "制限",
+        "rejection": "却下の理由",
+        "response": "回答済み",
+        "closed_on": "終了",
+        "close_reason": "終了の理由",
+        "manual_search": "手作業での検索"
+      },
+      "types": {
+        "Access": "開示",
+        "Portability": "データポータビリティ",
+        "Rectification": "訂正",
+        "Erasure": "消去",
+        "Restriction": "処理の制限",
+        "Other": "その他"
+      },
+      "channels": {
+        "Portal": "ポータル",
+        "Email": "メール",
+        "Letter": "郵便",
+        "Phone": "電話",
+        "In person": "対面",
+        "Other": "その他"
+      },
+      "kinds": {
+        "user": "アカウント",
+        "party": "当事者",
+        "none": "システムにない"
+      },
+      "statuses": {
+        "Received": "受付済み",
+        "Verifying identity": "本人確認中",
+        "Awaiting requester": "請求者の回答待ち",
+        "In review": "審査中",
+        "In progress": "対応中",
+        "Response sent": "回答済み",
+        "Closed": "完了",
+        "Rejected": "却下",
+        "Withdrawn": "取り下げ"
+      },
+      "identity_methods": {
+        "Signed in to the portal": "ポータルにサインイン",
+        "Known contact details": "既知の連絡先",
+        "Document shown, not kept": "書類を提示（保存なし）",
+        "Other": "その他"
+      },
+      "exemptions": {
+        "Legal retention": "法定保存",
+        "Legal claims": "法的請求",
+        "Third-party rights": "第三者の権利",
+        "Legal hold": "リーガルホールド"
+      },
+      "formats": {
+        "pdf": "PDF（閲覧用）",
+        "json": "JSON（再利用用）"
+      },
+      "events": {
+        "received": "受付",
+        "identity_verified": "本人確認済み",
+        "contact_changed": "連絡先を変更",
+        "awaiting_requester": "請求者に問い合わせ",
+        "requester_answered": "請求者が回答",
+        "records_located": "記録を検索",
+        "export_started": "コピーを作成中",
+        "erasure_started": "消去を開始",
+        "in_progress": "対応中",
+        "export_ready": "コピーの準備完了",
+        "erasure_done": "消去完了",
+        "erasure_blocked": "消去を一部拒否",
+        "record_rectified": "記録を訂正",
+        "processing_restricted": "データを制限",
+        "restriction_lifted": "制限を解除",
+        "extended": "期限を延長",
+        "reminder_sent": "リマインダーを送信",
+        "export_removed": "コピーを削除",
+        "response_sent": "回答を送信",
+        "closed": "完了",
+        "rejected": "却下",
+        "withdrawn": "取り下げ"
+      },
+      "actions": {
+        "ask_requester": {
+          "button": "請求者に問い合わせ",
+          "title": "請求者に問い合わせる",
+          "intro": "回答があるまで期限を止めます。本人確認の場合のみ。",
+          "confirm": "停止して問い合わせ",
+          "done": "請求者の回答待ち"
+        },
+        "resume": {
+          "button": "請求者が回答",
+          "title": "請求者が回答しました",
+          "intro": "期限は今日から再び進みます。",
+          "confirm": "再開",
+          "done": "請求を再開しました"
+        },
+        "verify_identity": {
+          "button": "本人確認済み",
+          "title": "本人確認済み",
+          "intro": "請求者が本人であること、または本人に代わって行動していることをどう確かめたか記録してください。身分証明書のコピーは決して保存しないでください。",
+          "confirm": "本人確認を確定",
+          "done": "本人確認を記録しました"
+        },
+        "locate": {
+          "button": "記録を検索",
+          "title": "記録を検索",
+          "intro": "インストールされたすべてのアプリからこの人の記録を探します。",
+          "confirm": "検索",
+          "done": "記録を検索しました"
+        },
+        "execute": {
+          "button": "実行",
+          "title": "請求を実行",
+          "intro": "開示とデータポータビリティではデータのコピーを作成し、処理の制限はすぐに始まり、訂正とその他の請求は手作業での対応に進みます。",
+          "confirm": "実行",
+          "done": "請求を実行しました",
+          "erasure": "見つかった記録は、保持を選んだものを除き消去または匿名化され、選んだファイルは削除されます。元に戻せません。"
+        },
+        "restrict": {
+          "button": "データを制限",
+          "title": "この人のデータを制限",
+          "intro": "請求の審査中、データは保存されますが一覧・検索・連携から除外され、あなた以外は読み取り専用になり、本人にメールは送られません（GDPR第18条）。",
+          "confirm": "制限",
+          "done": "データを制限しました"
+        },
+        "lift_restriction": {
+          "button": "制限を解除",
+          "title": "制限を解除",
+          "intro": "解除の前に本人に知らせる必要があります（GDPR第18条第3項）。メールを送るか、知らせた日時を記録してください。",
+          "confirm": "解除",
+          "done": "制限を解除しました"
+        },
+        "extend": {
+          "button": "期限を延長",
+          "title": "期限を延長",
+          "intro": "複雑な請求や多数の請求の場合、さらに2か月延長できます（GDPR第12条第3項）。最初の1か月以内に請求者へ理由を伝えます。",
+          "confirm": "延長",
+          "done": "期限を延長しました"
+        },
+        "send_response": {
+          "button": "回答を送信",
+          "title": "回答を送信",
+          "intro": "回答した内容を記録します。メールの場合はすぐに送信され、コピーがあればそのリンクも含まれます。",
+          "confirm": "送信",
+          "done": "回答を送信しました"
+        },
+        "close": {
+          "button": "完了",
+          "title": "請求を完了",
+          "intro": "請求は証拠として今から3年間保存され、その後見直されます。",
+          "confirm": "完了",
+          "done": "請求を完了しました"
+        },
+        "reject": {
+          "button": "却下",
+          "title": "請求を却下",
+          "intro": "明らかに根拠がないか過剰な場合、または以前の請求の繰り返しの場合のみ（GDPR第12条第5項）。請求者に理由と監督機関に苦情を申し立てられることを伝えます。",
+          "confirm": "却下",
+          "done": "請求を却下しました"
+        },
+        "withdraw": {
+          "button": "取り下げ",
+          "title": "請求者が取り下げました",
+          "intro": "本人が述べたとおりに理由を記録してください。",
+          "confirm": "取り下げにする",
+          "done": "請求を取り下げにしました"
+        },
+        "set_exemption": {
+          "button": "保持",
+          "title": "この記録を保持",
+          "intro": "法律で求められる場合、法的請求のため、または他人の権利を守るためには、消去にもかかわらず記録を保持できます（GDPR第17条第3項）。",
+          "confirm": "保存",
+          "done": "例外を保存しました"
+        }
+      },
+      "my_data": {
+        "title": "自分のデータ",
+        "intro": "個人データのコピー、訂正や消去、利用の一時停止を請求できます。1か月以内に回答します。",
+        "new": "新しい請求",
+        "what": "ご希望は何ですか？",
+        "details": "詳細",
+        "details_helper": "どのデータか、何を訂正するか、そのほか役立つこと。",
+        "deadline": "1か月以内に回答します。サインインしていることで本人であることが確認されます。",
+        "send": "請求を送信",
+        "sent": "請求を送信しました",
+        "yours": "あなたの請求",
+        "empty": "まだ請求はありません。",
+        "received": "{on} に送信",
+        "answered": "{on} に回答",
+        "due": "回答期限 {on}",
+        "download": "データをダウンロード",
+        "withdraw": "取り下げ",
+        "withdrawn": "請求を取り下げました",
+        "withdraw_failed": "請求を取り下げられませんでした。",
+        "download_failed": "データをダウンロードできませんでした。",
+        "withdraw_title": "この請求を取り下げますか？",
+        "withdraw_message": "{name} は終了します。いつでも新しい請求ができます。",
+        "types": {
+          "Access": "当社が保有するあなたの個人データのコピー。",
+          "Portability": "他へ持ち出せる、機械で読める形式のファイルでのデータ。",
+          "Rectification": "誤っている、または不完全なデータを訂正。",
+          "Erasure": "法律で保存が義務付けられている場合を除き、データを消去。",
+          "Restriction": "確認が終わるまでデータの利用を一時停止。",
+          "Other": "データに関するその他の質問。"
+        }
+      }
+    }
+  }
+}

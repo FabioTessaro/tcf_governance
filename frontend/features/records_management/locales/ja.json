@@ -1,0 +1,90 @@
+{
+  "tcf_governance": {
+    "records_management": {
+      "fields": {
+        "code": "コード",
+        "label": "名前",
+        "description": "説明",
+        "retention_period": "保存期間",
+        "period_unit": "単位",
+        "trigger": "起算点",
+        "disposition": "期間後の処理",
+        "used_by": "使用元",
+        "name": "ホールド",
+        "title": "タイトル",
+        "status": "状態",
+        "scope_type": "対象",
+        "reference_doctype": "Doctype",
+        "reference_name": "記録",
+        "party": "当事者",
+        "from_date": "開始日",
+        "to_date": "終了日",
+        "reason": "理由",
+        "covers": "対象範囲",
+        "period": "期間",
+        "hold_owner": "責任者"
+      },
+      "code_helper": "保存後は変更できません。小文字、数字、ハイフン。",
+      "code_taken": "このコードはすでに使われています。",
+      "trigger_helper": "保存期間が始まる時点。",
+      "disposition_helper": "期間が終わったときの処理。まだ自動では廃棄されません。期限の来た記録は見直されます。",
+      "doctype_helper": "保存を宣言している記録の種類。",
+      "period_helper": "Doctype または当事者の場合、この期間に作成された記録のみ。空欄ならすべて。",
+      "reason_helper": "対象となる紛争、監査、調査。",
+      "all_of": "すべての {doctype}",
+      "open_ended": "無期限",
+      "units": {
+        "years": "年",
+        "months": "か月",
+        "permanent": "永久"
+      },
+      "period": {
+        "years": "{n} 年",
+        "months": "{n} か月"
+      },
+      "triggers": {
+        "creation": "作成",
+        "closure": "完了",
+        "release": "リリース",
+        "end of product life": "製品のサポート終了"
+      },
+      "dispositions": {
+        "destroy": "廃棄",
+        "anonymise": "匿名化",
+        "archive": "アーカイブ",
+        "review": "見直し"
+      },
+      "scopes": {
+        "Record": "1件の記録",
+        "Doctype": "Doctype",
+        "Party": "当事者"
+      },
+      "statuses": {
+        "Active": "有効",
+        "Released": "解除済み"
+      },
+      "classes": {
+        "title": "保存区分",
+        "intro": "記録の種類ごとの保存期間、起算点、期間後の処理。",
+        "new": "新しい区分",
+        "empty": "保存区分はありません",
+        "delete": "削除",
+        "delete_title": "この区分を削除しますか？",
+        "delete_message": "{name} はどの記録やファイルポリシーでも使われていません。削除されます。",
+        "deleted": "{name} を削除しました",
+        "delete_failed": "区分を削除できませんでした。使用中です。"
+      },
+      "holds": {
+        "title": "リーガルホールド",
+        "intro": "紛争、監査、調査のために、保存区分にかかわらず変更せずに保持する記録。ホールド中は消去されません。",
+        "new": "新しいホールド",
+        "empty": "リーガルホールドはありません",
+        "release": "解除",
+        "release_title": "このホールドを解除しますか？",
+        "release_message": "{name} の対象の記録は、再び変更や廃棄ができるようになります。",
+        "released": "{name} を解除しました",
+        "release_failed": "ホールドを解除できませんでした。"
+      }
+    }
+  }
+}

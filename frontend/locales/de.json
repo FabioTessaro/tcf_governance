@@ -23,7 +23,15 @@
       "parties": "Parteienverzeichnis",
       "integrations": "Integrationen",
       "integration_clients": "Integrations-Clients",
-      "platform_settings": "Plattformeinstellungen"
+      "platform_settings": "Plattformeinstellungen",
+      "privacy": "Datenschutz",
+      "requests": "Betroffenenanfragen",
+      "my_data": "Meine Daten",
+      "security": "Sicherheit",
+      "incidents": "Vorfälle",
+      "records": "Unterlagen",
+      "retention_classes": "Aufbewahrungsklassen",
+      "legal_holds": "Rechtliche Sperren"
     },
     "common": {
       "save": "Speichern",
@@ -32,7 +40,8 @@
       "active": "Aktiv",
       "inactive": "Inaktiv",
       "edit": "Bearbeiten",
-      "view": "Ansehen"
+      "view": "Ansehen",
+      "cancel": "Abbrechen"
     }
   }
 }

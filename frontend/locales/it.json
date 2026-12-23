@@ -23,7 +23,15 @@
       "parties": "Anagrafica soggetti",
       "integrations": "Integrazioni",
       "integration_clients": "Client di integrazione",
-      "platform_settings": "Impostazioni della piattaforma"
+      "platform_settings": "Impostazioni della piattaforma",
+      "privacy": "Privacy",
+      "requests": "Richieste degli interessati",
+      "my_data": "I miei dati",
+      "security": "Sicurezza",
+      "incidents": "Incidenti",
+      "records": "Documenti",
+      "retention_classes": "Classi di conservazione",
+      "legal_holds": "Blocchi legali"
     },
     "common": {
       "save": "Salva",
@@ -32,7 +40,8 @@
       "active": "Attivo",
       "inactive": "Non attivo",
       "edit": "Modifica",
-      "view": "Visualizza"
+      "view": "Visualizza",
+      "cancel": "Annulla"
     }
   }
 }

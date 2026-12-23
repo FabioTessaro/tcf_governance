@@ -1,0 +1,8 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with New hold, then the table; the form in a drawer.
+
+.legal-holds-view {
+  display: flex;
+  flex-direction: column;
+}

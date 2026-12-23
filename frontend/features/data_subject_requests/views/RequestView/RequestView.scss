@@ -1,0 +1,108 @@
+@use "@/styles/abstracts" as *;
+
+// Back to the list, the page head with the request's steps, then its facts
+// as label and value pairs, its notes, records, files and timeline, each a
+// section with a small heading.
+
+.request-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.request-back {
+  align-self: flex-start;
+}
+
+.request-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+
+  dt {
+    @include type-role("caption");
+
+    color: var(--color-ink-muted);
+  }
+
+  dd {
+    @include type-role("body-s");
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+}
+
+.request-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.request-section-head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.request-section-title {
+  @include type-role("subsection");
+
+  margin: 0;
+}
+
+.request-empty {
+  @include type-role("body-s");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.request-records {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.request-record {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-2);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.request-record-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.request-record-title {
+  @include type-role("body-s");
+
+  overflow-wrap: anywhere;
+}
+
+.request-record-meta {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.request-buttons {
+  display: flex;
+  gap: var(--space-2);
+}

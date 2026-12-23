@@ -1,0 +1,70 @@
+{
+  "tcf_governance": {
+    "security_incidents": {
+      "title": "Incidenti di sicurezza",
+      "intro": "Incidenti registrati a mano o segnalati dai controlli della piattaforma, e quando va notificato ciascuno.",
+      "new": "Nuovo incidente",
+      "empty": "Nessun incidente",
+      "overdue": "In ritardo",
+      "overdue_on": "{due}, in ritardo",
+      "yes": "Sì",
+      "no": "No",
+      "load_failed": "Impossibile aprire l'incidente.",
+      "not_editable": "Puoi leggere questo incidente ma non modificarlo.",
+      "detected_by": "Segnalato dalla piattaforma: {source}.",
+      "detected_helper": "Adesso se lasciato vuoto. Le scadenze di notifica partono da qui.",
+      "personal_data_help": "Apre l'attività di violazione per il DPO e la scadenza di 72 ore per notificare l'autorità (GDPR art. 33).",
+      "exploited_help": "Una vulnerabilità del nostro prodotto sfruttata attivamente: preallarme entro 24 ore (Cyber Resilience Act art. 14).",
+      "milestones": "Scadenze di notifica",
+      "milestones_help": "Quando è stata inviata ciascuna notifica. Da qui non viene inviato nulla.",
+      "due_on": "Scadenza {due}",
+      "due_overdue": "Scadenza {due}: in ritardo",
+      "fields": {
+        "name": "Incidente",
+        "title": "Titolo",
+        "status": "Stato",
+        "severity": "Gravità",
+        "detected_at": "Rilevato",
+        "personal_data_involved": "Dati personali coinvolti",
+        "personal_data": "Dati personali",
+        "actively_exploited_vulnerability": "Vulnerabilità sfruttata attivamente",
+        "affected_systems": "Sistemi coinvolti",
+        "affected_data": "Dati coinvolti",
+        "description": "Cosa è successo",
+        "resolution": "Risoluzione",
+        "corrective_measure_on": "Misura correttiva il",
+        "next_due": "Prossima scadenza"
+      },
+      "statuses": {
+        "Candidate": "Da valutare",
+        "Open": "Aperto",
+        "Contained": "Contenuto",
+        "Closed": "Chiuso",
+        "Dismissed": "Archiviato"
+      },
+      "severities": {
+        "Unassessed": "Non valutata",
+        "Low": "Bassa",
+        "Medium": "Media",
+        "High": "Alta",
+        "Critical": "Critica"
+      },
+      "sources": {
+        "manual": "registrato a mano",
+        "audit_chain": "controllo dell'audit trail",
+        "antivirus": "antivirus",
+        "authentication": "accessi falliti",
+        "anomaly": "attività insolita"
+      },
+      "milestone": {
+        "breach_notification_due": "Autorità notificata (GDPR, 72 ore)",
+        "early_warning_due": "Preallarme inviato (NIS2, 24 ore)",
+        "notification_due": "Notifica dell'incidente inviata (NIS2, 72 ore)",
+        "final_report_due": "Relazione finale inviata (NIS2, un mese)",
+        "cra_early_warning_due": "Preallarme inviato (CRA, 24 ore)",
+        "cra_notification_due": "Notifica della vulnerabilità inviata (CRA, 72 ore)",
+        "cra_final_report_due": "Relazione finale inviata (CRA)"
+      }
+    }
+  }
+}

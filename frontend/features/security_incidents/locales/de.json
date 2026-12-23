@@ -1,0 +1,70 @@
+{
+  "tcf_governance": {
+    "security_incidents": {
+      "title": "Sicherheitsvorfälle",
+      "intro": "Von Hand erfasste oder von den Prüfungen der Plattform gemeldete Vorfälle und wann jeder gemeldet werden muss.",
+      "new": "Neuer Vorfall",
+      "empty": "Keine Vorfälle",
+      "overdue": "Überfällig",
+      "overdue_on": "{due}, überfällig",
+      "yes": "Ja",
+      "no": "Nein",
+      "load_failed": "Der Vorfall konnte nicht geöffnet werden.",
+      "not_editable": "Sie dürfen diesen Vorfall lesen, aber nicht ändern.",
+      "detected_by": "Von der Plattform gemeldet: {source}.",
+      "detected_helper": "Jetzt, wenn leer. Ab hier laufen die Meldefristen.",
+      "personal_data_help": "Öffnet die Datenpannen-Aufgabe für den Datenschutzbeauftragten und die 72-Stunden-Frist zur Meldung an die Behörde (DSGVO Art. 33).",
+      "exploited_help": "Eine aktiv ausgenutzte Schwachstelle unseres Produkts: Frühwarnung innerhalb von 24 Stunden (Cyber Resilience Act Art. 14).",
+      "milestones": "Meldefristen",
+      "milestones_help": "Wann jede Meldung gesendet wurde. Von hier wird nichts gesendet.",
+      "due_on": "Fällig {due}",
+      "due_overdue": "Fällig war {due}: überfällig",
+      "fields": {
+        "name": "Vorfall",
+        "title": "Titel",
+        "status": "Status",
+        "severity": "Schweregrad",
+        "detected_at": "Erkannt",
+        "personal_data_involved": "Personenbezogene Daten betroffen",
+        "personal_data": "Personenbezogene Daten",
+        "actively_exploited_vulnerability": "Aktiv ausgenutzte Schwachstelle",
+        "affected_systems": "Betroffene Systeme",
+        "affected_data": "Betroffene Daten",
+        "description": "Was geschehen ist",
+        "resolution": "Lösung",
+        "corrective_measure_on": "Korrekturmaßnahme am",
+        "next_due": "Nächste Frist"
+      },
+      "statuses": {
+        "Candidate": "Zu bewerten",
+        "Open": "Offen",
+        "Contained": "Eingedämmt",
+        "Closed": "Geschlossen",
+        "Dismissed": "Verworfen"
+      },
+      "severities": {
+        "Unassessed": "Nicht bewertet",
+        "Low": "Niedrig",
+        "Medium": "Mittel",
+        "High": "Hoch",
+        "Critical": "Kritisch"
+      },
+      "sources": {
+        "manual": "von Hand erfasst",
+        "audit_chain": "Prüfung des Audit-Trails",
+        "antivirus": "Virenschutz",
+        "authentication": "fehlgeschlagene Anmeldungen",
+        "anomaly": "ungewöhnliche Aktivität"
+      },
+      "milestone": {
+        "breach_notification_due": "Behörde informiert (DSGVO, 72 Stunden)",
+        "early_warning_due": "Frühwarnung gesendet (NIS2, 24 Stunden)",
+        "notification_due": "Vorfallmeldung gesendet (NIS2, 72 Stunden)",
+        "final_report_due": "Abschlussbericht gesendet (NIS2, ein Monat)",
+        "cra_early_warning_due": "Frühwarnung gesendet (CRA, 24 Stunden)",
+        "cra_notification_due": "Schwachstellenmeldung gesendet (CRA, 72 Stunden)",
+        "cra_final_report_due": "Abschlussbericht gesendet (CRA)"
+      }
+    }
+  }
+}

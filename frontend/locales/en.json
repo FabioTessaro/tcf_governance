@@ -23,7 +23,15 @@
       "parties": "Party directory",
       "integrations": "Integrations",
       "integration_clients": "Integration clients",
-      "platform_settings": "Platform settings"
+      "platform_settings": "Platform settings",
+      "privacy": "Privacy",
+      "requests": "Data-subject requests",
+      "my_data": "My data",
+      "security": "Security",
+      "incidents": "Incidents",
+      "records": "Records",
+      "retention_classes": "Retention classes",
+      "legal_holds": "Legal holds"
     },
     "common": {
       "save": "Save",
@@ -32,7 +40,8 @@
       "active": "Active",
       "inactive": "Inactive",
       "edit": "Edit",
-      "view": "View"
+      "view": "View",
+      "cancel": "Cancel"
     }
   }
 }

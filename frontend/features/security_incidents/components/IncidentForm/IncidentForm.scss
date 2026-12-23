@@ -1,0 +1,16 @@
+@use "@/styles/abstracts" as *;
+
+// The reporting milestones under a small heading and a line of help.
+
+.incident-form-heading {
+  @include type-role("subsection");
+
+  margin: 0;
+}
+
+.incident-form-help {
+  @include type-role("caption");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}

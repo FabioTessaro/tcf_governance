@@ -1,0 +1,90 @@
+{
+  "tcf_governance": {
+    "records_management": {
+      "fields": {
+        "code": "代码",
+        "label": "名称",
+        "description": "描述",
+        "retention_period": "保留期限",
+        "period_unit": "单位",
+        "trigger": "起算点",
+        "disposition": "到期后",
+        "used_by": "使用方",
+        "name": "保全",
+        "title": "标题",
+        "status": "状态",
+        "scope_type": "范围",
+        "reference_doctype": "Doctype",
+        "reference_name": "记录",
+        "party": "参与方",
+        "from_date": "自",
+        "to_date": "至",
+        "reason": "原因",
+        "covers": "对象",
+        "period": "期间",
+        "hold_owner": "负责人"
+      },
+      "code_helper": "保存后不可更改。小写字母、数字和连字符。",
+      "code_taken": "此代码已被使用。",
+      "trigger_helper": "保留期限开始的时间。",
+      "disposition_helper": "到期后应如何处理。目前不会自动处置：到期的记录将被复审。",
+      "doctype_helper": "声明了保留期限的记录类型。",
+      "period_helper": "对于 doctype 或参与方，仅限此期间内创建的记录。留空：全部。",
+      "reason_helper": "所针对的争议、审计或调查。",
+      "all_of": "所有 {doctype}",
+      "open_ended": "无截止",
+      "units": {
+        "years": "年",
+        "months": "个月",
+        "permanent": "永久"
+      },
+      "period": {
+        "years": "{n} 年",
+        "months": "{n} 个月"
+      },
+      "triggers": {
+        "creation": "创建",
+        "closure": "关闭",
+        "release": "发布",
+        "end of product life": "产品寿命结束"
+      },
+      "dispositions": {
+        "destroy": "销毁",
+        "anonymise": "匿名化",
+        "archive": "归档",
+        "review": "复审"
+      },
+      "scopes": {
+        "Record": "一条记录",
+        "Doctype": "一个 doctype",
+        "Party": "一个参与方"
+      },
+      "statuses": {
+        "Active": "生效",
+        "Released": "已解除"
+      },
+      "classes": {
+        "title": "保留类别",
+        "intro": "每类记录保留多久、从何时起算，以及到期后如何处理。",
+        "new": "新建类别",
+        "empty": "没有保留类别",
+        "delete": "删除",
+        "delete_title": "删除此类别？",
+        "delete_message": "{name} 未被任何记录或文件策略使用。它将被移除。",
+        "deleted": "已删除 {name}",
+        "delete_failed": "无法删除此类别：它正在使用中。"
+      },
+      "holds": {
+        "title": "法律保全",
+        "intro": "为争议、审计或调查而保持不变的记录，不论其保留期限。保全期间绝不会被删除。",
+        "new": "新建保全",
+        "empty": "没有法律保全",
+        "release": "解除",
+        "release_title": "解除此保全？",
+        "release_message": "{name} 所涵盖的记录将可以再次更改和处置。",
+        "released": "已解除 {name}",
+        "release_failed": "无法解除保全。"
+      }
+    }
+  }
+}

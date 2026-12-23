@@ -27,6 +27,12 @@ import {
   fileRoutes,
 } from "./features/file_controls";
 import { FRAPPE_LINKS_ROUTE, frappeLinkRoutes } from "./features/frappe_links";
+import {
+  MY_DATA_ROUTE,
+  REQUESTS_ROUTE,
+  requestReaders,
+  requestRoutes,
+} from "./features/data_subject_requests";
 import { CLIENTS_ROUTE, clientReaders, clientRoutes } from "./features/integration_clients";
 import { PARTIES_ROUTE, partyReaders, partyRoutes } from "./features/party_directory";
 import {
@@ -35,11 +41,18 @@ import {
   settingsReaders,
 } from "./features/platform_settings";
 import {
+  LEGAL_HOLDS_ROUTE,
+  RETENTION_CLASSES_ROUTE,
+  recordsEditors,
+  recordsRoutes,
+} from "./features/records_management";
+import {
   IDENTIFIER_TYPES_ROUTE,
   PARTY_TYPES_ROUTE,
   referenceListRoutes,
 } from "./features/reference_lists";
-import { SYSTEM_MANAGER } from "./shared/roles";
+import { INCIDENTS_ROUTE, incidentEditors, incidentRoutes } from "./features/security_incidents";
+import { ALL, SYSTEM_MANAGER } from "./shared/roles";
 
 const security = [roles.SECURITY_MANAGER, roles.AUDITOR, SYSTEM_MANAGER];
 const references = [roles.PARTY_MANAGER, roles.AUDITOR, SYSTEM_MANAGER];
@@ -87,6 +100,43 @@ const files: NavItem[] = [
     icon: "bug_report",
     to: QUARANTINE_ROUTE,
     roles: fileReaders,
+  },
+];
+const privacy: NavItem[] = [
+  {
+    label: "tcf_governance.nav.requests",
+    icon: "privacy_tip",
+    to: REQUESTS_ROUTE,
+    roles: requestReaders,
+  },
+];
+// Everyone signed in reaches their own data: last, so it is nobody's home but
+// for those with no other page here.
+const myData: NavItem = {
+  label: "tcf_governance.nav.my_data",
+  icon: "account_circle",
+  to: MY_DATA_ROUTE,
+};
+const incidents: NavItem[] = [
+  {
+    label: "tcf_governance.nav.incidents",
+    icon: "report",
+    to: INCIDENTS_ROUTE,
+    roles: [...incidentEditors, roles.AUDITOR],
+  },
+];
+const records: NavItem[] = [
+  {
+    label: "tcf_governance.nav.retention_classes",
+    icon: "auto_delete",
+    to: RETENTION_CLASSES_ROUTE,
+    roles: [...recordsEditors, roles.AUDITOR],
+  },
+  {
+    label: "tcf_governance.nav.legal_holds",
+    icon: "gavel",
+    to: LEGAL_HOLDS_ROUTE,
+    roles: [...recordsEditors, roles.AUDITOR],
   },
 ];
 const parties: NavItem[] = [
@@ -139,9 +189,13 @@ export function homeRoute(userRoles: readonly string[]): string {
     ...access,
     ...classification,
     ...files,
+    ...privacy,
+    ...incidents,
+    ...records,
     ...parties,
     ...integrations,
     ...platform,
+    myData,
   ];
   return (
     (entries.find((entry) => hasAnyRole(userRoles, entry.roles)) ?? audit[0])?.to ?? AUDIT_TRAIL
@@ -167,12 +221,19 @@ export default defineApp({
     roles.SECURITY_MANAGER,
     roles.INTEGRATION_MANAGER,
     roles.PLATFORM_ADMINISTRATOR,
+    roles.DATA_PROTECTION_OFFICER,
+    roles.RECORDS_MANAGER,
+    // Everyone signed in: their own data (My data, GDPR Art. 12(2)).
+    ALL,
   ],
   navigation: [
     { label: "tcf_governance.nav.audit", items: audit },
     { label: "tcf_governance.nav.access", items: access },
     { label: "tcf_governance.nav.classification", items: classification },
     { label: "tcf_governance.nav.files", items: files },
+    { label: "tcf_governance.nav.privacy", items: [...privacy, myData] },
+    { label: "tcf_governance.nav.security", items: incidents },
+    { label: "tcf_governance.nav.records", items: records },
     { label: "tcf_governance.nav.parties_group", items: parties },
     { label: "tcf_governance.nav.integrations", items: integrations },
     { label: "tcf_governance.nav.platform", items: platform },
@@ -183,6 +244,9 @@ export default defineApp({
     ...accessRoutes,
     ...classificationRoutes,
     ...fileRoutes,
+    ...requestRoutes,
+    ...incidentRoutes,
+    ...recordsRoutes,
     ...partyRoutes,
     ...referenceListRoutes,
     ...clientRoutes,

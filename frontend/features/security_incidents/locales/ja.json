@@ -1,0 +1,70 @@
+{
+  "tcf_governance": {
+    "security_incidents": {
+      "title": "セキュリティインシデント",
+      "intro": "手作業で登録された、またはプラットフォームのチェックが検知したインシデントと、それぞれの報告期限。",
+      "new": "新しいインシデント",
+      "empty": "インシデントはありません",
+      "overdue": "期限切れ",
+      "overdue_on": "{due}（期限切れ）",
+      "yes": "はい",
+      "no": "いいえ",
+      "load_failed": "インシデントを開けませんでした。",
+      "not_editable": "このインシデントは閲覧できますが変更できません。",
+      "detected_by": "プラットフォームが検知：{source}。",
+      "detected_helper": "空欄なら現在。報告期限はここから数えます。",
+      "personal_data_help": "データ保護責任者の侵害対応タスクと、監督機関への72時間の通知期限を開始します（GDPR第33条）。",
+      "exploited_help": "当社製品の脆弱性が実際に悪用されている場合：24時間以内に早期警告（サイバーレジリエンス法第14条）。",
+      "milestones": "報告期限",
+      "milestones_help": "各報告を送った日時。ここからは何も送信されません。",
+      "due_on": "期限 {due}",
+      "due_overdue": "期限 {due}：期限切れ",
+      "fields": {
+        "name": "インシデント",
+        "title": "タイトル",
+        "status": "状態",
+        "severity": "深刻度",
+        "detected_at": "検知日時",
+        "personal_data_involved": "個人データが関係",
+        "personal_data": "個人データ",
+        "actively_exploited_vulnerability": "実際に悪用されている脆弱性",
+        "affected_systems": "影響を受けたシステム",
+        "affected_data": "影響を受けたデータ",
+        "description": "発生した事象",
+        "resolution": "解決策",
+        "corrective_measure_on": "是正措置の日時",
+        "next_due": "次の期限"
+      },
+      "statuses": {
+        "Candidate": "評価待ち",
+        "Open": "対応中",
+        "Contained": "封じ込め済み",
+        "Closed": "完了",
+        "Dismissed": "却下"
+      },
+      "severities": {
+        "Unassessed": "未評価",
+        "Low": "低",
+        "Medium": "中",
+        "High": "高",
+        "Critical": "重大"
+      },
+      "sources": {
+        "manual": "手作業で登録",
+        "audit_chain": "監査証跡のチェック",
+        "antivirus": "ウイルス対策",
+        "authentication": "サインインの失敗",
+        "anomaly": "異常な活動"
+      },
+      "milestone": {
+        "breach_notification_due": "監督機関に通知（GDPR、72時間）",
+        "early_warning_due": "早期警告を送信（NIS2、24時間）",
+        "notification_due": "インシデント通知を送信（NIS2、72時間）",
+        "final_report_due": "最終報告を送信（NIS2、1か月）",
+        "cra_early_warning_due": "早期警告を送信（CRA、24時間）",
+        "cra_notification_due": "脆弱性通知を送信（CRA、72時間）",
+        "cra_final_report_due": "最終報告を送信（CRA）"
+      }
+    }
+  }
+}

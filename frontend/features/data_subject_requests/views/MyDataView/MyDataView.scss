@@ -1,0 +1,75 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with New request; the form, when open, above the person's
+// requests, each a row with its status, download and withdraw.
+
+.my-data-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.my-data-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.my-data-title {
+  @include type-role("subsection");
+
+  margin: 0;
+}
+
+.my-data-empty {
+  @include type-role("body-s");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.my-data-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-data-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-3);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.my-data-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.my-data-item-title {
+  @include type-role("body-s-strong");
+}
+
+.my-data-meta {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.my-data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.my-data-buttons {
+  display: flex;
+  gap: var(--space-2);
+}

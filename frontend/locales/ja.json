@@ -23,7 +23,15 @@
       "parties": "取引先一覧",
       "integrations": "連携",
       "integration_clients": "連携クライアント",
-      "platform_settings": "プラットフォーム設定"
+      "platform_settings": "プラットフォーム設定",
+      "privacy": "プライバシー",
+      "requests": "本人からの請求",
+      "my_data": "自分のデータ",
+      "security": "セキュリティ",
+      "incidents": "インシデント",
+      "records": "記録",
+      "retention_classes": "保存区分",
+      "legal_holds": "リーガルホールド"
     },
     "common": {
       "save": "保存",
@@ -32,7 +40,8 @@
       "active": "有効",
       "inactive": "無効",
       "edit": "編集",
-      "view": "表示"
+      "view": "表示",
+      "cancel": "キャンセル"
     }
   }
 }

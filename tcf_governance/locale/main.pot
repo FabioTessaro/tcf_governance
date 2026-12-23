@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Governance VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 16:33+0000\n"
-"PO-Revision-Date: 2026-12-20 16:33+0000\n"
+"POT-Creation-Date: 2026-12-23 18:32+0000\n"
+"PO-Revision-Date: 2026-12-23 18:32+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -24,9 +24,24 @@ msgstr ""
 msgid "A client's party cannot change: create a new client."
 msgstr ""
 
+#. Description of a DocType
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json
+msgid "A person's request about their personal data (GDPR Art. 15–22, SEC-PRIV-004)."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:22
+msgid "A request can only be extended within the first month after it was received."
+msgstr ""
+
+#: tcf_governance/records_management/errors.py:10
+msgid "A retention class with this code already exists."
+msgstr ""
+
 #. Label of the access_section (Section Break) field in DocType 'Governance
 #. Settings'
+#. Option for the 'Request' (Select) field in DocType 'Data Subject Request'
 #: tcf_governance/access_management/doctype/governance_settings/governance_settings.json:13
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:63
 msgid "Access"
 msgstr ""
 
@@ -35,8 +50,23 @@ msgstr ""
 msgid "Access Manager"
 msgstr ""
 
+#. Label of the user (Link) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:188
+msgid "Account"
+msgstr ""
+
 #: tcf_governance/access_management/errors.py:26
 msgid "An account with this email address already exists."
+msgstr ""
+
+#. Label of the app (Data) field in DocType 'Data Subject Request Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:24
+msgid "App"
+msgstr ""
+
+#. Label of the on_behalf (Check) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:228
+msgid "Asks for someone else"
 msgstr ""
 
 #. Label of the assignable_roles (Table) field in DocType 'Governance Settings'
@@ -44,9 +74,184 @@ msgstr ""
 msgid "Assignable roles"
 msgstr ""
 
+#. Label of the files (Table) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:301
+msgid "Attached files"
+msgstr ""
+
 #. Name of a role
 #: tcf_governance/access_management/doctype/governance_settings/governance_settings.json:32
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:422
 msgid "Auditor"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:72
+msgid "Awaiting requester"
+msgstr ""
+
+#. Label of the parent_doctype (Link) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:46
+msgid "Belongs to"
+msgstr ""
+
+#. Label of the by_user (Link) field in DocType 'Data Subject Request Event'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_event/data_subject_request_event.json:30
+msgid "By"
+msgstr ""
+
+#. Label of the classification (Link) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:119
+msgid "Classification"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:72
+msgid "Closed"
+msgstr ""
+
+#. Label of the closed_on (Datetime) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:364
+msgid "Closed on"
+msgstr ""
+
+#. Label of the rectified_by (Link) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:87
+msgid "Corrected by"
+msgstr ""
+
+#. Label of the rectified_on (Datetime) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:93
+msgid "Corrected on"
+msgstr ""
+
+#. Name of a role
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:394
+msgid "Data Protection Officer"
+msgstr ""
+
+#. Name of a DocType
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:390
+msgid "Data Subject Request"
+msgstr ""
+
+#. Name of a DocType
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_event/data_subject_request_event.json:43
+msgid "Data Subject Request Event"
+msgstr ""
+
+#. Name of a DocType
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:57
+msgid "Data Subject Request File"
+msgstr ""
+
+#. Name of a DocType
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:100
+msgid "Data Subject Request Record"
+msgstr ""
+
+#. Label of the paused_days (Int) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:132
+msgid "Days paused"
+msgstr ""
+
+#. Label of the clock_section (Section Break) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:127
+msgid "Deadline"
+msgstr ""
+
+#. Label of the ref_doctype (Link) field in DocType 'Data Subject Request File'
+#. Label of the ref_doctype (Link) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:30
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:30
+msgid "Doctype"
+msgstr ""
+
+#. Option for the 'Identity checked by' (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:248
+msgid "Document shown, not kept"
+msgstr ""
+
+#. Label of the due_on (Date) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:94
+msgid "Due on"
+msgstr ""
+
+#. Label of the duplicate_of (Link) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:168
+msgid "Duplicate of"
+msgstr ""
+
+#. Option for the 'Received through' (Select) field in DocType 'Data Subject
+#. Request'
+#. Option for the 'Response sent through' (Select) field in DocType 'Data
+#. Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:82
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:345
+msgid "Email"
+msgstr ""
+
+#. Label of the erase (Check) field in DocType 'Data Subject Request File'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:42
+msgid "Erase it"
+msgstr ""
+
+#. Option for the 'Request' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:63
+msgid "Erasure"
+msgstr ""
+
+#. Label of the event (Data) field in DocType 'Data Subject Request Event'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_event/data_subject_request_event.json:23
+msgid "Event"
+msgstr ""
+
+#. Label of the authority_evidence (Small Text) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:240
+msgid "Evidence of authority"
+msgstr ""
+
+#. Label of the excessive (Check) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:175
+msgid "Excessive or repeated"
+msgstr ""
+
+#. Label of the export_file (Data) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:327
+msgid "Export file"
+msgstr ""
+
+#. Label of the export_format (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:320
+msgid "Export format"
+msgstr ""
+
+#. Label of the extended (Check) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:145
+msgid "Extended"
+msgstr ""
+
+#. Label of the file (Data) field in DocType 'Data Subject Request File'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:18
+msgid "File"
+msgstr ""
+
+#. Label of the file_name (Data) field in DocType 'Data Subject Request File'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:24
+msgid "File name"
+msgstr ""
+
+#. Description of the 'Excessive or repeated' (Check) field in DocType 'Data
+#. Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:177
+msgid "GDPR Art. 12(5)."
 msgstr ""
 
 #. Name of a DocType
@@ -59,8 +264,301 @@ msgstr ""
 msgid "Governance Settings"
 msgstr ""
 
+#. Label of the handler (Link) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:105
+msgid "Handled by"
+msgstr ""
+
+#. Label of the identity_note (Small Text) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:255
+msgid "How identity was checked"
+msgstr ""
+
+#. Label of the identity_method (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:247
+msgid "Identity checked by"
+msgstr ""
+
+#. Label of the identity_verified_on (Datetime) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:262
+msgid "Identity checked on"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:755
+msgid "If you are not satisfied, you may lodge a complaint with the data protection supervisory authority."
+msgstr ""
+
+#. Option for the 'Received through' (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:82
+msgid "In person"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:72
+msgid "In progress"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:72
+msgid "In review"
+msgstr ""
+
+#. Label of the exemption (Select) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:63
+msgid "Kept because"
+msgstr ""
+
+#. Option for the 'Identity checked by' (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:248
+msgid "Known contact details"
+msgstr ""
+
+#. Option for the 'Kept because' (Select) field in DocType 'Data Subject
+#. Request Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:64
+msgid "Legal claims"
+msgstr ""
+
+#. Option for the 'Kept because' (Select) field in DocType 'Data Subject
+#. Request Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:64
+msgid "Legal hold"
+msgstr ""
+
+#. Option for the 'Kept because' (Select) field in DocType 'Data Subject
+#. Request Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:64
+msgid "Legal retention"
+msgstr ""
+
+#. Option for the 'Received through' (Select) field in DocType 'Data Subject
+#. Request'
+#. Option for the 'Response sent through' (Select) field in DocType 'Data
+#. Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:82
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:345
+msgid "Letter"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:26
+msgid "Name the representative and say what proves they may act for the person."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:794
+#, python-brace-format
+msgid "New data-subject request {0}"
+msgstr ""
+
+#. Label of the note (Small Text) field in DocType 'Data Subject Request Event'
+#. Label of the exemption_note (Small Text) field in DocType 'Data Subject
+#. Request Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_event/data_subject_request_event.json:36
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:70
+msgid "Note"
+msgstr ""
+
+#. Label of the parent_name (Dynamic Link) field in DocType 'Data Subject
+#. Request Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:52
+msgid "Of record"
+msgstr ""
+
+#. Label of the on (Datetime) field in DocType 'Data Subject Request Event'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_event/data_subject_request_event.json:16
+msgid "On"
+msgstr ""
+
 #: tcf_governance/access_management/errors.py:25
 msgid "Only a System Manager can change this account."
+msgstr ""
+
+#. Option for the 'Request' (Select) field in DocType 'Data Subject Request'
+#. Option for the 'Received through' (Select) field in DocType 'Data Subject
+#. Request'
+#. Option for the 'Identity checked by' (Select) field in DocType 'Data Subject
+#. Request'
+#. Option for the 'Response sent through' (Select) field in DocType 'Data
+#. Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:63
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:82
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:248
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:345
+msgid "Other"
+msgstr ""
+
+#. Label of the outcome (Select) field in DocType 'Data Subject Request File'
+#. Label of the outcome (Select) field in DocType 'Data Subject Request Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:48
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:75
+msgid "Outcome"
+msgstr ""
+
+#. Label of the party (Link) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:195
+msgid "Party"
+msgstr ""
+
+#. Label of the paused_since (Datetime) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:139
+msgid "Paused since"
+msgstr ""
+
+#. Label of the fields (Small Text) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:58
+msgid "Personal fields"
+msgstr ""
+
+#. Option for the 'Received through' (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:82
+msgid "Phone"
+msgstr ""
+
+#. Option for the 'Request' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:63
+msgid "Portability"
+msgstr ""
+
+#. Option for the 'Received through' (Select) field in DocType 'Data Subject
+#. Request'
+#. Option for the 'Response sent through' (Select) field in DocType 'Data
+#. Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:82
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:345
+msgid "Portal"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:38
+msgid "Processing of this person's data is not restricted."
+msgstr ""
+
+#. Label of the restriction (Data) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:309
+msgid "Processing restriction"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:72
+msgid "Received"
+msgstr ""
+
+#. Label of the received_on (Datetime) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:88
+msgid "Received on"
+msgstr ""
+
+#. Label of the channel (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:81
+msgid "Received through"
+msgstr ""
+
+#. Label of the recipients_note (Small Text) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:357
+msgid "Recipients told"
+msgstr ""
+
+#. Label of the ref_name (Dynamic Link) field in DocType 'Data Subject Request
+#. File'
+#. Label of the ref_name (Dynamic Link) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:36
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:38
+msgid "Record"
+msgstr ""
+
+#. Label of the records_section (Section Break) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:287
+msgid "Records"
+msgstr ""
+
+#. Label of the records (Table) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:293
+msgid "Records holding the data"
+msgstr ""
+
+#. Option for the 'Request' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:63
+msgid "Rectification"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:72
+msgid "Rejected"
+msgstr ""
+
+#. Label of the reminders_sent (Int) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:161
+msgid "Reminders sent"
+msgstr ""
+
+#. Label of the representative_name (Data) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:234
+msgid "Representative"
+msgstr ""
+
+#. Label of the request_type (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:62
+msgid "Request"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:792
+#, python-brace-format
+msgid "Request {0} is due on {1}"
+msgstr ""
+
+#. Label of the requester_name (Data) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:202
+msgid "Requester"
+msgstr ""
+
+#. Label of the requester_email (Data) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:209
+msgid "Requester e-mail"
+msgstr ""
+
+#. Label of the requester_language (Link) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:216
+msgid "Requester language"
+msgstr ""
+
+#. Label of the response_section (Section Break) field in DocType 'Data Subject
+#. Request'
+#. Label of the response_summary (Text) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:315
+msgid "Response"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:72
+msgid "Response sent"
+msgstr ""
+
+#. Label of the response_sent_on (Datetime) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:351
+msgid "Response sent on"
+msgstr ""
+
+#. Label of the response_channel (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:344
+msgid "Response sent through"
+msgstr ""
+
+#. Option for the 'Request' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:63
+msgid "Restriction"
 msgstr ""
 
 #. Label of the role (Link) field in DocType 'Governance Assignable Role'
@@ -68,14 +566,109 @@ msgstr ""
 msgid "Role"
 msgstr ""
 
+#: tcf_governance/data_subject_requests/errors.py:32
+msgid "Say who received the data and was told, or that nobody did."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:15
+msgid "Say whose data this is: an account or a party, or search by hand."
+msgstr ""
+
+#. Label of the manual_search (Text) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:280
+msgid "Searched by hand"
+msgstr ""
+
 #. Description of a DocType
 #: tcf_governance/access_management/doctype/governance_settings/governance_settings.json:4
 msgid "Settings of the governance app, changed by a System Manager at runtime (DOM-SET-001)."
 msgstr ""
 
+#. Option for the 'Identity checked by' (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:248
+msgid "Signed in to the portal"
+msgstr ""
+
+#. Label of the status (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:71
+msgid "Status"
+msgstr ""
+
 #. Name of a role
 #: tcf_governance/access_management/doctype/governance_settings/governance_settings.json:30
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:408
 msgid "System Manager"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:37
+msgid "The export is not ready yet."
+msgstr ""
+
+#. Label of the request_section (Section Break) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:268
+msgid "The request"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:35
+msgid "The requester has no e-mail address: tell them by other means and say when."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:775
+msgid "The restriction of your data will be lifted"
+msgstr ""
+
+#. Option for the 'Kept because' (Select) field in DocType 'Data Subject
+#. Request Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:64
+msgid "Third-party rights"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:12
+msgid "This is your own request: another Data Protection Officer handles it."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:29
+msgid "This party is an organisation: data protection rights belong to people."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:18
+msgid "This person has no account or party: search their data by hand."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:10
+msgid "This request cannot do that in its current status."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:24
+msgid "This request has already been extended."
+msgstr ""
+
+#: tcf_governance/records_management/errors.py:12
+msgid "This retention class is in use by doctypes, file policies or holds."
+msgstr ""
+
+#. Label of the timeline_section (Section Break) field in DocType 'Data Subject
+#. Request'
+#. Label of the events (Table) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:376
+msgid "Timeline"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:72
+msgid "Verifying identity"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:772
+#, python-brace-format
+msgid "We will answer by {0}, because: {1}"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:778
+#, python-brace-format
+msgid "We will lift the restriction of processing of your personal data, because: {0}"
 msgstr ""
 
 #. Description of the 'Access' (Section Break) field in DocType 'Governance
@@ -84,8 +677,179 @@ msgstr ""
 msgid "What the Access Manager may grant and revoke in the portal (SEC-BASE-010). System Manager and Access Manager never are."
 msgstr ""
 
+#. Label of the details (Text) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:274
+msgid "What the person asks"
+msgstr ""
+
+#. Description of the 'Evidence of authority' (Small Text) field in DocType
+#. 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:241
+msgid "What was checked; no copy of the document is kept."
+msgstr ""
+
+#. Description of the 'Searched by hand' (Text) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:281
+msgid "Where the data of a person with no account was searched."
+msgstr ""
+
+#. Label of the identity_section (Section Break) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:182
+msgid "Who asks"
+msgstr ""
+
+#. Description of the 'Recipients told' (Small Text) field in DocType 'Data
+#. Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:359
+msgid "Who received the data and was told of the erasure, correction or restriction (GDPR Art. 19)."
+msgstr ""
+
+#. Label of the subject_kind (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:111
+msgid "Whose data"
+msgstr ""
+
+#. Label of the outcome_reason (Small Text) field in DocType 'Data Subject
+#. Request Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:82
+msgid "Why"
+msgstr ""
+
+#. Label of the extension_reason (Small Text) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:151
+msgid "Why it was extended"
+msgstr ""
+
+#. Label of the close_reason (Small Text) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:370
+msgid "Why it was rejected or withdrawn"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:72
+msgid "Withdrawn"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/errors.py:20
+msgid "You already have an open request of this kind."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:762
+#, python-brace-format
+msgid "You can see your request and download your data at {0}."
+msgstr ""
+
 #: tcf_governance/access_management/errors.py:23
 msgid "You cannot change your own account here."
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:766
+#, python-brace-format
+msgid "Your request {0} cannot be granted"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:760
+#, python-brace-format
+msgid "Your request {0} has been answered"
+msgstr ""
+
+#: tcf_governance/data_subject_requests/service.py:770
+#, python-brace-format
+msgid "Your request {0} needs more time"
+msgstr ""
+
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:76
+msgid "anonymised"
+msgstr ""
+
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:76
+msgid "blocked"
+msgstr ""
+
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. File'
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:49
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:76
+msgid "deleted"
+msgstr ""
+
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:76
+msgid "exported"
+msgstr ""
+
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. File'
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:49
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:76
+msgid "held"
+msgstr ""
+
+#. Option for the 'Export format' (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:321
+msgid "json"
+msgstr ""
+
+#. Option for the 'Whose data' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:112
+msgid "none"
+msgstr ""
+
+#. Description of the 'Whose data' (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:114
+msgid "none: the person has no account or party; search by hand."
+msgstr ""
+
+#. Option for the 'Whose data' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:112
+msgid "party"
+msgstr ""
+
+#. Option for the 'Export format' (Select) field in DocType 'Data Subject
+#. Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:321
+msgid "pdf"
+msgstr ""
+
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:76
+msgid "rectified"
+msgstr ""
+
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:76
+msgid "restricted"
+msgstr ""
+
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. File'
+#. Option for the 'Outcome' (Select) field in DocType 'Data Subject Request
+#. Record'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_file/data_subject_request_file.json:49
+#: tcf_governance/data_subject_requests/doctype/data_subject_request_record/data_subject_request_record.json:76
+msgid "retained"
+msgstr ""
+
+#. Option for the 'Whose data' (Select) field in DocType 'Data Subject Request'
+#: tcf_governance/data_subject_requests/doctype/data_subject_request/data_subject_request.json:112
+msgid "user"
 msgstr ""
 
 #: tcf_governance/access_management/errors.py:20

@@ -1,5 +1,5 @@
 {
-  "//": "GENERATED \u2014 do not edit; source: tcf_governance/access_management/errors.py, tcf_governance/integration_clients/errors.py; generator: tcf_core.sdk.errors_export",
+  "//": "GENERATED \u2014 do not edit; source: tcf_governance/access_management/errors.py, tcf_governance/data_subject_requests/errors.py, tcf_governance/integration_clients/errors.py, tcf_governance/records_management/errors.py; generator: tcf_core.sdk.errors_export",
   "codes": {
     "tcf_governance.access.account_exists": {
       "status": 409,
@@ -44,6 +44,96 @@
     "tcf_governance.integrations.party_fixed": {
       "status": 422,
       "message": "A client's party cannot change: create a new client.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.already_extended": {
+      "status": 409,
+      "message": "This request has already been extended.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.already_open": {
+      "status": 409,
+      "message": "You already have an open request of this kind.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.extension_too_late": {
+      "status": 409,
+      "message": "A request can only be extended within the first month after it was received.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.no_subject": {
+      "status": 409,
+      "message": "This person has no account or party: search their data by hand.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.not_a_person": {
+      "status": 422,
+      "message": "This party is an organisation: data protection rights belong to people.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.not_exported": {
+      "status": 409,
+      "message": "The export is not ready yet.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.not_restricted": {
+      "status": 409,
+      "message": "Processing of this person's data is not restricted.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.own_request": {
+      "status": 403,
+      "message": "This is your own request: another Data Protection Officer handles it.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.recipients_required": {
+      "status": 422,
+      "message": "Say who received the data and was told, or that nobody did.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.representative_evidence": {
+      "status": 422,
+      "message": "Name the representative and say what proves they may act for the person.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.requester_not_told": {
+      "status": 422,
+      "message": "The requester has no e-mail address: tell them by other means and say when.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.subject_required": {
+      "status": 422,
+      "message": "Say whose data this is: an account or a party, or search by hand.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.privacy.wrong_status": {
+      "status": 409,
+      "message": "This request cannot do that in its current status.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.records.class_exists": {
+      "status": 409,
+      "message": "A retention class with this code already exists.",
+      "params": {},
+      "deprecated": false
+    },
+    "tcf_governance.records.class_in_use": {
+      "status": 409,
+      "message": "This retention class is in use by doctypes, file policies or holds.",
       "params": {},
       "deprecated": false
     }

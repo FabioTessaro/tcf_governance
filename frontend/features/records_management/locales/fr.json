@@ -1,0 +1,90 @@
+{
+  "tcf_governance": {
+    "records_management": {
+      "fields": {
+        "code": "Code",
+        "label": "Nom",
+        "description": "Description",
+        "retention_period": "Conservé",
+        "period_unit": "Unité",
+        "trigger": "À compter de",
+        "disposition": "Ensuite",
+        "used_by": "Utilisée par",
+        "name": "Gel",
+        "title": "Titre",
+        "status": "Statut",
+        "scope_type": "Porte sur",
+        "reference_doctype": "Doctype",
+        "reference_name": "Enregistrement",
+        "party": "Partie",
+        "from_date": "Du",
+        "to_date": "Au",
+        "reason": "Motif",
+        "covers": "Quoi",
+        "period": "Période",
+        "hold_owner": "Responsable"
+      },
+      "code_helper": "Fixe une fois enregistré. Minuscules, chiffres et tirets.",
+      "code_taken": "Ce code est déjà utilisé.",
+      "trigger_helper": "Quand commence la durée de conservation.",
+      "disposition_helper": "Ce qui doit se passer à la fin. Rien n'est encore éliminé automatiquement : les enregistrements arrivés à terme sont réexaminés.",
+      "doctype_helper": "Les types d'enregistrement qui déclarent une conservation.",
+      "period_helper": "Pour un doctype ou une partie, seuls les enregistrements créés sur cette période. Vide : tous.",
+      "reason_helper": "Le litige, l'audit ou l'enquête concerné.",
+      "all_of": "Tous les {doctype}",
+      "open_ended": "Sans fin",
+      "units": {
+        "years": "Ans",
+        "months": "Mois",
+        "permanent": "Définitivement"
+      },
+      "period": {
+        "years": "{n} ans",
+        "months": "{n} mois"
+      },
+      "triggers": {
+        "creation": "Création",
+        "closure": "Clôture",
+        "release": "Mise sur le marché",
+        "end of product life": "Fin de vie du produit"
+      },
+      "dispositions": {
+        "destroy": "Détruire",
+        "anonymise": "Anonymiser",
+        "archive": "Archiver",
+        "review": "Réexaminer"
+      },
+      "scopes": {
+        "Record": "Un enregistrement",
+        "Doctype": "Un doctype",
+        "Party": "Une partie"
+      },
+      "statuses": {
+        "Active": "Actif",
+        "Released": "Levé"
+      },
+      "classes": {
+        "title": "Classes de conservation",
+        "intro": "Combien de temps chaque type d'enregistrement est conservé, à compter de quand, et ce qu'il advient ensuite.",
+        "new": "Nouvelle classe",
+        "empty": "Aucune classe de conservation",
+        "delete": "Supprimer",
+        "delete_title": "Supprimer cette classe ?",
+        "delete_message": "{name} n'est utilisée par aucun enregistrement ni aucune politique de fichiers. Elle sera supprimée.",
+        "deleted": "{name} supprimée",
+        "delete_failed": "Impossible de supprimer la classe : elle est utilisée."
+      },
+      "holds": {
+        "title": "Gels juridiques",
+        "intro": "Enregistrements conservés tels quels pour un litige, un audit ou une enquête, quelle que soit leur conservation. Tant qu'ils sont gelés, ils ne sont jamais effacés.",
+        "new": "Nouveau gel",
+        "empty": "Aucun gel juridique",
+        "release": "Lever",
+        "release_title": "Lever ce gel ?",
+        "release_message": "Les enregistrements couverts par {name} pourront à nouveau changer et être éliminés.",
+        "released": "{name} levé",
+        "release_failed": "Impossible de lever le gel."
+      }
+    }
+  }
+}

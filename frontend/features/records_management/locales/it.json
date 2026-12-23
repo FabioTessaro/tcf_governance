@@ -1,0 +1,90 @@
+{
+  "tcf_governance": {
+    "records_management": {
+      "fields": {
+        "code": "Codice",
+        "label": "Nome",
+        "description": "Descrizione",
+        "retention_period": "Conservato per",
+        "period_unit": "Unità",
+        "trigger": "A partire da",
+        "disposition": "Poi",
+        "used_by": "Usata da",
+        "name": "Blocco",
+        "title": "Titolo",
+        "status": "Stato",
+        "scope_type": "Riguarda",
+        "reference_doctype": "Doctype",
+        "reference_name": "Documento",
+        "party": "Soggetto",
+        "from_date": "Dal",
+        "to_date": "Al",
+        "reason": "Motivo",
+        "covers": "Cosa",
+        "period": "Periodo",
+        "hold_owner": "Responsabile"
+      },
+      "code_helper": "Non modificabile dopo il salvataggio. Lettere minuscole, cifre e trattini.",
+      "code_taken": "Questo codice è già in uso.",
+      "trigger_helper": "Quando inizia il periodo di conservazione.",
+      "disposition_helper": "Cosa deve succedere alla fine. Per ora nulla viene smaltito in automatico: i documenti in scadenza vengono riesaminati.",
+      "doctype_helper": "I tipi di documento che dichiarano una conservazione.",
+      "period_helper": "Per un doctype o un soggetto, solo i documenti creati in questo periodo. Vuoto: tutti.",
+      "reason_helper": "La controversia, la verifica o l'indagine a cui serve.",
+      "all_of": "Ogni {doctype}",
+      "open_ended": "Senza fine",
+      "units": {
+        "years": "Anni",
+        "months": "Mesi",
+        "permanent": "Per sempre"
+      },
+      "period": {
+        "years": "{n} anni",
+        "months": "{n} mesi"
+      },
+      "triggers": {
+        "creation": "Creazione",
+        "closure": "Chiusura",
+        "release": "Rilascio",
+        "end of product life": "Fine vita del prodotto"
+      },
+      "dispositions": {
+        "destroy": "Distruggi",
+        "anonymise": "Anonimizza",
+        "archive": "Archivia",
+        "review": "Riesamina"
+      },
+      "scopes": {
+        "Record": "Un documento",
+        "Doctype": "Un doctype",
+        "Party": "Un soggetto"
+      },
+      "statuses": {
+        "Active": "Attivo",
+        "Released": "Revocato"
+      },
+      "classes": {
+        "title": "Classi di conservazione",
+        "intro": "Per quanto tempo si conserva ogni tipo di documento, da quando, e cosa succede poi.",
+        "new": "Nuova classe",
+        "empty": "Nessuna classe di conservazione",
+        "delete": "Elimina",
+        "delete_title": "Eliminare questa classe?",
+        "delete_message": "{name} non è usata da alcun documento o policy dei file. Verrà rimossa.",
+        "deleted": "{name} eliminata",
+        "delete_failed": "Impossibile eliminare la classe: è in uso."
+      },
+      "holds": {
+        "title": "Blocchi legali",
+        "intro": "Documenti conservati senza modifiche per una controversia, una verifica o un'indagine, qualunque sia la loro conservazione. Finché bloccati non vengono mai cancellati.",
+        "new": "Nuovo blocco",
+        "empty": "Nessun blocco legale",
+        "release": "Revoca",
+        "release_title": "Revocare questo blocco?",
+        "release_message": "I documenti coperti da {name} potranno di nuovo essere modificati e smaltiti.",
+        "released": "{name} revocato",
+        "release_failed": "Impossibile revocare il blocco."
+      }
+    }
+  }
+}
