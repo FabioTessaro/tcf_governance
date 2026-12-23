@@ -1,0 +1,70 @@
+{
+  "tcf_governance": {
+    "security_incidents": {
+      "title": "Security incidents",
+      "intro": "Incidents recorded by hand or raised by the platform's checks, and when each must be reported.",
+      "new": "New incident",
+      "empty": "No incidents",
+      "overdue": "Overdue",
+      "overdue_on": "{due}, overdue",
+      "yes": "Yes",
+      "no": "No",
+      "load_failed": "The incident could not be opened.",
+      "not_editable": "You may read this incident but not change it.",
+      "detected_by": "Raised by the platform: {source}.",
+      "detected_helper": "Now if left empty. The reporting deadlines count from here.",
+      "personal_data_help": "Opens the breach task for the Data Protection Officer and the 72-hour deadline to notify the authority (GDPR Art. 33).",
+      "exploited_help": "A vulnerability in our product exploited in the wild: early warning in 24 hours (Cyber Resilience Act Art. 14).",
+      "milestones": "Reporting deadlines",
+      "milestones_help": "When each report was sent. Nothing is sent from here.",
+      "due_on": "Due {due}",
+      "due_overdue": "Was due {due}: overdue",
+      "fields": {
+        "name": "Incident",
+        "title": "Title",
+        "status": "Status",
+        "severity": "Severity",
+        "detected_at": "Detected",
+        "personal_data_involved": "Personal data involved",
+        "personal_data": "Personal data",
+        "actively_exploited_vulnerability": "Actively exploited vulnerability",
+        "affected_systems": "Affected systems",
+        "affected_data": "Affected data",
+        "description": "What happened",
+        "resolution": "Resolution",
+        "corrective_measure_on": "Corrective measure on",
+        "next_due": "Next deadline"
+      },
+      "statuses": {
+        "Candidate": "To assess",
+        "Open": "Open",
+        "Contained": "Contained",
+        "Closed": "Closed",
+        "Dismissed": "Dismissed"
+      },
+      "severities": {
+        "Unassessed": "Unassessed",
+        "Low": "Low",
+        "Medium": "Medium",
+        "High": "High",
+        "Critical": "Critical"
+      },
+      "sources": {
+        "manual": "recorded by hand",
+        "audit_chain": "audit trail check",
+        "antivirus": "antivirus",
+        "authentication": "sign-in failures",
+        "anomaly": "unusual activity"
+      },
+      "milestone": {
+        "breach_notification_due": "Authority notified (GDPR, 72 hours)",
+        "early_warning_due": "Early warning sent (NIS2, 24 hours)",
+        "notification_due": "Incident notification sent (NIS2, 72 hours)",
+        "final_report_due": "Final report sent (NIS2, one month)",
+        "cra_early_warning_due": "Early warning sent (CRA, 24 hours)",
+        "cra_notification_due": "Vulnerability notification sent (CRA, 72 hours)",
+        "cra_final_report_due": "Final report sent (CRA)"
+      }
+    }
+  }
+}

@@ -29,3 +29,48 @@ msgstr "Ya existe un cliente con este nombre."
 
 msgid "A client's party cannot change: create a new client."
 msgstr "La parte de un cliente no puede cambiar: cree un cliente nuevo."
+
+msgid "This request has already been extended."
+msgstr "Esta solicitud ya se ha prorrogado."
+
+msgid "You already have an open request of this kind."
+msgstr "Ya tiene una solicitud abierta de este tipo."
+
+msgid "A request can only be extended within the first month after it was received."
+msgstr "Una solicitud solo se puede prorrogar durante el primer mes desde su recepción."
+
+msgid "This person has no account or party: search their data by hand."
+msgstr "Esta persona no tiene cuenta ni parte: busque sus datos a mano."
+
+msgid "This party is an organisation: data protection rights belong to people."
+msgstr "Esta parte es una organización: los derechos de protección de datos corresponden a las personas."
+
+msgid "The export is not ready yet."
+msgstr "La exportación aún no está lista."
+
+msgid "Processing of this person's data is not restricted."
+msgstr "El tratamiento de los datos de esta persona no está limitado."
+
+msgid "This is your own request: another Data Protection Officer handles it."
+msgstr "Esta es su propia solicitud: la gestiona otro delegado de protección de datos."
+
+msgid "Say who received the data and was told, or that nobody did."
+msgstr "Indique quién recibió los datos y fue informado, o que nadie los recibió."
+
+msgid "Name the representative and say what proves they may act for the person."
+msgstr "Indique el representante y qué prueba que puede actuar en nombre de la persona."
+
+msgid "The requester has no e-mail address: tell them by other means and say when."
+msgstr "El solicitante no tiene dirección de correo: infórmele por otros medios e indique cuándo."
+
+msgid "Say whose data this is: an account or a party, or search by hand."
+msgstr "Indique de quién son los datos: una cuenta o una parte, o busque a mano."
+
+msgid "This request cannot do that in its current status."
+msgstr "Esta solicitud no lo permite en su estado actual."
+
+msgid "A retention class with this code already exists."
+msgstr "Ya existe una clase de conservación con este código."
+
+msgid "This retention class is in use by doctypes, file policies or holds."
+msgstr "Esta clase de conservación la usan doctypes, políticas de archivos o retenciones."

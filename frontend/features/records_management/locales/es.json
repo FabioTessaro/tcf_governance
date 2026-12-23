@@ -1,0 +1,90 @@
+{
+  "tcf_governance": {
+    "records_management": {
+      "fields": {
+        "code": "Código",
+        "label": "Nombre",
+        "description": "Descripción",
+        "retention_period": "Se conserva",
+        "period_unit": "Unidad",
+        "trigger": "Contado desde",
+        "disposition": "Después",
+        "used_by": "Usada por",
+        "name": "Retención",
+        "title": "Título",
+        "status": "Estado",
+        "scope_type": "Abarca",
+        "reference_doctype": "Doctype",
+        "reference_name": "Registro",
+        "party": "Parte",
+        "from_date": "Desde",
+        "to_date": "Hasta",
+        "reason": "Motivo",
+        "covers": "Qué",
+        "period": "Periodo",
+        "hold_owner": "Responsable"
+      },
+      "code_helper": "Fijo una vez guardado. Minúsculas, dígitos y guiones.",
+      "code_taken": "Este código ya está en uso.",
+      "trigger_helper": "Cuándo empieza el periodo de conservación.",
+      "disposition_helper": "Qué debe ocurrir al terminar. Por ahora nada se elimina automáticamente: los registros vencidos se revisan.",
+      "doctype_helper": "Los tipos de registro que declaran una conservación.",
+      "period_helper": "Para un doctype o una parte, solo los registros creados en este periodo. Vacío: todos.",
+      "reason_helper": "El litigio, la auditoría o la investigación para la que es.",
+      "all_of": "Todos los {doctype}",
+      "open_ended": "Sin fin",
+      "units": {
+        "years": "Años",
+        "months": "Meses",
+        "permanent": "Permanentemente"
+      },
+      "period": {
+        "years": "{n} años",
+        "months": "{n} meses"
+      },
+      "triggers": {
+        "creation": "Creación",
+        "closure": "Cierre",
+        "release": "Lanzamiento",
+        "end of product life": "Fin de vida del producto"
+      },
+      "dispositions": {
+        "destroy": "Destruir",
+        "anonymise": "Anonimizar",
+        "archive": "Archivar",
+        "review": "Revisar"
+      },
+      "scopes": {
+        "Record": "Un registro",
+        "Doctype": "Un doctype",
+        "Party": "Una parte"
+      },
+      "statuses": {
+        "Active": "Activa",
+        "Released": "Levantada"
+      },
+      "classes": {
+        "title": "Clases de conservación",
+        "intro": "Cuánto tiempo se conserva cada tipo de registro, desde cuándo y qué ocurre después.",
+        "new": "Nueva clase",
+        "empty": "No hay clases de conservación",
+        "delete": "Eliminar",
+        "delete_title": "¿Eliminar esta clase?",
+        "delete_message": "{name} no la usa ningún registro ni política de archivos. Se eliminará.",
+        "deleted": "{name} eliminada",
+        "delete_failed": "No se pudo eliminar la clase: está en uso."
+      },
+      "holds": {
+        "title": "Retenciones legales",
+        "intro": "Registros que se mantienen sin cambios para un litigio, una auditoría o una investigación, sea cual sea su conservación. Mientras están retenidos nunca se suprimen.",
+        "new": "Nueva retención",
+        "empty": "No hay retenciones legales",
+        "release": "Levantar",
+        "release_title": "¿Levantar esta retención?",
+        "release_message": "Los registros que abarca {name} podrán volver a cambiar y eliminarse.",
+        "released": "{name} levantada",
+        "release_failed": "No se pudo levantar la retención."
+      }
+    }
+  }
+}

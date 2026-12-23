@@ -29,3 +29,48 @@ msgstr "この名前のクライアントは既に存在します。"
 
 msgid "A client's party cannot change: create a new client."
 msgstr "クライアントの取引先は変更できません。新しいクライアントを作成してください。"
+
+msgid "This request has already been extended."
+msgstr "この請求はすでに延長されています。"
+
+msgid "You already have an open request of this kind."
+msgstr "この種類の未完了の請求がすでにあります。"
+
+msgid "A request can only be extended within the first month after it was received."
+msgstr "請求の延長は受領から1か月以内に限られます。"
+
+msgid "This person has no account or party: search their data by hand."
+msgstr "この人物にはアカウントも取引先もありません。データを手作業で検索してください。"
+
+msgid "This party is an organisation: data protection rights belong to people."
+msgstr "この取引先は組織です。データ保護の権利は個人に属します。"
+
+msgid "The export is not ready yet."
+msgstr "エクスポートはまだ準備できていません。"
+
+msgid "Processing of this person's data is not restricted."
+msgstr "この人物のデータの処理は制限されていません。"
+
+msgid "This is your own request: another Data Protection Officer handles it."
+msgstr "これはあなた自身の請求です。別のデータ保護責任者が対応します。"
+
+msgid "Say who received the data and was told, or that nobody did."
+msgstr "データを受け取り通知を受けた相手、または該当者がいないことを記入してください。"
+
+msgid "Name the representative and say what proves they may act for the person."
+msgstr "代理人の名前と、本人のために行動できることを示す根拠を記入してください。"
+
+msgid "The requester has no e-mail address: tell them by other means and say when."
+msgstr "請求者にはメールアドレスがありません。別の方法で伝え、その日時を記入してください。"
+
+msgid "Say whose data this is: an account or a party, or search by hand."
+msgstr "誰のデータかを指定してください。アカウントまたは取引先、もしくは手作業で検索します。"
+
+msgid "This request cannot do that in its current status."
+msgstr "現在のステータスでは、この請求に対してその操作はできません。"
+
+msgid "A retention class with this code already exists."
+msgstr "このコードの保存クラスはすでに存在します。"
+
+msgid "This retention class is in use by doctypes, file policies or holds."
+msgstr "この保存クラスは、doctype、ファイルポリシー、または保全で使用されています。"

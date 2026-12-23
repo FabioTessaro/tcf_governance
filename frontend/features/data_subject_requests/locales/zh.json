@@ -1,0 +1,288 @@
+{
+  "tcf_governance": {
+    "data_subject_requests": {
+      "title": "数据主体请求",
+      "intro": "个人就其个人数据提出的请求，一个月内答复。",
+      "new": "新建请求",
+      "empty": "没有请求",
+      "overdue": "已逾期",
+      "extended": "已延期",
+      "on_time": "未逾期",
+      "back": "全部请求",
+      "not_found": "无法打开此请求。",
+      "masked": "请求人对审计员隐藏。显示步骤和日期。",
+      "overdue_message": "期限已过。请答复请求人，或说明延迟原因。",
+      "restricted_message": "此人的数据已受限：数据保留，但不出现在列表、搜索和集成中，也不会向其发送电子邮件。",
+      "hidden": "已隐藏",
+      "not_verified": "尚未核实",
+      "duplicate_of": "{name} 的重复",
+      "notes": "备注",
+      "manual_search_helper": "你还在哪里找过：纸质档案、邮箱、其他系统。",
+      "records": "找到的记录",
+      "download": "下载副本",
+      "no_subject": "没有账户或参与方：请手动查找并记录查找位置。",
+      "no_records": "尚未查找，或未找到任何内容。",
+      "exempt_because": "保留：{exemption}。{note}",
+      "rectified_by": "由 {user} 于 {on} 更正",
+      "change_exemption": "更改",
+      "exempt": "保留…",
+      "mark_rectified": "标记为已更正",
+      "files": "附件",
+      "files_helper": "附加到此人记录的文件可能包含其数据。请选择要删除的文件。",
+      "erase_file": "删除",
+      "timeline": "时间线",
+      "deadline_paused": "{due}，等待请求人期间暂停",
+      "deadline_overdue": "{due}，逾期 {days} 天",
+      "deadline_left": "{due}，还剩 {days} 天",
+      "action_failed": "无法完成此步骤。请重新加载页面后重试。",
+      "rectified_done": "已标记为已更正",
+      "download_failed": "无法下载副本。",
+      "record": "登记请求",
+      "received_helper": "请求到达的时间。留空则为现在。一个月的答复期限从此开始。",
+      "email_helper": "进展和答复的发送地址。没有地址时，请通过其他方式告知。",
+      "evidence_helper": "证明其可代表本人行事的材料：授权书、父母声明。",
+      "exemption_helper": "尽管删除仍保留此记录的原因。留空则删除。",
+      "told_on_helper": "你通过其他方式告知请求人的时间。留空则发送电子邮件。",
+      "summary_helper": "你答复的内容。作为证据保留三年。",
+      "recipients_helper": "接收过此人数据并已被告知变更的接收方（GDPR 第 19 条）。",
+      "duplicate_helper": "此请求重复的先前请求。",
+      "fields": {
+        "name": "请求",
+        "requester_name": "请求人",
+        "request_type": "类型",
+        "status": "状态",
+        "received_on": "收到",
+        "due_on": "截止",
+        "deadline": "期限",
+        "channel": "收到方式",
+        "subject_kind": "谁的数据",
+        "user": "账户",
+        "party": "参与方",
+        "requester_email": "请求人电子邮件",
+        "on_behalf": "代他人提出",
+        "representative_name": "代理人",
+        "authority_evidence": "授权证明",
+        "details": "请求内容",
+        "identity_method": "身份核实方式",
+        "export_format": "副本格式",
+        "exemption": "保留原因",
+        "note": "备注",
+        "reason": "原因",
+        "told_on": "告知请求人的时间",
+        "response_summary": "答复",
+        "response_channel": "发送方式",
+        "recipients_note": "已告知的接收方",
+        "duplicate_of": "重复于",
+        "excessive": "明显没有根据或过度",
+        "extension_reason": "延期原因",
+        "subject": "谁的数据",
+        "identity": "身份",
+        "identity_note": "身份备注",
+        "handler": "处理人",
+        "restriction": "限制",
+        "rejection": "拒绝理由",
+        "response": "已答复",
+        "closed_on": "结束",
+        "close_reason": "结束原因",
+        "manual_search": "手动查找"
+      },
+      "types": {
+        "Access": "访问",
+        "Portability": "可携带",
+        "Rectification": "更正",
+        "Erasure": "删除",
+        "Restriction": "限制处理",
+        "Other": "其他"
+      },
+      "channels": {
+        "Portal": "门户",
+        "Email": "电子邮件",
+        "Letter": "信件",
+        "Phone": "电话",
+        "In person": "当面",
+        "Other": "其他"
+      },
+      "kinds": {
+        "user": "账户",
+        "party": "参与方",
+        "none": "不在系统中"
+      },
+      "statuses": {
+        "Received": "已收到",
+        "Verifying identity": "正在核实身份",
+        "Awaiting requester": "等待请求人",
+        "In review": "审查中",
+        "In progress": "处理中",
+        "Response sent": "已答复",
+        "Closed": "已关闭",
+        "Rejected": "已拒绝",
+        "Withdrawn": "已撤回"
+      },
+      "identity_methods": {
+        "Signed in to the portal": "已登录门户",
+        "Known contact details": "已知联系方式",
+        "Document shown, not kept": "出示证件，未保留",
+        "Other": "其他"
+      },
+      "exemptions": {
+        "Legal retention": "法定保留",
+        "Legal claims": "法律主张",
+        "Third-party rights": "第三方权利",
+        "Legal hold": "法律保全"
+      },
+      "formats": {
+        "pdf": "PDF，用于阅读",
+        "json": "JSON，用于再利用"
+      },
+      "events": {
+        "received": "已收到",
+        "identity_verified": "身份已核实",
+        "contact_changed": "联系方式已更改",
+        "awaiting_requester": "已询问请求人",
+        "requester_answered": "请求人已回复",
+        "records_located": "已查找记录",
+        "export_started": "正在准备副本",
+        "erasure_started": "已开始删除",
+        "in_progress": "处理中",
+        "export_ready": "副本已就绪",
+        "erasure_done": "删除完成",
+        "erasure_blocked": "删除被部分拒绝",
+        "record_rectified": "记录已更正",
+        "processing_restricted": "数据已受限",
+        "restriction_lifted": "限制已解除",
+        "extended": "期限已延长",
+        "reminder_sent": "已发送提醒",
+        "export_removed": "副本已移除",
+        "response_sent": "答复已发送",
+        "closed": "已关闭",
+        "rejected": "已拒绝",
+        "withdrawn": "已撤回"
+      },
+      "actions": {
+        "ask_requester": {
+          "button": "询问请求人",
+          "title": "询问请求人",
+          "intro": "在其回复前暂停期限，仅限身份核实。",
+          "confirm": "暂停并询问",
+          "done": "等待请求人"
+        },
+        "resume": {
+          "button": "请求人已回复",
+          "title": "请求人已回复",
+          "intro": "期限从今天起重新计算。",
+          "confirm": "继续",
+          "done": "请求已继续"
+        },
+        "verify_identity": {
+          "button": "身份已核实",
+          "title": "身份已核实",
+          "intro": "记录你如何确认请求人就是本人或代表本人。切勿保留身份证件副本。",
+          "confirm": "确认身份",
+          "done": "身份已记录"
+        },
+        "locate": {
+          "button": "查找记录",
+          "title": "查找记录",
+          "intro": "在每个已安装的应用中查找此人的记录。",
+          "confirm": "查找",
+          "done": "已查找记录"
+        },
+        "execute": {
+          "button": "执行",
+          "title": "执行请求",
+          "intro": "访问和可携带会准备一份数据副本；限制立即开始；更正和其他请求转为人工处理。",
+          "confirm": "执行",
+          "done": "请求已执行",
+          "erasure": "找到的记录将被删除或匿名化，你选择保留的除外，所选文件将被删除。此操作无法撤销。"
+        },
+        "restrict": {
+          "button": "限制数据",
+          "title": "限制此人的数据",
+          "intro": "在审查请求期间，其数据会保留，但不出现在列表、搜索和集成中，除你之外只读，也不会向其发送电子邮件（GDPR 第 18 条）。",
+          "confirm": "限制",
+          "done": "数据已受限"
+        },
+        "lift_restriction": {
+          "button": "解除限制",
+          "title": "解除限制",
+          "intro": "解除前必须告知本人（GDPR 第 18 条第 3 款）：将发送电子邮件，或记录你告知的时间。",
+          "confirm": "解除",
+          "done": "限制已解除"
+        },
+        "extend": {
+          "button": "延长期限",
+          "title": "延长期限",
+          "intro": "对于复杂或大量的请求可再延长两个月（GDPR 第 12 条第 3 款）。须在第一个月内告知请求人原因。",
+          "confirm": "延长",
+          "done": "期限已延长"
+        },
+        "send_response": {
+          "button": "发送答复",
+          "title": "发送答复",
+          "intro": "记录答复的内容。通过电子邮件时会立即发送，如有副本则附上链接。",
+          "confirm": "发送",
+          "done": "答复已发送"
+        },
+        "close": {
+          "button": "关闭",
+          "title": "关闭请求",
+          "intro": "请求将从现在起作为证据保留三年，之后复审。",
+          "confirm": "关闭",
+          "done": "请求已关闭"
+        },
+        "reject": {
+          "button": "拒绝",
+          "title": "拒绝请求",
+          "intro": "仅当请求明显没有根据或过度，或重复先前请求时（GDPR 第 12 条第 5 款）。将告知请求人原因及其可向监管机构投诉。",
+          "confirm": "拒绝",
+          "done": "请求已拒绝"
+        },
+        "withdraw": {
+          "button": "已撤回",
+          "title": "请求人已撤回",
+          "intro": "按其表述记录原因。",
+          "confirm": "标记为已撤回",
+          "done": "请求已撤回"
+        },
+        "set_exemption": {
+          "button": "保留",
+          "title": "保留此记录",
+          "intro": "当法律要求、为法律主张或为保护他人权利时，尽管删除也可保留记录（GDPR 第 17 条第 3 款）。",
+          "confirm": "保存",
+          "done": "例外已保存"
+        }
+      },
+      "my_data": {
+        "title": "我的数据",
+        "intro": "申请获取个人数据副本、更正或删除数据，或暂停使用数据。我们会在一个月内答复。",
+        "new": "新建请求",
+        "what": "你需要什么？",
+        "details": "详情",
+        "details_helper": "哪些数据、需要更正什么，或任何有帮助的信息。",
+        "deadline": "我们会在一个月内答复。你已登录，这即可确认你的身份。",
+        "send": "发送请求",
+        "sent": "请求已发送",
+        "yours": "你的请求",
+        "empty": "你还没有提出任何请求。",
+        "received": "发送于 {on}",
+        "answered": "答复于 {on}",
+        "due": "应于 {on} 前答复",
+        "download": "下载你的数据",
+        "withdraw": "撤回",
+        "withdrawn": "请求已撤回",
+        "withdraw_failed": "无法撤回请求。",
+        "download_failed": "无法下载你的数据。",
+        "withdraw_title": "撤回此请求？",
+        "withdraw_message": "{name} 将被关闭。你可以随时提出新的请求。",
+        "types": {
+          "Access": "我们持有的关于你的个人数据副本。",
+          "Portability": "机器可读文件形式的数据，便于转移到别处。",
+          "Rectification": "更正错误或不完整的数据。",
+          "Erasure": "删除你的数据，法律要求我们保留的除外。",
+          "Restriction": "在核查期间暂停使用你的数据。",
+          "Other": "关于你的数据的其他任何问题。"
+        }
+      }
+    }
+  }
+}

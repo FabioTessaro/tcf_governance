@@ -1,0 +1,70 @@
+{
+  "tcf_governance": {
+    "security_incidents": {
+      "title": "Incidentes de seguridad",
+      "intro": "Incidentes registrados a mano o detectados por los controles de la plataforma, y cuándo debe notificarse cada uno.",
+      "new": "Nuevo incidente",
+      "empty": "No hay incidentes",
+      "overdue": "Vencido",
+      "overdue_on": "{due}, vencido",
+      "yes": "Sí",
+      "no": "No",
+      "load_failed": "No se pudo abrir el incidente.",
+      "not_editable": "Puede leer este incidente pero no modificarlo.",
+      "detected_by": "Detectado por la plataforma: {source}.",
+      "detected_helper": "Ahora si se deja vacío. Los plazos de notificación cuentan desde aquí.",
+      "personal_data_help": "Abre la tarea de brecha para el delegado de protección de datos y el plazo de 72 horas para notificar a la autoridad (RGPD art. 33).",
+      "exploited_help": "Una vulnerabilidad de nuestro producto explotada activamente: alerta temprana en 24 horas (Cyber Resilience Act art. 14).",
+      "milestones": "Plazos de notificación",
+      "milestones_help": "Cuándo se envió cada notificación. Desde aquí no se envía nada.",
+      "due_on": "Vence {due}",
+      "due_overdue": "Vencía {due}: vencido",
+      "fields": {
+        "name": "Incidente",
+        "title": "Título",
+        "status": "Estado",
+        "severity": "Gravedad",
+        "detected_at": "Detectado",
+        "personal_data_involved": "Afecta a datos personales",
+        "personal_data": "Datos personales",
+        "actively_exploited_vulnerability": "Vulnerabilidad explotada activamente",
+        "affected_systems": "Sistemas afectados",
+        "affected_data": "Datos afectados",
+        "description": "Qué ocurrió",
+        "resolution": "Resolución",
+        "corrective_measure_on": "Medida correctiva el",
+        "next_due": "Próximo plazo"
+      },
+      "statuses": {
+        "Candidate": "Por evaluar",
+        "Open": "Abierto",
+        "Contained": "Contenido",
+        "Closed": "Cerrado",
+        "Dismissed": "Descartado"
+      },
+      "severities": {
+        "Unassessed": "Sin evaluar",
+        "Low": "Baja",
+        "Medium": "Media",
+        "High": "Alta",
+        "Critical": "Crítica"
+      },
+      "sources": {
+        "manual": "registrado a mano",
+        "audit_chain": "control del registro de auditoría",
+        "antivirus": "antivirus",
+        "authentication": "inicios de sesión fallidos",
+        "anomaly": "actividad inusual"
+      },
+      "milestone": {
+        "breach_notification_due": "Autoridad notificada (RGPD, 72 horas)",
+        "early_warning_due": "Alerta temprana enviada (NIS2, 24 horas)",
+        "notification_due": "Notificación del incidente enviada (NIS2, 72 horas)",
+        "final_report_due": "Informe final enviado (NIS2, un mes)",
+        "cra_early_warning_due": "Alerta temprana enviada (CRA, 24 horas)",
+        "cra_notification_due": "Notificación de la vulnerabilidad enviada (CRA, 72 horas)",
+        "cra_final_report_due": "Informe final enviado (CRA)"
+      }
+    }
+  }
+}

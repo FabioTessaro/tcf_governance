@@ -1,0 +1,8 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with New class, then the table; the form in a drawer.
+
+.retention-classes-view {
+  display: flex;
+  flex-direction: column;
+}

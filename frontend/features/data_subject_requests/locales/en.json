@@ -1,0 +1,288 @@
+{
+  "tcf_governance": {
+    "data_subject_requests": {
+      "title": "Data-subject requests",
+      "intro": "People's requests about their personal data, answered within a month.",
+      "new": "New request",
+      "empty": "No requests",
+      "overdue": "Overdue",
+      "extended": "Extended",
+      "on_time": "On time",
+      "back": "All requests",
+      "not_found": "This request could not be opened.",
+      "masked": "Who asked is hidden from auditors. The steps and dates are shown.",
+      "overdue_message": "The deadline has passed. Answer the requester, or tell them why it is late.",
+      "restricted_message": "This person's data is restricted: kept, but hidden from lists, searches and integrations, and no e-mails go to them.",
+      "hidden": "Hidden",
+      "not_verified": "Not checked yet",
+      "duplicate_of": "Duplicate of {name}",
+      "notes": "Notes",
+      "manual_search_helper": "Where else you looked: paper files, mailboxes, other systems.",
+      "records": "Records found",
+      "download": "Download copy",
+      "no_subject": "No account or party: search by hand and note where you looked.",
+      "no_records": "Not searched yet, or nothing found.",
+      "exempt_because": "Kept: {exemption}. {note}",
+      "rectified_by": "Corrected by {user} on {on}",
+      "change_exemption": "Change",
+      "exempt": "Keep…",
+      "mark_rectified": "Mark corrected",
+      "files": "Attached files",
+      "files_helper": "Files attached to the person's records may hold their data. Choose which to erase.",
+      "erase_file": "Erase",
+      "timeline": "Timeline",
+      "deadline_paused": "{due}, paused while waiting for the requester",
+      "deadline_overdue": "{due}, {days} days late",
+      "deadline_left": "{due}, {days} days left",
+      "action_failed": "That step could not be done. Reload the page and try again.",
+      "rectified_done": "Marked as corrected",
+      "download_failed": "The copy could not be downloaded.",
+      "record": "Record request",
+      "received_helper": "When the request arrived. Now if left empty. The month to answer starts here.",
+      "email_helper": "Where updates and the answer are sent. Without one, tell them by other means.",
+      "evidence_helper": "What shows they may act for the person: a power of attorney, a parent's statement.",
+      "exemption_helper": "Why this record is kept despite the erasure. Leave empty to erase it.",
+      "told_on_helper": "When you told the requester by other means. Leave empty to send an e-mail.",
+      "summary_helper": "What you answered. Kept as evidence for three years.",
+      "recipients_helper": "Who received this person's data and was told of the change (GDPR Art. 19).",
+      "duplicate_helper": "The earlier request this one repeats.",
+      "fields": {
+        "name": "Request",
+        "requester_name": "Requester",
+        "request_type": "Type",
+        "status": "Status",
+        "received_on": "Received",
+        "due_on": "Due",
+        "deadline": "Deadline",
+        "channel": "Received by",
+        "subject_kind": "Whose data",
+        "user": "Account",
+        "party": "Party",
+        "requester_email": "Requester's e-mail",
+        "on_behalf": "Asked on someone else's behalf",
+        "representative_name": "Representative",
+        "authority_evidence": "Proof of authority",
+        "details": "What was asked",
+        "identity_method": "How identity was checked",
+        "export_format": "Format of the copy",
+        "exemption": "Reason to keep",
+        "note": "Note",
+        "reason": "Reason",
+        "told_on": "Told the requester on",
+        "response_summary": "Answer",
+        "response_channel": "Sent by",
+        "recipients_note": "Recipients told",
+        "duplicate_of": "Duplicate of",
+        "excessive": "Manifestly unfounded or excessive",
+        "extension_reason": "Why extended",
+        "subject": "Whose data",
+        "identity": "Identity",
+        "identity_note": "Identity note",
+        "handler": "Handled by",
+        "restriction": "Restriction",
+        "rejection": "Rejected as",
+        "response": "Answered",
+        "closed_on": "Ended",
+        "close_reason": "Why ended",
+        "manual_search": "Searched by hand"
+      },
+      "types": {
+        "Access": "Access",
+        "Portability": "Portability",
+        "Rectification": "Rectification",
+        "Erasure": "Erasure",
+        "Restriction": "Restriction",
+        "Other": "Other"
+      },
+      "channels": {
+        "Portal": "Portal",
+        "Email": "E-mail",
+        "Letter": "Letter",
+        "Phone": "Phone",
+        "In person": "In person",
+        "Other": "Other"
+      },
+      "kinds": {
+        "user": "An account",
+        "party": "A party",
+        "none": "Not in the system"
+      },
+      "statuses": {
+        "Received": "Received",
+        "Verifying identity": "Verifying identity",
+        "Awaiting requester": "Awaiting requester",
+        "In review": "In review",
+        "In progress": "In progress",
+        "Response sent": "Answered",
+        "Closed": "Closed",
+        "Rejected": "Rejected",
+        "Withdrawn": "Withdrawn"
+      },
+      "identity_methods": {
+        "Signed in to the portal": "Signed in to the portal",
+        "Known contact details": "Known contact details",
+        "Document shown, not kept": "Document shown, not kept",
+        "Other": "Other"
+      },
+      "exemptions": {
+        "Legal retention": "Kept by law",
+        "Legal claims": "Legal claims",
+        "Third-party rights": "Others' rights",
+        "Legal hold": "Legal hold"
+      },
+      "formats": {
+        "pdf": "PDF, to read",
+        "json": "JSON, to reuse"
+      },
+      "events": {
+        "received": "Received",
+        "identity_verified": "Identity checked",
+        "contact_changed": "Contact changed",
+        "awaiting_requester": "Asked the requester",
+        "requester_answered": "Requester answered",
+        "records_located": "Records searched",
+        "export_started": "Copy being prepared",
+        "erasure_started": "Erasure started",
+        "in_progress": "In progress",
+        "export_ready": "Copy ready",
+        "erasure_done": "Erasure done",
+        "erasure_blocked": "Erasure partly refused",
+        "record_rectified": "Record corrected",
+        "processing_restricted": "Data restricted",
+        "restriction_lifted": "Restriction lifted",
+        "extended": "Deadline extended",
+        "reminder_sent": "Reminder sent",
+        "export_removed": "Copy removed",
+        "response_sent": "Answer sent",
+        "closed": "Closed",
+        "rejected": "Rejected",
+        "withdrawn": "Withdrawn"
+      },
+      "actions": {
+        "ask_requester": {
+          "button": "Ask requester",
+          "title": "Ask the requester",
+          "intro": "The deadline pauses until they answer, for identity checks only.",
+          "confirm": "Pause and ask",
+          "done": "Waiting for the requester"
+        },
+        "resume": {
+          "button": "Requester answered",
+          "title": "The requester answered",
+          "intro": "The deadline runs again from today.",
+          "confirm": "Resume",
+          "done": "Request resumed"
+        },
+        "verify_identity": {
+          "button": "Identity checked",
+          "title": "Identity checked",
+          "intro": "Record how you made sure the requester is the person, or acts for them. Never keep a copy of an ID document.",
+          "confirm": "Confirm identity",
+          "done": "Identity recorded"
+        },
+        "locate": {
+          "button": "Search records",
+          "title": "Search records",
+          "intro": "Find this person's records in every installed app.",
+          "confirm": "Search",
+          "done": "Records searched"
+        },
+        "execute": {
+          "button": "Carry out",
+          "title": "Carry out the request",
+          "intro": "Access and portability prepare a copy of the data; a restriction starts now; rectification and other requests move on to be handled by hand.",
+          "confirm": "Carry out",
+          "done": "Request carried out",
+          "erasure": "The records found are erased or anonymised, except those you chose to keep, and the chosen files are deleted. This cannot be undone."
+        },
+        "restrict": {
+          "button": "Restrict data",
+          "title": "Restrict this person's data",
+          "intro": "Their data is kept but hidden from lists, searches and integrations, read-only except for you, and no e-mails go to them, while the request is looked at (GDPR Art. 18).",
+          "confirm": "Restrict",
+          "done": "Data restricted"
+        },
+        "lift_restriction": {
+          "button": "Lift restriction",
+          "title": "Lift the restriction",
+          "intro": "The person must be told before it is lifted (GDPR Art. 18(3)): an e-mail is sent, or record when you told them.",
+          "confirm": "Lift",
+          "done": "Restriction lifted"
+        },
+        "extend": {
+          "button": "Extend deadline",
+          "title": "Extend the deadline",
+          "intro": "Two more months for a complex request or many requests (GDPR Art. 12(3)). The requester is told why, within the first month.",
+          "confirm": "Extend",
+          "done": "Deadline extended"
+        },
+        "send_response": {
+          "button": "Send answer",
+          "title": "Send the answer",
+          "intro": "Record what was answered. By e-mail, it is sent now, with the copy's link when there is one.",
+          "confirm": "Send",
+          "done": "Answer sent"
+        },
+        "close": {
+          "button": "Close",
+          "title": "Close the request",
+          "intro": "The request is kept three years from now as evidence, then reviewed.",
+          "confirm": "Close",
+          "done": "Request closed"
+        },
+        "reject": {
+          "button": "Reject",
+          "title": "Reject the request",
+          "intro": "Only when it is manifestly unfounded or excessive, or repeats an earlier one (GDPR Art. 12(5)). The requester is told why and that they may complain to the supervisory authority.",
+          "confirm": "Reject",
+          "done": "Request rejected"
+        },
+        "withdraw": {
+          "button": "Withdrawn",
+          "title": "The requester withdrew",
+          "intro": "Record why, as they said it.",
+          "confirm": "Mark withdrawn",
+          "done": "Request withdrawn"
+        },
+        "set_exemption": {
+          "button": "Keep",
+          "title": "Keep this record",
+          "intro": "A record may be kept despite an erasure when the law requires it, for legal claims, or to protect others' rights (GDPR Art. 17(3)).",
+          "confirm": "Save",
+          "done": "Exemption saved"
+        }
+      },
+      "my_data": {
+        "title": "My data",
+        "intro": "Ask for a copy of your personal data, its correction or erasure, or a pause in its use. We answer within a month.",
+        "new": "New request",
+        "what": "What would you like?",
+        "details": "Details",
+        "details_helper": "Which data, what to correct, or anything that helps us.",
+        "deadline": "We answer within a month. Being signed in confirms who you are.",
+        "send": "Send request",
+        "sent": "Request sent",
+        "yours": "Your requests",
+        "empty": "You have not made any requests.",
+        "received": "Sent on {on}",
+        "answered": "Answered on {on}",
+        "due": "Answer due by {on}",
+        "download": "Download your data",
+        "withdraw": "Withdraw",
+        "withdrawn": "Request withdrawn",
+        "withdraw_failed": "The request could not be withdrawn.",
+        "download_failed": "Your data could not be downloaded.",
+        "withdraw_title": "Withdraw this request?",
+        "withdraw_message": "{name} will be closed. You can make a new request at any time.",
+        "types": {
+          "Access": "A copy of the personal data we hold about you.",
+          "Portability": "Your data in a machine-readable file, to take elsewhere.",
+          "Rectification": "Correct data that is wrong or incomplete.",
+          "Erasure": "Erase your data, unless the law requires us to keep it.",
+          "Restriction": "Pause the use of your data while something is checked.",
+          "Other": "Any other question about your data."
+        }
+      }
+    }
+  }
+}

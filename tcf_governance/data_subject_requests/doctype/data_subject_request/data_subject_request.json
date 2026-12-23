@@ -1,0 +1,435 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "request_type",
+  "status",
+  "channel",
+  "received_on",
+  "due_on",
+  "main_column",
+  "handler",
+  "subject_kind",
+  "classification",
+  "clock_section",
+  "paused_days",
+  "paused_since",
+  "extended",
+  "extension_reason",
+  "clock_column",
+  "reminders_sent",
+  "duplicate_of",
+  "excessive",
+  "identity_section",
+  "user",
+  "party",
+  "requester_name",
+  "requester_email",
+  "requester_language",
+  "identity_column",
+  "on_behalf",
+  "representative_name",
+  "authority_evidence",
+  "identity_method",
+  "identity_note",
+  "identity_verified_on",
+  "request_section",
+  "details",
+  "manual_search",
+  "records_section",
+  "records",
+  "files",
+  "restriction",
+  "response_section",
+  "export_format",
+  "export_file",
+  "response_summary",
+  "response_column",
+  "response_channel",
+  "response_sent_on",
+  "recipients_note",
+  "closed_on",
+  "close_reason",
+  "timeline_section",
+  "events"
+ ],
+ "fields": [
+  {
+   "fieldname": "request_type",
+   "fieldtype": "Select",
+   "label": "Request",
+   "options": "Access\nPortability\nRectification\nErasure\nRestriction\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Received\nVerifying identity\nAwaiting requester\nIn review\nIn progress\nResponse sent\nClosed\nRejected\nWithdrawn",
+   "default": "Received",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "Received through",
+   "options": "Portal\nEmail\nLetter\nPhone\nIn person\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "received_on",
+   "fieldtype": "Datetime",
+   "label": "Received on",
+   "reqd": 1
+  },
+  {
+   "fieldname": "due_on",
+   "fieldtype": "Date",
+   "label": "Due on",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "main_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "handler",
+   "fieldtype": "Link",
+   "label": "Handled by",
+   "options": "User"
+  },
+  {
+   "fieldname": "subject_kind",
+   "fieldtype": "Select",
+   "label": "Whose data",
+   "options": "user\nparty\nnone",
+   "reqd": 1,
+   "description": "none: the person has no account or party; search by hand."
+  },
+  {
+   "fieldname": "classification",
+   "fieldtype": "Link",
+   "label": "Classification",
+   "options": "Classification Level",
+   "default": "confidential",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clock_section",
+   "fieldtype": "Section Break",
+   "label": "Deadline"
+  },
+  {
+   "fieldname": "paused_days",
+   "fieldtype": "Int",
+   "label": "Days paused",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "paused_since",
+   "fieldtype": "Datetime",
+   "label": "Paused since",
+   "read_only": 1
+  },
+  {
+   "fieldname": "extended",
+   "fieldtype": "Check",
+   "label": "Extended",
+   "read_only": 1
+  },
+  {
+   "fieldname": "extension_reason",
+   "fieldtype": "Small Text",
+   "label": "Why it was extended",
+   "read_only": 1
+  },
+  {
+   "fieldname": "clock_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reminders_sent",
+   "fieldtype": "Int",
+   "label": "Reminders sent",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "duplicate_of",
+   "fieldtype": "Link",
+   "label": "Duplicate of",
+   "options": "Data Subject Request",
+   "read_only": 1
+  },
+  {
+   "fieldname": "excessive",
+   "fieldtype": "Check",
+   "label": "Excessive or repeated",
+   "read_only": 1,
+   "description": "GDPR Art. 12(5)."
+  },
+  {
+   "fieldname": "identity_section",
+   "fieldtype": "Section Break",
+   "label": "Who asks",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Account",
+   "options": "User",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Link",
+   "label": "Party",
+   "options": "Party",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "requester_name",
+   "fieldtype": "Data",
+   "label": "Requester",
+   "reqd": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "requester_email",
+   "fieldtype": "Data",
+   "label": "Requester e-mail",
+   "options": "Email",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "requester_language",
+   "fieldtype": "Link",
+   "label": "Requester language",
+   "options": "Language",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "identity_column",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "on_behalf",
+   "fieldtype": "Check",
+   "label": "Asks for someone else",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "representative_name",
+   "fieldtype": "Data",
+   "label": "Representative",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "authority_evidence",
+   "fieldtype": "Small Text",
+   "label": "Evidence of authority",
+   "description": "What was checked; no copy of the document is kept.",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "identity_method",
+   "fieldtype": "Select",
+   "label": "Identity checked by",
+   "options": "\nSigned in to the portal\nKnown contact details\nDocument shown, not kept\nOther",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "identity_note",
+   "fieldtype": "Small Text",
+   "label": "How identity was checked",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "identity_verified_on",
+   "fieldtype": "Datetime",
+   "label": "Identity checked on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "request_section",
+   "fieldtype": "Section Break",
+   "label": "The request",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "details",
+   "fieldtype": "Text",
+   "label": "What the person asks",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "manual_search",
+   "fieldtype": "Text",
+   "label": "Searched by hand",
+   "description": "Where the data of a person with no account was searched.",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "records_section",
+   "fieldtype": "Section Break",
+   "label": "Records",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "records",
+   "fieldtype": "Table",
+   "label": "Records holding the data",
+   "options": "Data Subject Request Record",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "files",
+   "fieldtype": "Table",
+   "label": "Attached files",
+   "options": "Data Subject Request File",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "restriction",
+   "fieldtype": "Data",
+   "label": "Processing restriction",
+   "read_only": 1
+  },
+  {
+   "fieldname": "response_section",
+   "fieldtype": "Section Break",
+   "label": "Response"
+  },
+  {
+   "fieldname": "export_format",
+   "fieldtype": "Select",
+   "label": "Export format",
+   "options": "\npdf\njson",
+   "read_only": 1
+  },
+  {
+   "fieldname": "export_file",
+   "fieldtype": "Data",
+   "label": "Export file",
+   "read_only": 1
+  },
+  {
+   "fieldname": "response_summary",
+   "fieldtype": "Text",
+   "label": "Response",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "response_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "response_channel",
+   "fieldtype": "Select",
+   "label": "Response sent through",
+   "options": "\nPortal\nEmail\nLetter\nOther",
+   "read_only": 1
+  },
+  {
+   "fieldname": "response_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Response sent on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recipients_note",
+   "fieldtype": "Small Text",
+   "label": "Recipients told",
+   "read_only": 1,
+   "description": "Who received the data and was told of the erasure, correction or restriction (GDPR Art. 19)."
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Closed on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "close_reason",
+   "fieldtype": "Small Text",
+   "label": "Why it was rejected or withdrawn",
+   "read_only": 1
+  },
+  {
+   "fieldname": "timeline_section",
+   "fieldtype": "Section Break",
+   "label": "Timeline"
+  },
+  {
+   "fieldname": "events",
+   "fieldtype": "Table",
+   "label": "Timeline",
+   "options": "Data Subject Request Event",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Data Subject Requests",
+ "name": "Data Subject Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "permlevel": 1,
+   "write": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "permlevel": 1,
+   "write": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:DSR-{#####}",
+ "description": "A person's request about their personal data (GDPR Art. 15–22, SEC-PRIV-004).",
+ "track_changes": 0,
+ "title_field": "request_type"
+}

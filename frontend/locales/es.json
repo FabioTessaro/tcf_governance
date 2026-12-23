@@ -23,7 +23,15 @@
       "parties": "Directorio de partes",
       "integrations": "Integraciones",
       "integration_clients": "Clientes de integración",
-      "platform_settings": "Configuración de la plataforma"
+      "platform_settings": "Configuración de la plataforma",
+      "privacy": "Privacidad",
+      "requests": "Solicitudes de interesados",
+      "my_data": "Mis datos",
+      "security": "Seguridad",
+      "incidents": "Incidentes",
+      "records": "Registros",
+      "retention_classes": "Clases de conservación",
+      "legal_holds": "Retenciones legales"
     },
     "common": {
       "save": "Guardar",
@@ -32,7 +40,8 @@
       "active": "Activo",
       "inactive": "Inactivo",
       "edit": "Editar",
-      "view": "Ver"
+      "view": "Ver",
+      "cancel": "Cancelar"
     }
   }
 }

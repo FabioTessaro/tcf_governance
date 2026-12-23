@@ -24,10 +24,14 @@ ACCOUNTS = {
     "e2e.integrationmanager@example.com": (roles.INTEGRATION_MANAGER,),
     "e2e.securitymanager@example.com": (roles.SECURITY_MANAGER,),
     "e2e.platformadmin@example.com": (roles.PLATFORM_ADMINISTRATOR,),
+    "e2e.dpo@example.com": (roles.DATA_PROTECTION_OFFICER,),
+    "e2e.recordsmanager@example.com": (roles.RECORDS_MANAGER,),
 }
 # What the Access Manager's spec grants (Governance Settings' list).
 ASSIGNABLE = (roles.PARTY_MANAGER,)
 PARTNER = "E2E Integration Partner"
+# The party a Records Manager's spec places a hold on.
+HELD = "E2E Held Supplier"
 CLIENT = "E2E ERP"
 SERVICE_USER = "e2e.erp@example.com"
 
@@ -49,6 +53,8 @@ def seed() -> None:
         update_password(email, E2E_PASSWORD)
     _assignable()
     _client()
+    if not frappe.db.exists("Party", {"party_name": HELD}):
+        make_party(HELD)
 
 
 def _assignable() -> None:

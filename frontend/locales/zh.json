@@ -23,7 +23,15 @@
       "parties": "参与方目录",
       "integrations": "集成",
       "integration_clients": "集成客户端",
-      "platform_settings": "平台设置"
+      "platform_settings": "平台设置",
+      "privacy": "隐私",
+      "requests": "数据主体请求",
+      "my_data": "我的数据",
+      "security": "安全",
+      "incidents": "事件",
+      "records": "记录",
+      "retention_classes": "保留类别",
+      "legal_holds": "法律保全"
     },
     "common": {
       "save": "保存",
@@ -32,7 +40,8 @@
       "active": "有效",
       "inactive": "无效",
       "edit": "编辑",
-      "view": "查看"
+      "view": "查看",
+      "cancel": "取消"
     }
   }
 }

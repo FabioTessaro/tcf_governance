@@ -1,0 +1,70 @@
+{
+  "tcf_governance": {
+    "security_incidents": {
+      "title": "安全事件",
+      "intro": "手动登记或由平台检查发现的事件，以及每个事件的报告期限。",
+      "new": "新建事件",
+      "empty": "没有事件",
+      "overdue": "已逾期",
+      "overdue_on": "{due}，已逾期",
+      "yes": "是",
+      "no": "否",
+      "load_failed": "无法打开此事件。",
+      "not_editable": "你可以查看此事件，但不能修改。",
+      "detected_by": "由平台发现：{source}。",
+      "detected_helper": "留空则为现在。报告期限从此计算。",
+      "personal_data_help": "为数据保护官创建数据泄露任务，并开始向监管机构通报的 72 小时期限（GDPR 第 33 条）。",
+      "exploited_help": "我们产品中的漏洞正被实际利用：24 小时内发出预警（《网络弹性法案》第 14 条）。",
+      "milestones": "报告期限",
+      "milestones_help": "每份报告的发送时间。此处不会发送任何内容。",
+      "due_on": "截止 {due}",
+      "due_overdue": "截止 {due}：已逾期",
+      "fields": {
+        "name": "事件",
+        "title": "标题",
+        "status": "状态",
+        "severity": "严重程度",
+        "detected_at": "发现时间",
+        "personal_data_involved": "涉及个人数据",
+        "personal_data": "个人数据",
+        "actively_exploited_vulnerability": "正被利用的漏洞",
+        "affected_systems": "受影响的系统",
+        "affected_data": "受影响的数据",
+        "description": "发生了什么",
+        "resolution": "解决方式",
+        "corrective_measure_on": "纠正措施时间",
+        "next_due": "下一个期限"
+      },
+      "statuses": {
+        "Candidate": "待评估",
+        "Open": "处理中",
+        "Contained": "已控制",
+        "Closed": "已关闭",
+        "Dismissed": "已驳回"
+      },
+      "severities": {
+        "Unassessed": "未评估",
+        "Low": "低",
+        "Medium": "中",
+        "High": "高",
+        "Critical": "严重"
+      },
+      "sources": {
+        "manual": "手动登记",
+        "audit_chain": "审计跟踪检查",
+        "antivirus": "防病毒",
+        "authentication": "登录失败",
+        "anomaly": "异常活动"
+      },
+      "milestone": {
+        "breach_notification_due": "已通报监管机构（GDPR，72 小时）",
+        "early_warning_due": "已发送预警（NIS2，24 小时）",
+        "notification_due": "已发送事件通知（NIS2，72 小时）",
+        "final_report_due": "已发送最终报告（NIS2，一个月）",
+        "cra_early_warning_due": "已发送预警（CRA，24 小时）",
+        "cra_notification_due": "已发送漏洞通知（CRA，72 小时）",
+        "cra_final_report_due": "已发送最终报告（CRA）"
+      }
+    }
+  }
+}

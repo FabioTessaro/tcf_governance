@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "file",
+  "file_name",
+  "ref_doctype",
+  "ref_name",
+  "erase",
+  "outcome"
+ ],
+ "fields": [
+  {
+   "fieldname": "file",
+   "fieldtype": "Data",
+   "label": "File",
+   "reqd": 1
+  },
+  {
+   "fieldname": "file_name",
+   "fieldtype": "Data",
+   "label": "File name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ref_doctype",
+   "fieldtype": "Link",
+   "label": "Doctype",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "ref_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Record",
+   "options": "ref_doctype"
+  },
+  {
+   "fieldname": "erase",
+   "fieldtype": "Check",
+   "label": "Erase it",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Select",
+   "label": "Outcome",
+   "options": "\ndeleted\nretained\nheld",
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Data Subject Requests",
+ "name": "Data Subject Request File",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 0
+}

@@ -1,0 +1,90 @@
+{
+  "tcf_governance": {
+    "records_management": {
+      "fields": {
+        "code": "Code",
+        "label": "Name",
+        "description": "Description",
+        "retention_period": "Kept for",
+        "period_unit": "Unit",
+        "trigger": "Counted from",
+        "disposition": "Then",
+        "used_by": "Used by",
+        "name": "Hold",
+        "title": "Title",
+        "status": "Status",
+        "scope_type": "Covers",
+        "reference_doctype": "Doctype",
+        "reference_name": "Record",
+        "party": "Party",
+        "from_date": "From",
+        "to_date": "Until",
+        "reason": "Reason",
+        "covers": "What",
+        "period": "Period",
+        "hold_owner": "Owner"
+      },
+      "code_helper": "Fixed once saved. Lowercase letters, digits and hyphens.",
+      "code_taken": "This code is already in use.",
+      "trigger_helper": "When the retention period starts.",
+      "disposition_helper": "What should happen once it ends. Nothing is disposed of automatically yet: records due are reviewed.",
+      "doctype_helper": "The kinds of record that declare a retention.",
+      "period_helper": "For a doctype or a party, only records created in this period. Empty: all of them.",
+      "reason_helper": "The dispute, audit or investigation it is for.",
+      "all_of": "Every {doctype}",
+      "open_ended": "No end",
+      "units": {
+        "years": "Years",
+        "months": "Months",
+        "permanent": "Permanently"
+      },
+      "period": {
+        "years": "{n} years",
+        "months": "{n} months"
+      },
+      "triggers": {
+        "creation": "Creation",
+        "closure": "Closure",
+        "release": "Release",
+        "end of product life": "End of product life"
+      },
+      "dispositions": {
+        "destroy": "Destroy",
+        "anonymise": "Anonymise",
+        "archive": "Archive",
+        "review": "Review"
+      },
+      "scopes": {
+        "Record": "One record",
+        "Doctype": "A doctype",
+        "Party": "A party"
+      },
+      "statuses": {
+        "Active": "Active",
+        "Released": "Released"
+      },
+      "classes": {
+        "title": "Retention classes",
+        "intro": "How long each kind of record is kept, from when, and what happens to it then.",
+        "new": "New class",
+        "empty": "No retention classes",
+        "delete": "Delete",
+        "delete_title": "Delete this class?",
+        "delete_message": "{name} is not used by any record or file policy. It will be removed.",
+        "deleted": "{name} deleted",
+        "delete_failed": "The class could not be deleted: it is in use."
+      },
+      "holds": {
+        "title": "Legal holds",
+        "intro": "Records kept unchanged for a dispute, an audit or an investigation, whatever their retention. They are never erased while held.",
+        "new": "New hold",
+        "empty": "No legal holds",
+        "release": "Release",
+        "release_title": "Release this hold?",
+        "release_message": "The records covered by {name} may change and be disposed of again.",
+        "released": "{name} released",
+        "release_failed": "The hold could not be released."
+      }
+    }
+  }
+}

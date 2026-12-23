@@ -1,0 +1,288 @@
+{
+  "tcf_governance": {
+    "data_subject_requests": {
+      "title": "Betroffenenanfragen",
+      "intro": "Anfragen von Personen zu ihren personenbezogenen Daten, beantwortet innerhalb eines Monats.",
+      "new": "Neue Anfrage",
+      "empty": "Keine Anfragen",
+      "overdue": "Überfällig",
+      "extended": "Verlängert",
+      "on_time": "Fristgerecht",
+      "back": "Alle Anfragen",
+      "not_found": "Diese Anfrage konnte nicht geöffnet werden.",
+      "masked": "Wer angefragt hat, ist für Prüfer verborgen. Schritte und Daten werden angezeigt.",
+      "overdue_message": "Die Frist ist abgelaufen. Antworten Sie der anfragenden Person oder erklären Sie die Verzögerung.",
+      "restricted_message": "Die Daten dieser Person sind eingeschränkt: aufbewahrt, aber aus Listen, Suchen und Integrationen ausgeblendet, und es gehen keine E-Mails an sie.",
+      "hidden": "Verborgen",
+      "not_verified": "Noch nicht geprüft",
+      "duplicate_of": "Duplikat von {name}",
+      "notes": "Notizen",
+      "manual_search_helper": "Wo Sie sonst gesucht haben: Papierakten, Postfächer, andere Systeme.",
+      "records": "Gefundene Datensätze",
+      "download": "Kopie herunterladen",
+      "no_subject": "Kein Konto und keine Partei: suchen Sie von Hand und notieren Sie, wo.",
+      "no_records": "Noch nicht gesucht oder nichts gefunden.",
+      "exempt_because": "Aufbewahrt: {exemption}. {note}",
+      "rectified_by": "Berichtigt von {user} am {on}",
+      "change_exemption": "Ändern",
+      "exempt": "Behalten…",
+      "mark_rectified": "Als berichtigt markieren",
+      "files": "Angehängte Dateien",
+      "files_helper": "An die Datensätze der Person angehängte Dateien können ihre Daten enthalten. Wählen Sie, welche gelöscht werden.",
+      "erase_file": "Löschen",
+      "timeline": "Verlauf",
+      "deadline_paused": "{due}, angehalten bis zur Antwort der anfragenden Person",
+      "deadline_overdue": "{due}, {days} Tage verspätet",
+      "deadline_left": "{due}, noch {days} Tage",
+      "action_failed": "Dieser Schritt war nicht möglich. Laden Sie die Seite neu und versuchen Sie es erneut.",
+      "rectified_done": "Als berichtigt markiert",
+      "download_failed": "Die Kopie konnte nicht heruntergeladen werden.",
+      "record": "Anfrage erfassen",
+      "received_helper": "Wann die Anfrage einging. Jetzt, wenn leer. Ab hier läuft der Monat für die Antwort.",
+      "email_helper": "Wohin Neuigkeiten und die Antwort gehen. Ohne Adresse auf anderem Weg informieren.",
+      "evidence_helper": "Was zeigt, dass sie für die Person handeln darf: eine Vollmacht, eine Erklärung der Eltern.",
+      "exemption_helper": "Warum dieser Datensatz trotz Löschung aufbewahrt wird. Leer lassen, um ihn zu löschen.",
+      "told_on_helper": "Wann Sie die anfragende Person auf anderem Weg informiert haben. Leer lassen, um eine E-Mail zu senden.",
+      "summary_helper": "Was Sie geantwortet haben. Drei Jahre als Nachweis aufbewahrt.",
+      "recipients_helper": "Wer die Daten dieser Person erhalten hat und über die Änderung informiert wurde (DSGVO Art. 19).",
+      "duplicate_helper": "Die frühere Anfrage, die diese wiederholt.",
+      "fields": {
+        "name": "Anfrage",
+        "requester_name": "Anfragende Person",
+        "request_type": "Art",
+        "status": "Status",
+        "received_on": "Eingegangen",
+        "due_on": "Fällig",
+        "deadline": "Frist",
+        "channel": "Eingegangen per",
+        "subject_kind": "Wessen Daten",
+        "user": "Konto",
+        "party": "Partei",
+        "requester_email": "E-Mail der anfragenden Person",
+        "on_behalf": "Im Namen einer anderen Person",
+        "representative_name": "Vertreter",
+        "authority_evidence": "Nachweis der Vertretungsbefugnis",
+        "details": "Was angefragt wurde",
+        "identity_method": "Wie die Identität geprüft wurde",
+        "export_format": "Format der Kopie",
+        "exemption": "Grund für die Aufbewahrung",
+        "note": "Notiz",
+        "reason": "Grund",
+        "told_on": "Anfragende Person informiert am",
+        "response_summary": "Antwort",
+        "response_channel": "Gesendet per",
+        "recipients_note": "Informierte Empfänger",
+        "duplicate_of": "Duplikat von",
+        "excessive": "Offenkundig unbegründet oder exzessiv",
+        "extension_reason": "Grund der Verlängerung",
+        "subject": "Wessen Daten",
+        "identity": "Identität",
+        "identity_note": "Notiz zur Identität",
+        "handler": "Bearbeitet von",
+        "restriction": "Einschränkung",
+        "rejection": "Abgelehnt als",
+        "response": "Beantwortet",
+        "closed_on": "Beendet",
+        "close_reason": "Grund der Beendigung",
+        "manual_search": "Von Hand gesucht"
+      },
+      "types": {
+        "Access": "Auskunft",
+        "Portability": "Datenübertragbarkeit",
+        "Rectification": "Berichtigung",
+        "Erasure": "Löschung",
+        "Restriction": "Einschränkung",
+        "Other": "Sonstiges"
+      },
+      "channels": {
+        "Portal": "Portal",
+        "Email": "E-Mail",
+        "Letter": "Brief",
+        "Phone": "Telefon",
+        "In person": "Persönlich",
+        "Other": "Sonstiges"
+      },
+      "kinds": {
+        "user": "Ein Konto",
+        "party": "Eine Partei",
+        "none": "Nicht im System"
+      },
+      "statuses": {
+        "Received": "Eingegangen",
+        "Verifying identity": "Identitätsprüfung",
+        "Awaiting requester": "Wartet auf anfragende Person",
+        "In review": "In Prüfung",
+        "In progress": "In Bearbeitung",
+        "Response sent": "Beantwortet",
+        "Closed": "Geschlossen",
+        "Rejected": "Abgelehnt",
+        "Withdrawn": "Zurückgezogen"
+      },
+      "identity_methods": {
+        "Signed in to the portal": "Im Portal angemeldet",
+        "Known contact details": "Bekannte Kontaktdaten",
+        "Document shown, not kept": "Ausweis gezeigt, nicht aufbewahrt",
+        "Other": "Sonstiges"
+      },
+      "exemptions": {
+        "Legal retention": "Gesetzliche Aufbewahrung",
+        "Legal claims": "Rechtsansprüche",
+        "Third-party rights": "Rechte Dritter",
+        "Legal hold": "Rechtliche Sperre"
+      },
+      "formats": {
+        "pdf": "PDF, zum Lesen",
+        "json": "JSON, zur Weiterverwendung"
+      },
+      "events": {
+        "received": "Eingegangen",
+        "identity_verified": "Identität geprüft",
+        "contact_changed": "Kontakt geändert",
+        "awaiting_requester": "Anfragende Person gefragt",
+        "requester_answered": "Anfragende Person hat geantwortet",
+        "records_located": "Datensätze gesucht",
+        "export_started": "Kopie wird erstellt",
+        "erasure_started": "Löschung gestartet",
+        "in_progress": "In Bearbeitung",
+        "export_ready": "Kopie bereit",
+        "erasure_done": "Löschung erledigt",
+        "erasure_blocked": "Löschung teilweise abgelehnt",
+        "record_rectified": "Datensatz berichtigt",
+        "processing_restricted": "Daten eingeschränkt",
+        "restriction_lifted": "Einschränkung aufgehoben",
+        "extended": "Frist verlängert",
+        "reminder_sent": "Erinnerung gesendet",
+        "export_removed": "Kopie entfernt",
+        "response_sent": "Antwort gesendet",
+        "closed": "Geschlossen",
+        "rejected": "Abgelehnt",
+        "withdrawn": "Zurückgezogen"
+      },
+      "actions": {
+        "ask_requester": {
+          "button": "Anfragende Person fragen",
+          "title": "Anfragende Person fragen",
+          "intro": "Die Frist ruht bis zur Antwort, nur für Identitätsprüfungen.",
+          "confirm": "Anhalten und fragen",
+          "done": "Wartet auf anfragende Person"
+        },
+        "resume": {
+          "button": "Antwort erhalten",
+          "title": "Die anfragende Person hat geantwortet",
+          "intro": "Die Frist läuft ab heute weiter.",
+          "confirm": "Fortsetzen",
+          "done": "Anfrage fortgesetzt"
+        },
+        "verify_identity": {
+          "button": "Identität geprüft",
+          "title": "Identität geprüft",
+          "intro": "Halten Sie fest, wie Sie sichergestellt haben, dass die anfragende Person die betroffene Person ist oder für sie handelt. Bewahren Sie nie die Kopie eines Ausweises auf.",
+          "confirm": "Identität bestätigen",
+          "done": "Identität erfasst"
+        },
+        "locate": {
+          "button": "Datensätze suchen",
+          "title": "Datensätze suchen",
+          "intro": "Die Datensätze dieser Person in jeder installierten App finden.",
+          "confirm": "Suchen",
+          "done": "Datensätze gesucht"
+        },
+        "execute": {
+          "button": "Ausführen",
+          "title": "Anfrage ausführen",
+          "intro": "Auskunft und Übertragbarkeit erstellen eine Kopie der Daten; eine Einschränkung beginnt sofort; Berichtigung und sonstige Anfragen werden von Hand bearbeitet.",
+          "confirm": "Ausführen",
+          "done": "Anfrage ausgeführt",
+          "erasure": "Die gefundenen Datensätze werden gelöscht oder anonymisiert, außer denen, die Sie behalten wollen, und die gewählten Dateien werden gelöscht. Dies kann nicht rückgängig gemacht werden."
+        },
+        "restrict": {
+          "button": "Daten einschränken",
+          "title": "Daten dieser Person einschränken",
+          "intro": "Ihre Daten bleiben erhalten, werden aber aus Listen, Suchen und Integrationen ausgeblendet, sind außer für Sie schreibgeschützt, und es gehen keine E-Mails an sie, solange die Anfrage geprüft wird (DSGVO Art. 18).",
+          "confirm": "Einschränken",
+          "done": "Daten eingeschränkt"
+        },
+        "lift_restriction": {
+          "button": "Einschränkung aufheben",
+          "title": "Einschränkung aufheben",
+          "intro": "Die Person muss vor der Aufhebung informiert werden (DSGVO Art. 18(3)): Es wird eine E-Mail gesendet, oder halten Sie fest, wann Sie sie informiert haben.",
+          "confirm": "Aufheben",
+          "done": "Einschränkung aufgehoben"
+        },
+        "extend": {
+          "button": "Frist verlängern",
+          "title": "Frist verlängern",
+          "intro": "Zwei weitere Monate bei einer komplexen Anfrage oder vielen Anfragen (DSGVO Art. 12(3)). Die anfragende Person erfährt den Grund innerhalb des ersten Monats.",
+          "confirm": "Verlängern",
+          "done": "Frist verlängert"
+        },
+        "send_response": {
+          "button": "Antwort senden",
+          "title": "Antwort senden",
+          "intro": "Halten Sie fest, was geantwortet wurde. Per E-Mail wird sie jetzt gesendet, mit dem Link zur Kopie, falls vorhanden.",
+          "confirm": "Senden",
+          "done": "Antwort gesendet"
+        },
+        "close": {
+          "button": "Schließen",
+          "title": "Anfrage schließen",
+          "intro": "Die Anfrage wird ab jetzt drei Jahre als Nachweis aufbewahrt und dann überprüft.",
+          "confirm": "Schließen",
+          "done": "Anfrage geschlossen"
+        },
+        "reject": {
+          "button": "Ablehnen",
+          "title": "Anfrage ablehnen",
+          "intro": "Nur wenn sie offenkundig unbegründet oder exzessiv ist oder eine frühere wiederholt (DSGVO Art. 12(5)). Die anfragende Person erfährt den Grund und dass sie sich bei der Aufsichtsbehörde beschweren kann.",
+          "confirm": "Ablehnen",
+          "done": "Anfrage abgelehnt"
+        },
+        "withdraw": {
+          "button": "Zurückgezogen",
+          "title": "Die anfragende Person hat zurückgezogen",
+          "intro": "Halten Sie den Grund so fest, wie sie ihn genannt hat.",
+          "confirm": "Als zurückgezogen markieren",
+          "done": "Anfrage zurückgezogen"
+        },
+        "set_exemption": {
+          "button": "Behalten",
+          "title": "Diesen Datensatz behalten",
+          "intro": "Ein Datensatz kann trotz Löschung aufbewahrt werden, wenn das Gesetz es verlangt, für Rechtsansprüche oder zum Schutz der Rechte anderer (DSGVO Art. 17(3)).",
+          "confirm": "Speichern",
+          "done": "Ausnahme gespeichert"
+        }
+      },
+      "my_data": {
+        "title": "Meine Daten",
+        "intro": "Fordern Sie eine Kopie Ihrer personenbezogenen Daten, deren Berichtigung oder Löschung oder eine Pause ihrer Nutzung an. Wir antworten innerhalb eines Monats.",
+        "new": "Neue Anfrage",
+        "what": "Was möchten Sie?",
+        "details": "Details",
+        "details_helper": "Welche Daten, was zu berichtigen ist, oder alles, was uns hilft.",
+        "deadline": "Wir antworten innerhalb eines Monats. Ihre Anmeldung bestätigt, wer Sie sind.",
+        "send": "Anfrage senden",
+        "sent": "Anfrage gesendet",
+        "yours": "Ihre Anfragen",
+        "empty": "Sie haben noch keine Anfragen gestellt.",
+        "received": "Gesendet am {on}",
+        "answered": "Beantwortet am {on}",
+        "due": "Antwort bis {on}",
+        "download": "Ihre Daten herunterladen",
+        "withdraw": "Zurückziehen",
+        "withdrawn": "Anfrage zurückgezogen",
+        "withdraw_failed": "Die Anfrage konnte nicht zurückgezogen werden.",
+        "download_failed": "Ihre Daten konnten nicht heruntergeladen werden.",
+        "withdraw_title": "Diese Anfrage zurückziehen?",
+        "withdraw_message": "{name} wird geschlossen. Sie können jederzeit eine neue Anfrage stellen.",
+        "types": {
+          "Access": "Eine Kopie der personenbezogenen Daten, die wir über Sie speichern.",
+          "Portability": "Ihre Daten in einer maschinenlesbaren Datei, um sie mitzunehmen.",
+          "Rectification": "Falsche oder unvollständige Daten berichtigen.",
+          "Erasure": "Ihre Daten löschen, sofern das Gesetz uns nicht zur Aufbewahrung verpflichtet.",
+          "Restriction": "Die Nutzung Ihrer Daten pausieren, während etwas geprüft wird.",
+          "Other": "Jede andere Frage zu Ihren Daten."
+        }
+      }
+    }
+  }
+}

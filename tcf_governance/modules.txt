@@ -7,3 +7,6 @@ Party Directory
 Integration Clients
 File Controls
 Platform Settings
+Data Subject Requests
+Security Incidents
+Records Management

@@ -1,0 +1,90 @@
+{
+  "tcf_governance": {
+    "records_management": {
+      "fields": {
+        "code": "Code",
+        "label": "Name",
+        "description": "Beschreibung",
+        "retention_period": "Aufbewahrt für",
+        "period_unit": "Einheit",
+        "trigger": "Gerechnet ab",
+        "disposition": "Danach",
+        "used_by": "Verwendet von",
+        "name": "Sperre",
+        "title": "Titel",
+        "status": "Status",
+        "scope_type": "Umfasst",
+        "reference_doctype": "Doctype",
+        "reference_name": "Datensatz",
+        "party": "Partei",
+        "from_date": "Von",
+        "to_date": "Bis",
+        "reason": "Grund",
+        "covers": "Was",
+        "period": "Zeitraum",
+        "hold_owner": "Verantwortlich"
+      },
+      "code_helper": "Nach dem Speichern fest. Kleinbuchstaben, Ziffern und Bindestriche.",
+      "code_taken": "Dieser Code wird bereits verwendet.",
+      "trigger_helper": "Wann die Aufbewahrungsfrist beginnt.",
+      "disposition_helper": "Was am Ende geschehen soll. Noch wird nichts automatisch entsorgt: fällige Datensätze werden geprüft.",
+      "doctype_helper": "Die Arten von Datensätzen, die eine Aufbewahrung deklarieren.",
+      "period_helper": "Bei einem Doctype oder einer Partei nur die in diesem Zeitraum erstellten Datensätze. Leer: alle.",
+      "reason_helper": "Der Rechtsstreit, die Prüfung oder die Untersuchung, für die sie gilt.",
+      "all_of": "Alle {doctype}",
+      "open_ended": "Ohne Ende",
+      "units": {
+        "years": "Jahre",
+        "months": "Monate",
+        "permanent": "Dauerhaft"
+      },
+      "period": {
+        "years": "{n} Jahre",
+        "months": "{n} Monate"
+      },
+      "triggers": {
+        "creation": "Erstellung",
+        "closure": "Abschluss",
+        "release": "Freigabe",
+        "end of product life": "Ende des Produktlebens"
+      },
+      "dispositions": {
+        "destroy": "Vernichten",
+        "anonymise": "Anonymisieren",
+        "archive": "Archivieren",
+        "review": "Prüfen"
+      },
+      "scopes": {
+        "Record": "Ein Datensatz",
+        "Doctype": "Ein Doctype",
+        "Party": "Eine Partei"
+      },
+      "statuses": {
+        "Active": "Aktiv",
+        "Released": "Aufgehoben"
+      },
+      "classes": {
+        "title": "Aufbewahrungsklassen",
+        "intro": "Wie lange jede Art von Datensatz aufbewahrt wird, ab wann und was danach geschieht.",
+        "new": "Neue Klasse",
+        "empty": "Keine Aufbewahrungsklassen",
+        "delete": "Löschen",
+        "delete_title": "Diese Klasse löschen?",
+        "delete_message": "{name} wird von keinem Datensatz und keiner Dateirichtlinie verwendet. Sie wird entfernt.",
+        "deleted": "{name} gelöscht",
+        "delete_failed": "Die Klasse konnte nicht gelöscht werden: Sie wird verwendet."
+      },
+      "holds": {
+        "title": "Rechtliche Sperren",
+        "intro": "Datensätze, die für einen Rechtsstreit, eine Prüfung oder eine Untersuchung unverändert bleiben, unabhängig von ihrer Aufbewahrung. Solange gesperrt, werden sie nie gelöscht.",
+        "new": "Neue Sperre",
+        "empty": "Keine rechtlichen Sperren",
+        "release": "Aufheben",
+        "release_title": "Diese Sperre aufheben?",
+        "release_message": "Die von {name} umfassten Datensätze können wieder geändert und entsorgt werden.",
+        "released": "{name} aufgehoben",
+        "release_failed": "Die Sperre konnte nicht aufgehoben werden."
+      }
+    }
+  }
+}

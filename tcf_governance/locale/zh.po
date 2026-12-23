@@ -29,3 +29,48 @@ msgstr "已存在同名客户端。"
 
 msgid "A client's party cannot change: create a new client."
 msgstr "客户端的参与方无法更改：请创建新的客户端。"
+
+msgid "This request has already been extended."
+msgstr "此请求已延期过。"
+
+msgid "You already have an open request of this kind."
+msgstr "您已有一个同类的未结请求。"
+
+msgid "A request can only be extended within the first month after it was received."
+msgstr "请求只能在收到后的第一个月内延期。"
+
+msgid "This person has no account or party: search their data by hand."
+msgstr "此人没有账户或参与方：请手动查找其数据。"
+
+msgid "This party is an organisation: data protection rights belong to people."
+msgstr "此参与方是组织：数据保护权利属于个人。"
+
+msgid "The export is not ready yet."
+msgstr "导出尚未就绪。"
+
+msgid "Processing of this person's data is not restricted."
+msgstr "此人的数据处理未受到限制。"
+
+msgid "This is your own request: another Data Protection Officer handles it."
+msgstr "这是您本人的请求：由另一位数据保护官处理。"
+
+msgid "Say who received the data and was told, or that nobody did."
+msgstr "请说明谁收到了数据并已被告知，或说明没有人收到。"
+
+msgid "Name the representative and say what proves they may act for the person."
+msgstr "请填写代理人，并说明证明其可代表本人行事的依据。"
+
+msgid "The requester has no e-mail address: tell them by other means and say when."
+msgstr "请求人没有电子邮件地址：请通过其他方式告知并注明时间。"
+
+msgid "Say whose data this is: an account or a party, or search by hand."
+msgstr "请说明这是谁的数据：账户或参与方，或手动查找。"
+
+msgid "This request cannot do that in its current status."
+msgstr "此请求在当前状态下无法执行该操作。"
+
+msgid "A retention class with this code already exists."
+msgstr "已存在使用此代码的保留类别。"
+
+msgid "This retention class is in use by doctypes, file policies or holds."
+msgstr "此保留类别正被文档类型、文件策略或保全使用。"

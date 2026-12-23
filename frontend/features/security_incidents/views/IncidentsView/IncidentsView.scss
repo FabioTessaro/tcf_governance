@@ -1,0 +1,8 @@
+@use "@/styles/abstracts" as *;
+
+// The page head with New incident, then the table; the form in a drawer.
+
+.incidents-view {
+  display: flex;
+  flex-direction: column;
+}
