@@ -52,7 +52,7 @@ import {
   referenceListRoutes,
 } from "./features/reference_lists";
 import { INCIDENTS_ROUTE, incidentEditors, incidentRoutes } from "./features/security_incidents";
-import { ALL, SYSTEM_MANAGER } from "./shared/roles";
+import { SYSTEM_MANAGER } from "./shared/roles";
 
 const security = [roles.SECURITY_MANAGER, roles.AUDITOR, SYSTEM_MANAGER];
 const references = [roles.PARTY_MANAGER, roles.AUDITOR, SYSTEM_MANAGER];
@@ -110,8 +110,10 @@ const privacy: NavItem[] = [
     roles: requestReaders,
   },
 ];
-// Everyone signed in reaches their own data: last, so it is nobody's home but
-// for those with no other page here.
+// The user's own data, for everyone who opens the app (no role of its own):
+// last, so it is never the home page.
+// TODO(core): an account-menu extension point, so that "My data" is also in
+// the account menu for everyone signed in, governance roles or not.
 const myData: NavItem = {
   label: "tcf_governance.nav.my_data",
   icon: "account_circle",
@@ -223,8 +225,6 @@ export default defineApp({
     roles.PLATFORM_ADMINISTRATOR,
     roles.DATA_PROTECTION_OFFICER,
     roles.RECORDS_MANAGER,
-    // Everyone signed in: their own data (My data, GDPR Art. 12(2)).
-    ALL,
   ],
   navigation: [
     { label: "tcf_governance.nav.audit", items: audit },

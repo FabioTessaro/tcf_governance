@@ -26,7 +26,8 @@ export const requestRoutes: RouteRecordRaw[] = [
     meta: { title: "tcf_governance.data_subject_requests.title", roles: requestReaders },
   },
   {
-    // Everyone signed in: their own requests (GDPR Art. 12(2)).
+    // Anyone who opens the app: their own requests (GDPR Art. 12(2)). The API
+    // serves everyone signed in, for the account menu to come (TODO(core)).
     path: "my-data",
     name: MY_DATA_ROUTE,
     component: () => import("./views/MyDataView"),

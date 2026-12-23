@@ -2,8 +2,9 @@
 // governance seed (tcf_governance_shared/seed.py) and core's employee, who has
 // no governance role: an Auditor lands on the audit trail and exports it
 // (SEC-AUD-011); a Party Manager lands on the party directory and adds an
-// identifier type (DOM-PTY-011); the employee's direct link shows not found
-// (FE-SHELL-006).
+// identifier type (DOM-PTY-011); each role's sidebar shows exactly its pages
+// (FE-SHELL-002); the employee has no Governance tile and every direct link,
+// My data included, shows not found (SYS-APP-010, FE-SHELL-006).
 import { expect, test, type Page } from "@playwright/test";
 
 import app from "../../../locales/en.json" with { type: "json" };
@@ -52,4 +53,37 @@ test("a user without a governance role is shown not found", async ({ page }) => 
   await signIn(page, "e2e.employee@example.com", "/governance/audit-trail");
   await expect(page).toHaveURL(/\/portal\/governance\/audit-trail$/);
   await expect(page.getByRole("heading", { level: 1, name: trail.title })).toHaveCount(0);
+  await page.goto("/portal/governance/my-data");
+  await expect(page.getByRole("navigation", { name: app.tcf_governance.app.title })).toHaveCount(0);
+  await page.goto("/portal/");
+  await expect(page.getByRole("link", { name: app.tcf_governance.app.title })).toHaveCount(0);
 });
+
+// What each role's sidebar shows: its own pages and My data, nothing else.
+const nav = app.tcf_governance.nav;
+const SIDEBARS: [string, string[]][] = [
+  ["e2e.recordsmanager@example.com", [nav.retention_classes, nav.legal_holds, nav.my_data]],
+  ["e2e.dpo@example.com", [nav.requests, nav.my_data, nav.incidents]],
+  [
+    "e2e.securitymanager@example.com",
+    [
+      nav.levels,
+      nav.authorisations,
+      nav.file_policies,
+      nav.quarantine,
+      nav.my_data,
+      nav.incidents,
+      nav.platform_settings,
+    ],
+  ],
+];
+for (const [email, pages] of SIDEBARS) {
+  test(`the sidebar of ${email} shows exactly its pages`, async ({ page }, info) => {
+    test.skip(info.project.name.endsWith("-mobile"), "the sidebar is a drawer on phones");
+    await signIn(page, email, "/governance");
+    const sidebar = page.getByRole("navigation", { name: app.tcf_governance.app.title });
+    await expect(sidebar.getByRole("link").first()).toBeVisible();
+    const shown = (await sidebar.getByRole("link").allInnerTexts()).map((text) => text.trim());
+    expect([...shown].sort()).toEqual([...pages].sort());
+  });
+}
